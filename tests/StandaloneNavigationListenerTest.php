@@ -33,7 +33,7 @@ namespace OCP {
         interface IUserSession { public function getUser(): ?IUser; }
     }
 }
-namespace OCP\Navigation {
+namespace OCP {
     if (!interface_exists(INavigationManager::class)) {
         interface INavigationManager { public const TYPE_APPS = 'link'; public function add(callable $entry): void; }
     }
@@ -52,7 +52,7 @@ namespace {
     use OCP\IUser;
     use OCP\IUserSession;
     use OCP\Navigation\Events\LoadAdditionalEntriesEvent;
-    use OCP\Navigation\INavigationManager;
+    use OCP\INavigationManager;
 
     $l10n = new class implements IL10N {
         public function t(string $text, $parameters = []): string { return $text; }
