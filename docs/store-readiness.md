@@ -1,0 +1,95 @@
+# Store-Readiness und Identitäts-Vorschlag (URL-STORE-01/02)
+
+Stand: 29. November 2026. Erhoben als Grundlage für die Store-Vorbereitung von
+**flzurlaub** (nächste Store-App nach flzcalendar); die zeitabhängigen Store-Vorgaben
+werden vor jedem Release Candidate erneut gegen die offiziellen Quellen verifiziert.
+Primäres Muster: `flzcalendar/docs/store-readiness.md` (CAL-STORE-01/02).
+
+## URL-STORE-01: Offizielle Store-Anforderungen (Quellen erneut geprüft 29.11.2026)
+
+Quellen (alle am 29.11.2026 per HTTP 200 erreichbar und inhaltlich geprüft):
+
+- Publishing/Regeln: <https://docs.nextcloud.com/server/stable/developer_manual/app_publishing_maintenance/publishing.html>
+- Releaseprozess: <https://docs.nextcloud.com/server/stable/developer_manual/app_publishing_maintenance/release_process.html>
+- Code-Signing: <https://docs.nextcloud.com/server/stable/developer_manual/app_publishing_maintenance/code_signing.html>
+- App-Store Developer Guide: <https://github.com/nextcloud/appstore/blob/master/docs/developer.rst>
+
+**Delta seit der flzcalendar-Erhebung vom 29.11.2026: keine Änderung.** Die Kernvorgaben
+sind identisch zur Erhebung in `flzcalendar/docs/store-readiness.md` (CAL-STORE-01):
+
+- App-ID: eindeutig, lowercase, alphanumerisch (Start mit Buchstabe); sichtbarer Name
+  und Beschreibung in `info.xml` vollständig und korrekt.
+- Lizenz muss App-Store-kompatibel sein (AGPL-3.0-or-later; `flzurlaub` nutzt `agpl`).
+- Paket als tar.gz aus genau einer App-Wurzel; keine Entwicklungsdateien, Tests,
+  Secrets oder privaten Schlüssel; `info.xml` valide und vollständig.
+- Code-Signing über Nextcloud-Zertifikat (`occ appstore:register`/`sign`), privater
+  Schlüssel geheim, `appinfo/signature.json`, erneute Signierung nach jeder
+  Paketänderung — eigener späterer Freigabeschritt (URL-STORE-08).
+- Unterstützte Nextcloud-Versionen in `info.xml` (`min-version`/`max-version`);
+  aktuell `33`–`35`.
+
+## URL-STORE-01: Verfügbarkeits- und Konfliktprüfung (29.11.2026)
+
+- **Zertifikats-Registry** `nextcloud/app-certificate-requests` (lokaler Clone
+  `/home/filzmann/app-certificate-requests` auf `origin/master`, Stand
+  `0c85f99`): Verzeichnisliste enthält `flzcalendar`, aber **keinen** Eintrag
+  `flzurlaub`, `flzurlaub`-Varianten oder `filzmann` — **ID frei**.
+- **App Store** `https://apps.nextcloud.com/apps/flzurlaub` (Abruf mit
+  Browser-User-Agent): **HTTP 404** — keine Belegung unter dieser ID.
+- App-ID `flzurlaub` erfüllt die Store-Regel (lowercase alphanumerisch, Start mit
+  Buchstabe) und ist **public-tauglich**.
+
+## URL-STORE-02: Identitäts-Vorschlag — **PROPOSAL,ENTSCHEIDUNG BEI SIMON**
+
+Analog CAL-STORE-02 wird empfohlen, Identität und sichtbaren Namen **nicht** zu
+ändern (kein Rebrand):
+
+| Objekt | heute | Vorschlag (pending Simon) |
+| --- | --- | --- |
+| App-ID | `flzurlaub` | `flzurlaub` (bleibt — public-tauglich, im Zertifikats-Registry und App Store frei) |
+| Sichtbarer Name | Filzmann Urlaubsplanung | **„Filzmann Urlaubsplanung" (bleibt)** |
+| PHP-Namespace | `OCA\FlzUrlaub` | bleibt |
+| JS-Global | `OCA.FlzUrlaub` / `window.OCA.FlzUrlaub.Shared` | bleibt |
+| Routen | `/apps/flzurlaub/...` | bleiben |
+| l10n-Domain | `flzurlaub` | bleibt |
+| AppConfig-/Config-Keys | `flzurlaub`-Präfix | bleibt |
+| occ-Kommandos | `flzurlaub:*` | bleibt |
+| Repositorium | `github.com/Filzmann/nextcloud-flzurlaub` | bleibt |
+| DDEV-Mount | `custom_apps/flzurlaub` | bleibt |
+
+**Status: PROPOSAL — Entscheidung steht Simon zu** (analog CAL-STORE-02, dort
+entschied Simon am 29.11.2026 „kein Rebrand"). `appinfo/info.xml` `<id>` und
+`<name>` wurden **nicht** geändert. Bestätigt Simon das No-Rebrand, ist
+URL-STORE-04 (Rebrand-Umsetzung) gegenstandslos.
+
+## Ist-Inventarisierung der Identität (grep-Nachweise, 29.11.2026)
+
+| Objekt | heute | Nachweis |
+| --- | --- | --- |
+| App-ID | `flzurlaub` | `appinfo/info.xml` `<id>flzurlaub</id>` |
+| Sichtbarer Name | `Filzmann Urlaubsplanung` | `appinfo/info.xml` `<name>` |
+| PHP-Namespace | `OCA\FlzUrlaub\...` | `grep '^namespace ' lib` |
+| JS-Global | `window.OCA.FlzUrlaub.Shared` | `js/shared/`, `js/` |
+| l10n-Domain | `flzurlaub` | `l10n/en.*`, `l10n/en_GB.*` |
+| Routen | `/apps/flzurlaub/...` | `appinfo/routes.php` |
+| DDEV-Mount | `custom_apps/flzurlaub` | AGENTS.md (Mount) |
+
+**Standalone-Status:** kein LocalBase-Laufzeitbezug im Produktivcode —
+Build-Maschinenprüfung „kein LocalBase-Laufzeitbezug im Produktivcode" OK
+(siehe `docs/store-package-evidence.md`, URL-STORE-03). Die Nennung „LocalBase"
+im Doc-Kommentar von `lib/Migration/Version000005Date202607220002.php` wurde vom
+Build-Gate **nicht** flaggt (kein `OCA\LocalBase`-Muster) und bleibt daher
+unberührt.
+
+## URL-STORE-07: Beschreibungstext (DE/EN) — umgesetzt 29.11.2026
+
+- `appinfo/info.xml` `<description>` mit `lang="de"` und `lang="en"` nach
+  flzcalendar/flzroom-Muster; `<name>` und `<id>` unverändert.
+- DE: Urlaubsverwaltung (Urlaubszeiträume planen/genehmigen, Jahresmatrix mit
+  Ferien/Feiertagen, read-only Bereitstellung an lokale Apps) plus dezenter
+  Cross-Product-Hinweis auf <https://simonbeyer.de/filzmann/>.
+- EN: analoge englische Fassung.
+- `tests/Ui/L10nCatalogContractTest.php` benötigt keine Anpassung: das
+  Rohtext-Gate matcht nur `<description>` ohne Attribute; `lang`-versehene
+  Beschreibungen sind bereits lokalisiert. `php tests/run.php` und
+  `node tests/run-js.mjs` grün (29.11.2026).
