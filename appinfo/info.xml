@@ -4,7 +4,8 @@
     <id>flzurlaub</id>
     <name>Filzmann Urlaubsplanung</name>
     <summary>Urlaubsplanung für alle Filzmann-Fachgruppen.</summary>
-    <description>Plant und genehmigt ganztägige Urlaubszeiträume und stellt sie anderen lokalen Apps read-only bereit.</description>
+    <description lang="de">Urlaubsverwaltung für alle Filzmann-Fachgruppen: ganztägige Urlaubszeiträume planen, genehmigen und in der Jahresmatrix mit Ferien und Feiertagen übersichtlich darstellen; genehmigte Urlaube werden anderen lokalen Apps read-only bereitgestellt. Offene App von Filzmann Software – mehr unter https://simonbeyer.de/filzmann/</description>
+    <description lang="en">Vacation management for all Filzmann teams: plan, approve and clearly display full-day vacation periods in the yearly matrix with school holidays and public holidays; approved vacations are provided read-only to other local apps. Open app by Filzmann Software – learn more at https://simonbeyer.de/filzmann/</description>
     <version>0.7.0-rc.2</version>
     <licence>agpl</licence>
     <author>Filzmann Software</author>
