@@ -70,11 +70,15 @@ erledigte Änderungen in `CHANGELOG.md` und geltende Architektur in
 
 ### URL-STORE-08 – Code-Signing und Veröffentlichung (eigener Freigabeschritt)
 
-- **Planungshinweis:** flzurlaub benötigt einen **eigenen** Zertifikatsantrag-PR
-  gegen `nextcloud/app-certificate-requests` (Datei `flzurlaub/flzurlaub.csr`,
-  CN=flzurlaub) — auszuführen von Simon mit separater Freigabe (analog
-  flzcalendar PR #1510). RC-Gate-Evidence wird vom Coordinator ergänzt;
-  Signierung/Upload bleiben separate Freigabeschritte.
+- **29.11.2026:** RC-Gate-Evidence dokumentiert in
+  `docs/rc-gate-evidence.md` (DDEV NC 35.0.3.2, flzurlaub 0.7.0-rc.2 aktiv,
+  Assets über HTTPS OK, Store-Kandidat byte-identisch aus Commit `4112a63`, SHA-256
+  `10f5efac2c410121215c4a38f6abb19e62974fb97532fdc3fc99817c37139961`,
+  überschreibt URL-STORE-03-Paket von `aeeccdd`).
+- **Zertifikatsantrag-PR** gegen `nextcloud/app-certificate-requests` (Datei
+  `flzurlaub/flzurlaub.csr`, CN=flzurlaub) — **pending Simon** (externer Schritt,
+  separate Freigabe, analog flzcalendar PR #1510).
+- **Signierung/Upload:** verbleibende separate Freigabeschritte (URL-STORE-08).
 
 ## Geplante Erweiterungen
 
