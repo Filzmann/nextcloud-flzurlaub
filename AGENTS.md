@@ -87,7 +87,7 @@ Datei hält die bei jeder Arbeit benötigten Grenzen und Prüfungen.
 
 ## Gemeinsame Suite-Navigation
 
-- Ohne aktive OrgSuite registriert Filzmann Urlaubsplanung einen eigenen Nextcloud-Hauptnavigationseintrag. Ab zwei FLZ-Produkten ersetzt `orgsuite` diesen durch den gemeinsamen Einstieg `FLZ`.
+- Ohne aktive OrgSuite registriert Filzmann Urlaubsplanung einen eigenen Nextcloud-Hauptnavigationseintrag. Ab zwei FLZ-Produkten ersetzt `orgsuite` diesen durch den gemeinsamen Einstieg `FLZ`. Ist OrgSuite aktiv und deaktiviert deren principales Suite-Menü (SuiteMenuCapability mit menu_enabled === false), registriert Filzmann Urlaubsplanung ebenfalls seinen eigenen Navigationseintrag.
 - Das Template stellt den optionalen Menühost mit `data-suite="flz"` und `data-current-app="flzurlaub"` bereit, lädt aber keine OrgSuite-Assets direkt.
 - Ohne Filzmann Kalender bleibt Urlaubsplanung möglich; lediglich die automatische Prüfung gegen Dienste und Termine entfällt. Dieser Standalone-Zustand ist kein Fehler.
 - Urlaubs-, Team- und Genehmigungsrechte bleiben ausschliesslich serverseitig im Filzmann Urlaubsplanung; Menuesichtbarkeit ist keine Berechtigung.

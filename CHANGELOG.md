@@ -2,6 +2,7 @@
 
 ## Unreleased
 
+- SuiteMenuCapability-Fallback: Filzmann Urlaubsplanung registriert seinen eigenen Nextcloud-Hauptnavigationseintrag, wenn OrgSuite aktiv ist, aber deren SuiteMenuCapability menu_enabled === false meldet. Dies ergänzt den bestehenden Vertrag (eigener Eintrag bei inaktiver OrgSuite) um den neuen consumer-seitigen Fall rückwärtskompatibel und defensiv (Capability fehlt → kein eigener Eintrag).
 - Unerwartete API-Fehler liefern HTTP 500 mit datensparsamer Diagnose statt
   eines irreführenden Eingabe- oder Nichtgefundenstatus; erwartete Fachfehler
   behalten ihre bisherigen Statuscodes.

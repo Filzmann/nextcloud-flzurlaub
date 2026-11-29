@@ -77,9 +77,11 @@ namespace {
         throw new RuntimeException('Standalone-Urlaubsnavigation fehlt.');
     }
 
+    // Test case (b): orgsuite enabled -> NO own entry (capability absent/throws, defensive default)
+    $nav->entries = [];
     $apps->suiteEnabled = true;
     $listener->handle(new LoadAdditionalEntriesEvent());
-    if (count($nav->entries) !== 1) throw new RuntimeException('Aktive OrgSuite unterdrückt den Urlaubs-Standalone-Einstieg nicht.');
+    if (count($nav->entries) !== 0) throw new RuntimeException('Aktive OrgSuite unterdrückt den Urlaubs-Standalone-Einstieg nicht (capability missing/thrown).');
 
     echo "Filzmann Urlaubsplanung standalone navigation test passed\n";
 }
