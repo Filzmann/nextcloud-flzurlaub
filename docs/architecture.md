@@ -14,7 +14,7 @@ Termine, Standarddienste und Meetingverfügbarkeit im Filzmann Kalender.
 
 Filzmann Urlaubsplanung ist die kanonische schreibende Urlaubsquelle. FlzPlaner besitzt keine
 parallele Urlaubspersistenz. Der read-only Cross-App-Vertrag ist
-`OCA\LocalBase\Calendar\AbsenceEmployeeDiscoveryEvent` für die bounded
+`OCA\FlzOrganization\PublicApi\V1\AbsenceEmployeeDiscoveryEvent` für die bounded
 Ermittlung betroffener Konto-UIDs sowie `AbsenceQueryEvent` mit
 `AbsenceInterval`. Ganztägige inklusive Urlaubsdaten werden an den lokalen
 Datumsgrenzen der im Event angefragten fachlichen Zeitzone ausgewertet;
@@ -124,7 +124,7 @@ ohne Tagesspalten zu verbreitern. Vollständige Namen bleiben per Tooltip und
 zugänglicher Beschriftung verfügbar. Wochenenden, Feiertage, Heiligabend und
 Silvester werden zusätzlich textlich unterschieden.
 
-LocalBase lädt die validierten Jahresstände anhand des gemeinsamen
+`flz_organization` lädt die validierten Jahresstände anhand des gemeinsamen
 Kalenderkontexts aus der OpenHolidays API. `DE`, `DE-BE` und
 `Europe/Berlin` bleiben Bestandsdefaults. Der regionsgebundene gemeinsame
 Cache wird täglich für das aktuelle und die zwei folgenden Jahre sowie

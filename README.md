@@ -1,26 +1,25 @@
 # Filzmann Urlaubsplanung
 
-Urlaubsplanung für Assistenzteams und organisatorische FLZ-Fachgruppen. Geplante Urlaube werden als Hinweis, genehmigte Urlaube als blockierende Abwesenheit an andere Apps geliefert. Eine bounded LocalBase-Discovery meldet dafür ausschließlich betroffene Konto-UIDs im angefragten Zeitraum; Notizen verlassen Filzmann Urlaubsplanung nicht.
+Urlaubsplanung für Assistenzteams und organisatorische FLZ-Fachgruppen. Geplante Urlaube werden als Hinweis, genehmigte Urlaube als blockierende Abwesenheit an andere Apps geliefert. Eine begrenzte V1-Discovery von `flz_organization` meldet dafür ausschließlich betroffene Konto-UIDs im angefragten Zeitraum; Notizen verlassen Filzmann Urlaubsplanung nicht.
 
-Die Jahresmatrix zeigt Schulferien und gesetzliche Feiertage der organisationsweit konfigurierten Region als getrennte read-only Ebenen. Im fixierten Tabellenkopf bildet jeder zusammenhängende Zeitraum einen flachen farbigen Streifen mit Namen. Beschriftungen verändern die feste Breite der Tagesspalten nicht; zu lange Namen werden gekürzt und bleiben als Tooltip vollständig verfügbar. Samstage sind leicht grau, Sonntage dunkler; gesetzliche Feiertage färben ihre vollständige Spalte mit derselben Grauebene wie Sonntage. Heiligabend und Silvester sind als eigene Jahresendtage farblich und textlich von gesetzlichen Feiertagen abgegrenzt. Urlaubsfarben bleiben darunter erkennbar. LocalBase lädt die Daten anhand des gemeinsamen Kalenderkontexts aus der [OpenHolidays API](https://www.openholidaysapi.org/) und nutzt sie unter der ODbL. `DE-BE` und `Europe/Berlin` bleiben Bestandsdefaults. Normalisierte Jahresstände liegen regionsgebunden als AppConfig in der Nextcloud-Datenbank. Sie werden täglich und bei Bedarf erneuert; bei einem Dienstausfall bleibt der letzte gültige Stand sichtbar und wird als veraltet gekennzeichnet.
+Die Jahresmatrix zeigt Schulferien und gesetzliche Feiertage der organisationsweit konfigurierten Region als getrennte read-only Ebenen. Im fixierten Tabellenkopf bildet jeder zusammenhängende Zeitraum einen flachen farbigen Streifen mit Namen. Beschriftungen verändern die feste Breite der Tagesspalten nicht; zu lange Namen werden gekürzt und bleiben als Tooltip vollständig verfügbar. Samstage sind leicht grau, Sonntage dunkler; gesetzliche Feiertage färben ihre vollständige Spalte mit derselben Grauebene wie Sonntage. Heiligabend und Silvester sind als eigene Jahresendtage farblich und textlich von gesetzlichen Feiertagen abgegrenzt. Urlaubsfarben bleiben darunter erkennbar. `flz_organization` lädt die Daten anhand des gemeinsamen Kalenderkontexts aus der [OpenHolidays API](https://www.openholidaysapi.org/) und nutzt sie unter der ODbL. `DE-BE` und `Europe/Berlin` bleiben Bestandsdefaults. Normalisierte Jahresstände liegen regionsgebunden als AppConfig in der Nextcloud-Datenbank. Sie werden täglich und bei Bedarf erneuert; bei einem Dienstausfall bleibt der letzte gültige Stand sichtbar und wird als veraltet gekennzeichnet.
 
-Der Zugriff verwendet ausschließlich die fest hinterlegte HTTPS-Adresse der OpenHolidays API und benötigt keinen Schlüssel. Beim ersten Aufruf eines noch nicht gecachten Jahres kann die externe Abfrage synchron erfolgen. Der gemeinsame Nextcloud-Hintergrundjob `OCA\LocalBase\BackgroundJob\RefreshHolidayCalendarJob` hält das aktuelle und die zwei folgenden Jahre vorab aktuell.
+Der Zugriff verwendet ausschließlich die fest hinterlegte HTTPS-Adresse der OpenHolidays API und benötigt keinen Schlüssel. Beim ersten Aufruf eines noch nicht gecachten Jahres kann die externe Abfrage synchron erfolgen. Der gemeinsame Nextcloud-Hintergrundjob `OCA\FlzOrganization\BackgroundJob\RefreshHolidayCalendarJob` hält das aktuelle und die zwei folgenden Jahre vorab aktuell.
 
 ## Staging-Kompatibilität
 
 - Nextcloud 33 bis 35
 - PHP 8.3 oder neuer innerhalb des von Nextcloud 33 bis 35 unterstützten Bereichs
-- Laufzeitbasis: `localbase` für die noch nicht migrierten Kalender-, Event-
-  und Navigationsverträge sowie `flz_organization` für Organisation und
-  Autorisierung; `orgsuite` ist ab zwei FLZ-Fachprodukten optional aktiv
+- Laufzeitbasis: `flz_organization` für Organisation, Autorisierung und
+  öffentliche V1-Kalender-/Eventverträge; `orgsuite` ist ab zwei FLZ-Fachprodukten optional aktiv
 - App-ID und Installationsordner: `flzurlaub`
 
 ## Installation
 
-Für Entwicklung und Staging müssen `localbase` und `flz_organization`
+Für Entwicklung und Staging muss ein kompatibles `flz_organization`
 aktiviert sein. Das Produktbundle `flz-product-flzurlaub-<release>.tar.gz` darf
-erst wieder als Auslieferungsnachweis gelten, wenn sein `install.sh` beide
-Laufzeitabhängigkeiten prüft und installiert; ab dem zweiten FLZ-Fachprodukt
+erst wieder als Auslieferungsnachweis gelten, wenn sein `install.sh` diese
+Laufzeitabhängigkeit prüft und installiert; ab dem zweiten FLZ-Fachprodukt
 aktiviert es zusätzlich OrgSuite.
 
 Filzmann Urlaubsplanung funktioniert einzeln. Ohne Filzmann Kalender bleibt die Urlaubsplanung vollständig nutzbar; die automatische Prüfung genehmigter Urlaube gegen Dienste und Termine entfällt und wird sichtbar erklärt.
