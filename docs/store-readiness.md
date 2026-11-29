@@ -39,15 +39,15 @@ sind identisch zur Erhebung in `flzcalendar/docs/store-readiness.md` (CAL-STORE-
 - App-ID `flzurlaub` erfüllt die Store-Regel (lowercase alphanumerisch, Start mit
   Buchstabe) und ist **public-tauglich**.
 
-## URL-STORE-02: Identitäts-Vorschlag — **PROPOSAL,ENTSCHEIDUNG BEI SIMON**
+## URL-STORE-02: Identitäts-Vorschlag — **ENTSCHIEDEN (Simon, 29.11.2026, bindend)**
 
-Analog CAL-STORE-02 wird empfohlen, Identität und sichtbaren Namen **nicht** zu
-ändern (kein Rebrand):
+Analog CAL-STORE-02 entscheidet Simon: Identität und sichtbarer Name bleiben **nicht**
+geändert (kein Rebrand):
 
-| Objekt | heute | Vorschlag (pending Simon) |
+| Objekt | heute | Ziel (entschieden) |
 | --- | --- | --- |
-| App-ID | `flzurlaub` | `flzurlaub` (bleibt — public-tauglich, im Zertifikats-Registry und App Store frei) |
-| Sichtbarer Name | Filzmann Urlaubsplanung | **„Filzmann Urlaubsplanung" (bleibt)** |
+| App-ID | `flzurlaub` | `flzurlaub` (**bleibt** — public-tauglich, im Zertifikats-Registry und App Store frei) |
+| Sichtbarer Name | Filzmann Urlaubsplanung | **„Filzmann Urlaubsplanung" (bleibt — entschieden Simon 29.11.2026, kein Rebrand)** |
 | PHP-Namespace | `OCA\FlzUrlaub` | bleibt |
 | JS-Global | `OCA.FlzUrlaub` / `window.OCA.FlzUrlaub.Shared` | bleibt |
 | Routen | `/apps/flzurlaub/...` | bleiben |
@@ -57,10 +57,8 @@ Analog CAL-STORE-02 wird empfohlen, Identität und sichtbaren Namen **nicht** zu
 | Repositorium | `github.com/Filzmann/nextcloud-flzurlaub` | bleibt |
 | DDEV-Mount | `custom_apps/flzurlaub` | bleibt |
 
-**Status: PROPOSAL — Entscheidung steht Simon zu** (analog CAL-STORE-02, dort
-entschied Simon am 29.11.2026 „kein Rebrand"). `appinfo/info.xml` `<id>` und
-`<name>` wurden **nicht** geändert. Bestätigt Simon das No-Rebrand, ist
-URL-STORE-04 (Rebrand-Umsetzung) gegenstandslos.
+ENTSCHIEDEN (Simon, 29.11.2026, bindend): kein Rebrand. App-ID und sichtbarer Name
+bleiben. URL-STORE-04 (Rebrand-Umsetzung) ist damit **gegenstandslos**.
 
 ## Ist-Inventarisierung der Identität (grep-Nachweise, 29.11.2026)
 
@@ -68,11 +66,11 @@ URL-STORE-04 (Rebrand-Umsetzung) gegenstandslos.
 | --- | --- | --- |
 | App-ID | `flzurlaub` | `appinfo/info.xml` `<id>flzurlaub</id>` |
 | Sichtbarer Name | `Filzmann Urlaubsplanung` | `appinfo/info.xml` `<name>` |
-| PHP-Namespace | `OCA\FlzUrlaub\...` | `grep '^namespace ' lib` |
-| JS-Global | `window.OCA.FlzUrlaub.Shared` | `js/shared/`, `js/` |
-| l10n-Domain | `flzurlaub` | `l10n/en.*`, `l10n/en_GB.*` |
-| Routen | `/apps/flzurlaub/...` | `appinfo/routes.php` |
-| DDEV-Mount | `custom_apps/flzurlaub` | AGENTS.md (Mount) |
+| PHP-Namespace | `OCA\FlzUrlaub\...` | bleibt |
+| JS-Global | `window.OCA.FlzUrlaub.Shared` | bleibt |
+| l10n-Domain | `flzurlaub` | bleibt |
+| Routen | `/apps/flzurlaub/...` | bleibt |
+| DDEV-Mount | `custom_apps/flzurlaub` | bleibt |
 
 **Standalone-Status:** kein LocalBase-Laufzeitbezug im Produktivcode —
 Build-Maschinenprüfung „kein LocalBase-Laufzeitbezug im Produktivcode" OK

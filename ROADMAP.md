@@ -26,9 +26,9 @@ erledigte Änderungen in `CHANGELOG.md` und geltende Architektur in
 
 ### URL-STORE-02 – Identitäts-Vorschlag / Zielidentität
 
-- **PROPOSAL, Entscheidung pending Simon:** kein Rebrand — App-ID bleibt
-  `flzurlaub`, sichtbarer Name bleibt „Filzmann Urlaubsplanung"; `info.xml`
-  `<id>`/`<name>` unverändert. Details in `docs/store-readiness.md`.
+- **ENTSCHIEDEN (Simon, 29.11.2026, bindend):** kein Rebrand — App-ID bleibt
+  `flzurlaub`, sichtbarer Name bleibt **„Filzmann Urlaubsplanung"**;
+  `info.xml` `<id>`/`<name>` unverändert. Details in `docs/store-readiness.md`.
 
 ### URL-STORE-03 – Paketaufbau für Store-Archiv
 
@@ -41,8 +41,8 @@ erledigte Änderungen in `CHANGELOG.md` und geltende Architektur in
 
 ### URL-STORE-04 – Rebrand-Umsetzung nach Entscheidung URL-STORE-02
 
-- **Pending Simons Entscheidung:** bestätigt Simon das No-Rebrand (Vorschlag
-  URL-STORE-02), ist URL-STORE-04 gegenstandslos.
+- **ENTSCHIEDEN (Simon, 29.11.2026):** Bestätigt No-Rebrand (URL-STORE-02),
+  daher **gegenstandslos**.
 
 ### URL-STORE-05 – Lizenz-/Urheberrechtsinventar prüfen
 
