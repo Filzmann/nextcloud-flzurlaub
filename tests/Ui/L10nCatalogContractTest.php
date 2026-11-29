@@ -4,13 +4,21 @@ declare(strict_types=1);
 
 $root = dirname(__DIR__, 2);
 $catalogs = [];
-foreach (['en', 'en_GB'] as $locale) {
+foreach (['en', 'en_GB', 'de', 'de_DE'] as $locale) {
     $file = "{$root}/l10n/{$locale}.json";
     if (!is_file($file)) {
         throw new RuntimeException("L10N-Katalog fehlt: l10n/{$locale}.json");
     }
     $decoded = json_decode((string)file_get_contents($file), true, 512, JSON_THROW_ON_ERROR);
     $catalogs[$locale] = $decoded['translations'] ?? [];
+}
+
+// Also verify that de.js and de_DE.js exist
+foreach (['de', 'de_DE'] as $locale) {
+    $file = "{$root}/l10n/{$locale}.js";
+    if (!is_file($file)) {
+        throw new RuntimeException("L10N-JS-Katalog fehlt: l10n/{$locale}.js");
+    }
 }
 
 $keys = [];
