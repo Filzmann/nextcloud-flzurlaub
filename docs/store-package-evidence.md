@@ -42,7 +42,7 @@ Baum); das Archiv entspricht exakt dem Commit-Stand `aeeccdd`.
   keine `*.log`, keine Symlinks.
 - **Secret-Scan des entpackten Archivs:** `grep -rIl "PRIVATE KEY\|BEGIN
   CERTIFICATE REQUEST"` → 0 Treffer. Keine Zertifikate, CSR oder privaten
-  Schlüssel im Paket; Signierung bleibt URL-STORE-08.
+  Schlüssel im Paket; Signierung siehe `docs/store-delivery-evidence.md`.
 
 ## URL-STORE-05: Lizenz-/Urheberrechtsinventar
 

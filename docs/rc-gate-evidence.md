@@ -38,8 +38,8 @@ orgsuite
 - **Nextcloud-Unterstützung**: `min-version="33"`, `max-version="35"` —
   Nextcloud 35.0.3.2 liegt im unterstützten Bereich.
 - **PHP-Mindestversion**: 8.3
-- **Signaturstatus**: noch kein `appinfo/signature.json` im Paket (Signierung ist
-  separater URL-STORE-08-Freigabeschritt).
+- **Signaturstatus**: Paket signiert (`appinfo/signature.json` enthalten), siehe
+  `docs/store-delivery-evidence.md` (URL-STORE-08).
 
 ### Store-Kandidat-Archiv
 
@@ -66,11 +66,11 @@ Build über das Parent-Skript `scripts/build-app-store-candidate.sh`:
 
 ### Zertifikatsantrag
 
-- **PR**: `nextcloud/app-certificate-requests` — **noch nicht gestellt**
-- **Datei**: `flzurlaub/flzurlaub.csr` (geplant)
+- **PR**: `nextcloud/app-certificate-requests` #1512 — **MERGED 2026-11-30**, Checks grün
+- **Datei**: `flzurlaub/flzurlaub.csr`
 - **Common Name (CN)**: `flzurlaub`
-- **Status**: **Pending Simon** — externer Schritt durch Simon, separate Freigabe
-- **Signierung/Upload**: verbleibende separate Freigabeschritte (URL-STORE-08).
+- **Status**: MERGED (Zertifikat `flzurlaub.crt` liegt im master-Branch)
+- **Signierung/Upload**: siehe `docs/store-delivery-evidence.md`.
 
 ## Lokale Nachweise zum Gate-Zeitpunkt
 
