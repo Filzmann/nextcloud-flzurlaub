@@ -28,7 +28,7 @@
     <section id="flz-vacation-calendar-view" class="flz-vacation-section" aria-labelledby="flz-vacation-plan-title">
         <header class="flz-vacation-section-head">
             <h2 id="flz-vacation-plan-title">Urlaubsplan</h2>
-            <p class="flz-vacation-legend"><span class="flz-vacation-request flz-vacation-request-planned">U?</span> geplant, Hinweis <span class="flz-vacation-request flz-vacation-request-approved">U</span> genehmigt, blockiert Kalenderzeiten <span class="flz-vacation-school-holiday-legend"><span class="flz-vacation-school-holiday-swatch" aria-hidden="true"></span> Berliner Schulferien</span> <span class="flz-vacation-public-holiday-legend"><span class="flz-vacation-public-holiday-swatch" aria-hidden="true"></span> gesetzliche Feiertage</span></p>
+            <p class="flz-vacation-legend"><span class="flz-vacation-request flz-vacation-request-planned">U?</span> geplant, Hinweis <span class="flz-vacation-request flz-vacation-request-approved">U</span> genehmigt, blockiert Kalenderzeiten <span class="flz-vacation-school-holiday-legend"><span class="flz-vacation-school-holiday-swatch" aria-hidden="true"></span> Schulferien</span> <span class="flz-vacation-public-holiday-legend"><span class="flz-vacation-public-holiday-swatch" aria-hidden="true"></span> gesetzliche Feiertage</span></p>
         </header>
         <p id="flz-vacation-holiday-status" class="flz-vacation-holiday-status" role="status" aria-live="polite"></p>
         <p class="flz-vacation-holiday-source">Quelle: <a href="https://www.openholidaysapi.org/" target="_blank" rel="noopener noreferrer">OpenHolidays API</a>, Datenlizenz ODbL.</p>

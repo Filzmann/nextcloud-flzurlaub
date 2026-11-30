@@ -133,6 +133,50 @@ for (const [date, name] of [['2026-12-24', 'Heiligabend'], ['2026-12-31', 'Silve
 holidays.replace({ schoolHolidays: [{ startDate: 'ungültig', endDate: '2026-02-07', name: 'Falsch' }] });
 if (holidays.schoolHolidayName('2026-02-02') !== '') throw new Error('Ungültige Serverdaten werden im Browser dargestellt.');
 
+// Region-dynamische Ferien-Labels: context.subdivisionCode wird auf den Bundeslandnamen gemappt.
+const regionHolidays = new context.window.FlzUrlaub.models.HolidayCalendar({
+    year: 2026,
+    cacheStatus: 'current',
+    context: { timezone: 'Europe/Berlin', countryCode: 'DE', subdivisionCode: 'DE-BY' },
+    schoolHolidays: [{ startDate: '2026-02-02', endDate: '2026-02-07', name: 'Winterferien' }],
+});
+if (regionHolidays.regionName() !== 'Bayern') throw new Error('DE-BY wird nicht auf den Bundeslandnamen Bayern gemappt.');
+const allRegions = {
+    'DE-BW': 'Baden-Württemberg', 'DE-BY': 'Bayern', 'DE-BE': 'Berlin', 'DE-BB': 'Brandenburg',
+    'DE-HB': 'Bremen', 'DE-HH': 'Hamburg', 'DE-HE': 'Hessen', 'DE-MV': 'Mecklenburg-Vorpommern',
+    'DE-NI': 'Niedersachsen', 'DE-NW': 'Nordrhein-Westfalen', 'DE-RP': 'Rheinland-Pfalz', 'DE-SL': 'Saarland',
+    'DE-SN': 'Sachsen', 'DE-ST': 'Sachsen-Anhalt', 'DE-SH': 'Schleswig-Holstein', 'DE-TH': 'Thüringen',
+};
+for (const [code, name] of Object.entries(allRegions)) {
+    if (new context.window.FlzUrlaub.models.HolidayCalendar({ context: { countryCode: 'DE', subdivisionCode: code } }).regionName() !== name) {
+        throw new Error(`Bundesland ${code} wird nicht korrekt gemappt.`);
+    }
+}
+const unknownRegion = new context.window.FlzUrlaub.models.HolidayCalendar({ context: { countryCode: 'DE', subdivisionCode: 'DE-XX' } });
+if (unknownRegion.regionName() !== 'DE-XX') throw new Error('Unbekannte Regioncodes fallen nicht auf den Code selbst zurück.');
+const noContext = new context.window.FlzUrlaub.models.HolidayCalendar({ schoolHolidays: [{ startDate: '2026-02-02', endDate: '2026-02-07', name: 'Winterferien' }] });
+if (noContext.regionName() !== '') throw new Error('Alt-Payload ohne context liefert keine Region.');
+
+const regionPlan = new context.window.FlzUrlaub.components.VacationPlan({
+    elements,
+    state: { year: 2026, teams: [], teamId: '', plan: { requests: [], holidays: regionHolidays.toArray() } },
+    holidays: regionHolidays,
+});
+const regionCell = regionPlan.renderDay({ uid: 'person-a', displayName: 'Person A', canApprove: true }, days[0]);
+if (!regionCell.children[0].attributes['aria-label'].includes('Schulferien Bayern: Winterferien')) {
+    throw new Error('Ferien-Label enthält nicht den gemappten Regionsnamen (Schulferien Bayern: Winterferien).');
+}
+const fallbackPlan = new context.window.FlzUrlaub.components.VacationPlan({
+    elements,
+    state: { year: 2026, teams: [], teamId: '', plan: { requests: [], holidays: noContext.toArray() } },
+    holidays: noContext,
+});
+const fallbackCell = fallbackPlan.renderDay({ uid: 'person-a', displayName: 'Person A', canApprove: true }, days[0]);
+if (!fallbackCell.children[0].attributes['aria-label'].includes('Schulferien: Winterferien')
+    || fallbackCell.children[0].attributes['aria-label'].includes('Schulferien :')) {
+    throw new Error('Fallback ohne context rendert nicht das neutrale Label (Schulferien: Winterferien).');
+}
+
 state.plan.holidays.cacheStatus = 'stale';
 plan.holidays.replace(state.plan.holidays);
 plan.renderHolidayStatus();

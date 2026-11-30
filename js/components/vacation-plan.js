@@ -42,7 +42,7 @@
             if (!status) return;
             const calendar = this.holidays.toArray();
             if (!this.state.plan) {
-                status.textContent = translate('flzurlaub', 'Berliner Ferien- und Feiertagsdaten werden geladen.');
+                status.textContent = translate('flzurlaub', 'Ferien- und Feiertagsdaten werden geladen.');
                 return;
             }
             if (calendar.cacheStatus === 'unavailable') {
@@ -51,8 +51,8 @@
             }
             const fetchedAt = this.dateTime(calendar.fetchedAt);
             status.textContent = calendar.cacheStatus === 'stale'
-                ? `${translate('flzurlaub', 'Berliner Ferien und Feiertage aus dem letzten erfolgreichen Abruf vom {date}. Die Aktualisierung ist derzeit nicht möglich.', {date: fetchedAt})}`
-                : `${translate('flzurlaub', 'Berliner Ferien und Feiertage von {source}, aktualisiert am {date}.', {source: calendar.source.name, date: fetchedAt})}`;
+                ? `${translate('flzurlaub', 'Ferien und Feiertage aus dem letzten erfolgreichen Abruf vom {date}. Die Aktualisierung ist derzeit nicht möglich.', {date: fetchedAt})}`
+                : `${translate('flzurlaub', 'Ferien und Feiertage von {source}, aktualisiert am {date}.', {source: calendar.source.name, date: fetchedAt})}`;
         }
 
         renderPlan() {
@@ -178,7 +178,7 @@
                 if (day.weekday === 7) th.classList.add('is-sunday');
                 if (publicHoliday) th.classList.add('is-public-holiday-column');
                 if (yearEndSpecial) th.classList.add('is-year-end-special');
-                const labels = [this.dateShort(day.date), this.weekdayName(day), yearEndSpecial, schoolHoliday && `${translate('flzurlaub', 'Berliner Schulferien: {name}', {name: schoolHoliday})}`, publicHoliday && `${translate('flzurlaub', 'Feiertag: {name}', {name: publicHoliday})}`].filter(Boolean);
+                const labels = [this.dateShort(day.date), this.weekdayName(day), yearEndSpecial, schoolHoliday && this.schoolHolidayLabel(schoolHoliday), publicHoliday && `${translate('flzurlaub', 'Feiertag: {name}', {name: publicHoliday})}`].filter(Boolean);
                 if (labels.length > 1) th.setAttribute('aria-label', labels.join(' – '));
                 th.append(this.monthHeader(day));
                 head.append(th);
@@ -205,7 +205,7 @@
             const cell = document.createElement('td');
             cell.dataset.day = day.date;
             cell.className = ['flz-vacation-vac-cell', status && `flz-vacation-vac-${status}`, status && 'has-vacation', day.weekday === 6 && 'is-saturday', day.weekday === 7 && 'is-sunday', publicHoliday && 'is-public-holiday-column', yearEndSpecial && 'is-year-end-special'].filter(Boolean).join(' ');
-            const title = [employee.displayName, this.dateShort(day.date), this.weekdayName(day), yearEndSpecial, schoolHoliday ? `${translate('flzurlaub', 'Berliner Schulferien: {name}', {name: schoolHoliday})}` : '', publicHoliday ? `${translate('flzurlaub', 'Feiertag: {name}', {name: publicHoliday})}` : '', status === 'approved' ? translate('flzurlaub', 'genehmigt') : status === 'planned' ? translate('flzurlaub', 'geplant') : ''].filter(Boolean).join(' – ');
+            const title = [employee.displayName, this.dateShort(day.date), this.weekdayName(day), yearEndSpecial, schoolHoliday ? this.schoolHolidayLabel(schoolHoliday) : '', publicHoliday ? `${translate('flzurlaub', 'Feiertag: {name}', {name: publicHoliday})}` : '', status === 'approved' ? translate('flzurlaub', 'genehmigt') : status === 'planned' ? translate('flzurlaub', 'geplant') : ''].filter(Boolean).join(' – ');
             if (employee.canApprove) {
                 const button = this.node('button', status === 'approved' ? 'U' : status === 'planned' ? 'U?' : '');
                 button.type = 'button';
@@ -219,6 +219,13 @@
                 if (status) cell.append(this.node('span', status === 'approved' ? 'U' : 'U?'));
             }
             return cell;
+        }
+
+        schoolHolidayLabel(name) {
+            const region = this.holidays.regionName();
+            return region
+                ? translate('flzurlaub', 'Schulferien {region}: {name}', {region, name})
+                : translate('flzurlaub', 'Schulferien: {name}', {name});
         }
 
         requestFor(uid, date) {
