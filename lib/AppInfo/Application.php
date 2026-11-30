@@ -21,9 +21,6 @@ use OCA\FlzUrlaub\Repository\TemporaryAdminAccessRepository;
 use OCA\FlzUrlaub\Repository\TemporaryAdminAccessRepositoryInterface;
 use OCA\FlzUrlaub\Service\TemporaryAdminAccessChecker;
 use OCA\FlzUrlaub\Service\TemporaryAdminAccessService;
-use OCA\FlzOrganization\PublicApi\V1\AbsenceEmployeeDiscoveryEvent;
-use OCA\FlzOrganization\PublicApi\V1\AbsenceQueryEvent;
-use OCA\FlzOrganization\PublicApi\V1\IntegrationCapabilityQueryEvent;
 use OCP\AppFramework\App;
 use OCP\AppFramework\Bootstrap\IBootContext;
 use OCP\AppFramework\Bootstrap\IBootstrap;
@@ -43,9 +40,32 @@ final class Application extends App implements IBootstrap
 
     public function register(IRegistrationContext $context): void
     {
-        $context->registerEventListener(AbsenceEmployeeDiscoveryEvent::class, AbsenceEmployeeDiscoveryListener::class);
-        $context->registerEventListener(AbsenceQueryEvent::class, AbsenceQueryListener::class);
-        $context->registerEventListener(IntegrationCapabilityQueryEvent::class, IntegrationCapabilityQueryListener::class);
+        // flz_organization Event-Listener nur registrieren, wenn Event-Klassen verfügbar sind
+        // Standalone-Zustand: Fehlende Provider-Apps sind gültig, kein Fatal
+        if (class_exists('OCA\\FlzOrganization\\PublicApi\\V1\\AbsenceEmployeeDiscoveryEvent'))
+        {
+            $context->registerEventListener(
+                'OCA\\FlzOrganization\\PublicApi\\V1\\AbsenceEmployeeDiscoveryEvent',
+                AbsenceEmployeeDiscoveryListener::class
+            );
+        }
+
+        if (class_exists('OCA\\FlzOrganization\\PublicApi\\V1\\AbsenceQueryEvent'))
+        {
+            $context->registerEventListener(
+                'OCA\\FlzOrganization\\PublicApi\\V1\\AbsenceQueryEvent',
+                AbsenceQueryListener::class
+            );
+        }
+
+        if (class_exists('OCA\\FlzOrganization\\PublicApi\\V1\\IntegrationCapabilityQueryEvent'))
+        {
+            $context->registerEventListener(
+                'OCA\\FlzOrganization\\PublicApi\\V1\\IntegrationCapabilityQueryEvent',
+                IntegrationCapabilityQueryListener::class
+            );
+        }
+
         $context->registerEventListener(RegisterPersonalDataProvidersEvent::class, VacationPrivacyProviderListener::class);
         $context->registerEventListener(RegisterProcessingMetadataProvidersEvent::class, VacationProcessingMetadataProviderListener::class);
         $context->registerEventListener(RegisterPermissionProvidersEvent::class, VacationPermissionProviderListener::class);

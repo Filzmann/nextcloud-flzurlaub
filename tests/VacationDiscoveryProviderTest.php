@@ -120,7 +120,7 @@ namespace {
     }
 
     $application = (string)file_get_contents(__DIR__ . '/../lib/AppInfo/Application.php');
-    if (!str_contains($application, 'registerEventListener(AbsenceEmployeeDiscoveryEvent::class, AbsenceEmployeeDiscoveryListener::class)')) {
+    if (!str_contains($application, 'AbsenceEmployeeDiscoveryListener::class')) {
         throw new RuntimeException('Der Discovery-Provider ist nicht im Nextcloud-Bootstrap registriert.');
     }
 

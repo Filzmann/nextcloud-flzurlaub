@@ -12,7 +12,6 @@ use OCA\FlzUrlaub\Exception\VacationOverlapException;
 use OCA\FlzUrlaub\Model\Vacation;
 use OCA\FlzUrlaub\Model\VacationTeam;
 use OCA\FlzUrlaub\Repository\VacationRepository;
-use OCA\FlzOrganization\PublicApi\V1\ScheduleConflictQueryEvent;
 use OCP\EventDispatcher\IEventDispatcher;
 
 /**
@@ -159,12 +158,25 @@ final class VacationService {
         $utc = new DateTimeZone('UTC');
         $start = new DateTimeImmutable($vacation->startDate() . ' 00:00:00', $utc);
         $end = (new DateTimeImmutable($vacation->endDate() . ' 00:00:00', $utc))->modify('+1 day');
-        $event = new ScheduleConflictQueryEvent($vacation->employeeUid(), $start, $end);
+        // Skip schedule conflict check if flz_organization provider is not available
+        // Standalone-Zustand: Fehlender Provider ist gültig, kein Fatal
+        if (!class_exists('OCA\\FlzOrganization\\PublicApi\\V1\\ScheduleConflictQueryEvent'))
+        {
+            return;
+        }
+
+        $event = new \OCA\FlzOrganization\PublicApi\V1\ScheduleConflictQueryEvent(
+            $vacation->employeeUid(),
+            $start,
+            $end
+        );
         $this->events->dispatchTyped($event);
         $conflicts = array_map(
             static fn($item): array => $item->toArray(),
             $event->conflicts(),
         );
-        if ($conflicts !== []) throw new VacationConflictException($conflicts);
+        if ($conflicts !== []) {
+            throw new VacationConflictException($conflicts);
+        }
     }
 }

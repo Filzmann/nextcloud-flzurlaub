@@ -5,7 +5,6 @@ declare(strict_types=1);
 namespace OCA\FlzUrlaub\Listener;
 
 use OCA\FlzUrlaub\Repository\VacationRepository;
-use OCA\FlzOrganization\PublicApi\V1\AbsenceEmployeeDiscoveryEvent;
 use OCP\EventDispatcher\Event;
 use OCP\EventDispatcher\IEventListener;
 
@@ -13,8 +12,9 @@ use OCP\EventDispatcher\IEventListener;
 final class AbsenceEmployeeDiscoveryListener implements IEventListener {
     public function __construct(private VacationRepository $vacations) {}
 
-    public function handle(Event $event): void {
-        if (!$event instanceof AbsenceEmployeeDiscoveryEvent) {
+    public function handle(Event $event): void
+    {
+        if (!$event instanceof \OCA\FlzOrganization\PublicApi\V1\AbsenceEmployeeDiscoveryEvent) {
             return;
         }
 

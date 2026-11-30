@@ -4,8 +4,6 @@ declare(strict_types=1);
 
 namespace OCA\FlzUrlaub\Service;
 
-use OCA\FlzOrganization\PublicApi\V1\Contract;
-use OCA\FlzOrganization\PublicApi\V1\HolidayCalendarProvider;
 use OCP\App\IAppManager;
 use OCP\Server;
 use Psr\Log\LoggerInterface;
@@ -44,10 +42,22 @@ class OrganizationHolidayCalendarService
             return null;
         }
 
-        if (!class_exists(Contract::class)
-            || !Contract::supports(self::SUPPORTED_CONTRACT_VERSION)
-            || !class_exists(HolidayCalendarProvider::class))
+        if (!class_exists('OCA\\FlzOrganization\\PublicApi\\V1\\Contract')
+            || !class_exists('OCA\\FlzOrganization\\PublicApi\\V1\\HolidayCalendarProvider'))
         {
+            return null;
+        }
+
+        try
+        {
+            if (!\OCA\FlzOrganization\PublicApi\V1\Contract::supports(self::SUPPORTED_CONTRACT_VERSION))
+            {
+                return null;
+            }
+        }
+        catch (\Throwable $error)
+        {
+            $this->logFailure($error);
             return null;
         }
 
@@ -70,8 +80,8 @@ class OrganizationHolidayCalendarService
 
     protected function resolveProvider(): HolidayCalendarProvider
     {
-        $provider = Server::get(HolidayCalendarProvider::class);
-        if (!$provider instanceof HolidayCalendarProvider)
+        $provider = Server::get('OCA\\FlzOrganization\\PublicApi\\V1\\HolidayCalendarProvider');
+        if (!$provider instanceof \OCA\FlzOrganization\PublicApi\V1\HolidayCalendarProvider)
         {
             throw new \UnexpectedValueException('Holiday V1 provider is not resolvable.');
         }
