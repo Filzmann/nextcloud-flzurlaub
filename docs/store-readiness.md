@@ -24,7 +24,7 @@ sind identisch zur Erhebung in `flzcalendar/docs/store-readiness.md` (CAL-STORE-
   Secrets oder privaten Schlüssel; `info.xml` valide und vollständig.
 - Code-Signing über Nextcloud-Zertifikat (`occ appstore:register`/`sign`), privater
   Schlüssel geheim, `appinfo/signature.json`, erneute Signierung nach jeder
-  Paketänderung — eigener späterer Freigabeschritt (URL-STORE-08).
+  Paketänderung — siehe `docs/store-delivery-evidence.md`.
 - Unterstützte Nextcloud-Versionen in `info.xml` (`min-version`/`max-version`);
   aktuell `33`–`35`.
 
