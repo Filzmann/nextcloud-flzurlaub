@@ -27,3 +27,12 @@ Stand: 30. November 2026
 
 ## 6. Reproduktionsbefehle
 - Alle Kommandos aus Abschnitt 2-4 als kopierbare Befehlsblöcke.
+
+## 7. Stabile Version 0.7.0 (2026-11-30)
+- Version in appinfo/info.xml auf 0.7.0 erhöht (Nachfolger der rc-Version), CHANGELOG ergänzt, PR gemerged (Commit 8a0d25a).
+- Signiertes Stable-Paket: GitHub-Release v0.7.0 in Filzmann/nextcloud-flzurlaub:
+  https://github.com/Filzmann/nextcloud-flzurlaub/releases/download/v0.7.0/flzurlaub-store-flzurlaub-stable-1-signed.tar.gz (HTTP 200 verifiziert)
+- SHA-256: 8ac475f30bbffb4b1196f9d60dce49318336da98b4cea3e8261548b852f53560
+- Release-Signatur (base64 sha512): /tmp/sig-flzurlaub-stable.txt
+- Signierung korrekt über das entpackte App-Verzeichnis (unpräfixierte Hash-Keys); `occ integrity:check-app flzurlaub --path=<entpackt>` Exit 0.
+- Store-Formular: neues Release 0.7.0, NC 33–35, URL + Signatur wie oben. Stable (kein „-" im Versionsstring) → auf Stable-Channel-Instanzen sichtbar.
