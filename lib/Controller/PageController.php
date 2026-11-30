@@ -18,7 +18,13 @@ final class PageController extends Controller {
     #[NoAdminRequired]
     public function index(): TemplateResponse {
         $canManageAdminAccess=$this->adminAccess->canManageGrants();
-        $showMissingAdminGrant=$this->adminAccess->currentAdminNeedsGrant();
+        $dpActive = false;
+        try {
+            $caps = \OCP\Server::get(\OCP\Capabilities\ICapabilitiesManager::class)->getCapabilities();
+            $dp = $caps['flz_data_protection'] ?? null;
+            $dpActive = is_array($dp) && ($dp['available'] ?? false) === true && ($dp['dpo_configured'] ?? false) === true;
+        } catch (\Throwable $e) { $dpActive = false; }
+        $showMissingAdminGrant = $dpActive && $this->adminAccess->currentAdminNeedsGrant();
         return new TemplateResponse(Application::APP_ID,'index',[
             'canManageAdminAccess'=>$canManageAdminAccess,
             'showMissingAdminGrant'=>$showMissingAdminGrant,
