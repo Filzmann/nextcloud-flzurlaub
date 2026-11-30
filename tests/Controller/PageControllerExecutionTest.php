@@ -4,7 +4,7 @@ declare(strict_types=1);
 
 namespace OCP { interface IRequest {} }
 namespace OCP\Capabilities { interface ICapabilitiesManager { public function getCapabilities(): array; } }
-namespace OCP { final class Server { public static ?\OCP\Capabilities\ICapabilitiesManager $capabilitiesManager = null; public static function get(string $class): mixed { if ($class === \OCP\Capabilities\ICapabilitiesManager::class) { if (self::$capabilitiesManager === null) throw new \RuntimeException('kein Capability-Manager registriert'); return self::$capabilitiesManager; } throw new \RuntimeException('unbekannter Dienst: ' . $class); } } }
+namespace OCP { final class Server { public static ?\OCP\Capabilities\ICapabilitiesManager $capabilitiesManager = null; public static function get(string $class): mixed { if ($class === '\\OC\\CapabilitiesManager') { if (self::$capabilitiesManager === null) throw new \RuntimeException('kein Capability-Manager registriert'); return self::$capabilitiesManager; } throw new \RuntimeException('unbekannter Dienst: ' . $class); } } }
 namespace OCP\AppFramework { class Controller { public function __construct(string $appName,\OCP\IRequest $request){} } }
 namespace OCP\AppFramework\Http { final class TemplateResponse { public function __construct(public string $app,public string $template,public array $params=[]){} } }
 namespace OCP\AppFramework\Http\Attribute { #[\Attribute] final class NoAdminRequired {} #[\Attribute] final class NoCSRFRequired {} }
