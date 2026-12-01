@@ -1,5 +1,12 @@
 # Changelog
 
+## 0.7.1 (2026-12-01)
+
+- Provider-Missing-Guards: Fehlende oder zu alte optionale Provider-Apps
+  (`flz_organization`, `flz_data_protection`, `flz_permission_matrix`) fuehren
+  nicht mehr zu HTTP 500 ("Class not found"), sondern zu fail-closed
+  Standalone-Verhalten. Store-Installation allein ist damit fehlerfrei nutzbar.
+
 ## 0.7.0 (2026-11-30)
 
 - Stabile Version für den offiziellen Nextcloud App Store (Nachfolger von 0.7.0-rc.2).
