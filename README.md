@@ -22,7 +22,12 @@ erst wieder als Auslieferungsnachweis gelten, wenn sein `install.sh` diese
 Laufzeitabhängigkeit prüft und installiert; ab dem zweiten FLZ-Fachprodukt
 aktiviert es zusätzlich OrgSuite.
 
-Filzmann Urlaubsplanung funktioniert einzeln. Ohne Filzmann Kalender bleibt die Urlaubsplanung vollständig nutzbar; die automatische Prüfung genehmigter Urlaube gegen Dienste und Termine entfällt und wird sichtbar erklärt.
+Filzmann Urlaubsplanung funktioniert einzeln — auch installiert direkt aus
+dem Nextcloud App Store ohne Begleit-Apps. Fehlende oder zu alte optionale
+Provider (`flz_organization`, Filzmann Kalender) erzeugen keine Fehler,
+sondern fail-closed Standalone-Verhalten. Ohne Filzmann Kalender bleibt die
+Urlaubsplanung vollständig nutzbar; die automatische Prüfung genehmigter
+Urlaube gegen Dienste und Termine entfällt und wird sichtbar erklärt.
 
 Der Befehl `flzurlaub:demo:seed` erzeugt synthetische Testdaten und wird nicht automatisch ausgeführt.
 
