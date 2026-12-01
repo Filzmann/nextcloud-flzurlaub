@@ -36,3 +36,13 @@ Stand: 30. November 2026
 - Release-Signatur (base64 sha512): /tmp/sig-flzurlaub-stable.txt
 - Signierung korrekt über das entpackte App-Verzeichnis (unpräfixierte Hash-Keys); `occ integrity:check-app flzurlaub --path=<entpackt>` Exit 0.
 - Store-Formular: neues Release 0.7.0, NC 33–35, URL + Signatur wie oben. Stable (kein „-" im Versionsstring) → auf Stable-Channel-Instanzen sichtbar.
+
+## 8. Patch-Release 0.7.1 (2026-12-01) — Provider-Missing-Guards
+- Version in appinfo/info.xml auf 0.7.1 erhöht, CHANGELOG ergänzt, PR #28 gemerged.
+- Guards: fehlende/alte optionale Provider-Apps (`flz_organization`, `flz_data_protection`, `flz_permission_matrix`) erzeugen kein HTTP 500 mehr, sondern fail-closed Standalone-Verhalten (PR #26). DDEV-Nachweis: ohne Provider-Apps Seite + /api/teams HTTP 200.
+- Signiertes Patch-Paket: GitHub-Release v0.7.1 in Filzmann/nextcloud-flzurlaub:
+  https://github.com/Filzmann/nextcloud-flzurlaub/releases/download/v0.7.1/flzurlaub-store-flzurlaub-stable-2-signed.tar.gz (HTTP 200 verifiziert)
+- SHA-256: 636603d829b2db1384f628ee7bd043992538da47c82685c4ed7ddb333f8f2392
+- Release-Signatur (base64 sha512, gegen flzurlaub.crt verifiziert): /tmp/storesign2/dist/flzurlaub-store-flzurlaub-stable-2-signed.tar.gz.sig
+- Store-Upload via API (JSON): HTTP 200 am 2026-12-01; Store-Seite apps/flzurlaub listet 0.7.0 + 0.7.1. apps.json-CDN puffert (max-age 14400s).
+- Production-Regel: ADR 0005 im Parent (keine breaking changes ab Store-Release).
