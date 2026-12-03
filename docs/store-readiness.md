@@ -91,3 +91,14 @@ unberührt.
   Rohtext-Gate matcht nur `<description>` ohne Attribute; `lang`-versehene
   Beschreibungen sind bereits lokalisiert. `php tests/run.php` und
   `node tests/run-js.mjs` grün (29.11.2026).
+
+## Store-Kandidat rc-gate-2026-12-03 (03.12.2026)
+
+`scripts/build-app-store-candidate.sh --app flzurlaub --label rc-gate-2026-12-03`
+aus sauberem Commit 1a13a27: alle Maschinenprüfungen OK (Archivwurzel
+`flzurlaub/`, keine Entwicklungsdateien, AGPL-Lizenz, l10n-Kataloge, kein
+LocalBase-Bezug, Handbuch-Vertrag vollständig, PHP-Lint, Handbuch-PDF mit
+eingebetteten Screenshots im Paket). Artefakt + Evidence:
+`dist/flzurlaub-store-rc-gate-2026-12-03.tar.gz(.evidence.json)`.
+DDEV-Runtime auf NC 35.0.3 grün: `tests/access-matrix-ddev-smoke.sh` exit 0
+(inkl. Modus-Wechsel own → organization → own).
