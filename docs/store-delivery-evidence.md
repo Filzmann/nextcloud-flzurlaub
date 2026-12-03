@@ -46,3 +46,10 @@ Stand: 30. November 2026
 - Release-Signatur (base64 sha512, gegen flzurlaub.crt verifiziert): /tmp/storesign2/dist/flzurlaub-store-flzurlaub-stable-2-signed.tar.gz.sig
 - Store-Upload via API (JSON): HTTP 200 am 2026-12-01; Store-Seite apps/flzurlaub listet 0.7.0 + 0.7.1. apps.json-CDN puffert (max-age 14400s).
 - Production-Regel: ADR 0005 im Parent (keine breaking changes ab Store-Release).
+
+## 9. Minor-Release 0.8.0 (2026-12-03)
+- Version 0.8.0 in `appinfo/info.xml` (MINOR wegen additiver Funktion, ADR 0005), CHANGELOG ergänzt; Commit 9a51563 auf Branch `docs/evidence-0.7.1` (gepusht).
+- Inhalt: Teamsichtbarkeit pro Person gefiltert + app-lokal konfigurierbar (Admin-API `GET/POST /api/admin/settings`, IAppConfig `visibility_settings`, Admin-Panel), EB-Genehmigung über ASN-Teammitgliedschaft gefixt, Holiday-V1-Consumer-Fix, Handbuch-Screenshots; DDEV-Access-Matrix inkl. Modus-Wechsel grün.
+- Store-Kandidat: `dist/flzurlaub-store-0.8.0.tar.gz` (Gate grün); signiert `dist/flzurlaub-store-v0.8.0-signed.tar.gz`, SHA-256 `616b318a0ea5e8a9749a05d1457544a073275480ffa77e2828742ae16e2c0040`; signature.json 117 Hashes; `occ integrity:check-app` Exit 0 + manuell sha512 117/117.
+- GitHub-Release v0.8.0 (Commit 9a51563): https://github.com/Filzmann/nextcloud-flzurlaub/releases/download/v0.8.0/flzurlaub-store-v0.8.0-signed.tar.gz (HTTP 200 verifiziert).
+- Store-Upload: POST /api/v1/apps/releases (JSON) → HTTP 201 am 2026-12-03; Store-Seite apps/flzurlaub listet 0.8.0.
