@@ -2,6 +2,8 @@
 
 ## Unreleased
 
+## 0.8.0 (2026-12-03)
+
 - Handbuch: echte Screenshots aus der DDEV-Demo-Umgebung statt Platzhaltern
   (`docs/manual/screenshots/hauptansicht.png`, `bedienung.png`, `admin.png`;
   Jahresmatrix Assistenzteam C 2026 mit genehmigtem Urlaub, Bedienkopf mit
