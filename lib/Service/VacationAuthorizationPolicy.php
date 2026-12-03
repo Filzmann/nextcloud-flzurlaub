@@ -73,10 +73,21 @@ final class VacationAuthorizationPolicy
     {
         $definition = $this->definition();
         $ebGroup = $definition->roleGroupId('eb');
-        return $ebGroup !== null
-            && in_array($ebGroup, $actorGroups, true)
-            && $definition->roleKeysForGroups($targetGroups) === []
-            && array_intersect($this->asnTeamCodes($actorGroups), $this->asnTeamCodes($targetGroups)) !== [];
+        if ($ebGroup === null || !in_array($ebGroup, $actorGroups, true))
+        {
+            return false;
+        }
+        // Die ASN-Teammitgliedschaft ist die massgebliche AS-Zuordnung; Leitungsrollen
+        // (EB, BL, Stv. BL) innerhalb des Teams bleiben der Hierarchie vorbehalten.
+        foreach (['eb', 'bl', 'deputy_bl'] as $leadRole)
+        {
+            $leadGroup = $definition->roleGroupId($leadRole);
+            if ($leadGroup !== null && in_array($leadGroup, $targetGroups, true))
+            {
+                return false;
+            }
+        }
+        return array_intersect($this->asnTeamCodes($actorGroups), $this->asnTeamCodes($targetGroups)) !== [];
     }
 
     private function isEnabledPeer(array $actorGroups, array $targetGroups, array $peerGroups): bool

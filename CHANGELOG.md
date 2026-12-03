@@ -1,5 +1,41 @@
 # Changelog
 
+## Unreleased
+
+- Handbuch: echte Screenshots aus der DDEV-Demo-Umgebung statt Platzhaltern
+  (`docs/manual/screenshots/hauptansicht.png`, `bedienung.png`, `admin.png`;
+  Jahresmatrix Assistenzteam C 2026 mit genehmigtem Urlaub, Bedienkopf mit
+  eigenem Urlaubsformular, Admin-Panel Teamsichtbarkeit) und
+  Beschreibungen im Manifest `screenshots.tsv` aktualisiert.
+- Teamsichtbarkeit app-lokal konfigurierbar: Admin-Einstellungen (Teamansicht
+  `own`/`organization`, BL-Flag), Admin-API `GET/POST /api/admin/settings`
+  (nur native Admins, POST CSRF-geschützt und validiert), Persistenz als
+  IAppConfig-JSON (`visibility_settings`). Die Konfiguration greift nur in den
+  Lesepfaden (Teamkatalog, Personensicht) — Schreib- und Genehmigungsrechte
+  bleiben unverändert (Trennung Berechtigung/Rolle).
+- Teamkatalog pro Person gefiltert (Default-Modus `own`): Jede Person sieht nur ihre eigenen Teams —
+  eigene ASN-Teams (ASN-Mitgliedschaft) sowie die Teams der eigenen
+  Bürozuordnung (Büro-Ansicht des eigenen Bereichs, EB zusätzlich die EB-Ansicht
+  des eigenen Büros; rollenbasierte Fachgruppen-Ansichten bleiben rollenbasiert).
+  Die Büroleitung (BL und Stv. BL) sieht alle Teams des eigenen Büros inklusive
+  der ASN-Teams, deren zuständige EB in diesem Büro ist, samt deren Mitgliedern.
+  Native Admins mit aktiver app-lokaler Vollzugriffsfreigabe sehen weiterhin
+  alle Teams. Fremdzugriff auf nicht sichtbare Teams liefert serverseitig 404.
+- Genehmigung durch die zuständige EB gefixt: Die ASN-Teammitgliedschaft ist
+  die massgebliche AS-Zuordnung — die EB genehmigt und bearbeitet alle
+  Teammitglieder ihres ASN-Teams, auch wenn diese weitere Organigrammrollen
+  tragen (z. B. `admin` in Team C). Andere EB sowie BL/Stv. BL im selben Team
+  bleiben ausgeschlossen. BL und Stv. BL genehmigen EB und BO ihres Büros
+  (ASN-unabhängig); BO-Peers bleiben auf die explizite Backend-Freigabe
+  beschränkt.
+- Fix Holiday-V1-Consumer: `OrganizationHolidayCalendarService::resolveProvider()`
+  hatte keinen `use`-Import für `HolidayCalendarProvider`; der Rückgabetyp löste
+  sich dadurch zu einer nicht existierenden Klasse im eigenen Namespace auf, der
+  TypeError wurde still zu `null` (UI: „Ferien- und Feiertagsdienst nicht
+  erreichbar“). Regressionstest
+  `tests/OrganizationHolidayCalendarServiceTest.php` gegen die echte
+  Provider-Kette mit gefülltem Cache.
+
 ## 0.7.1 (2026-12-01)
 
 - Provider-Missing-Guards: Fehlende oder zu alte optionale Provider-Apps

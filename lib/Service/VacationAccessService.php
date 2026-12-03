@@ -30,6 +30,17 @@ final class VacationAccessService {
         return $this->session->getUser();
     }
 
+    /** @return list<string> Gruppen-IDs des aktuellen Akteurs; leer für anonyme Sessions. */
+    public function currentUserGroups(): array {
+        $actor = $this->currentUser();
+        return $actor === null ? [] : $this->groupIds($actor);
+    }
+
+    public function hasFullAdminAccess(): bool {
+        $actor = $this->currentUser();
+        return $actor !== null && $this->hasActiveAdminGrant($actor->getUID());
+    }
+
     public function canView(): bool {
         return $this->currentUser() !== null;
     }
@@ -55,7 +66,7 @@ final class VacationAccessService {
 
         return $this->visibility->canView(
             $actor->getUID(),
-            $this->hasFullAdminAccess($actor->getUID()),
+            $this->hasActiveAdminGrant($actor->getUID()),
             $this->groupIds($actor),
             $target->getUID(),
             $this->groupIds($target),
@@ -67,7 +78,7 @@ final class VacationAccessService {
         $actor = $this->currentUser();
         if ($actor === null) return [];
         $actorGroups = $this->groupIds($actor);
-        $isAdmin = $this->hasFullAdminAccess($actor->getUID());
+        $isAdmin = $this->hasActiveAdminGrant($actor->getUID());
         $users = [];
         $definition = $this->organization->definition();
         if ($definition === null) return [];
@@ -121,7 +132,7 @@ final class VacationAccessService {
 
         $actorGroups = $this->groupIds($actor);
         $targetGroups = $this->groupIds($target);
-        if ($this->hasFullAdminAccess($actor->getUID())) return true;
+        if ($this->hasActiveAdminGrant($actor->getUID())) return true;
 
         if ($approval) {
             return $this->authorization->canApprove(
@@ -146,7 +157,7 @@ final class VacationAccessService {
         return array_map('strval', $this->groups->getUserGroupIds($user));
     }
 
-    private function hasFullAdminAccess(string $uid): bool {
+    private function hasActiveAdminGrant(string $uid): bool {
         return $this->groups->isAdmin($uid) && $this->temporaryAdminAccess->hasActiveGrant($uid);
     }
 

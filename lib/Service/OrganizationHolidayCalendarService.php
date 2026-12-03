@@ -4,6 +4,7 @@ declare(strict_types=1);
 
 namespace OCA\FlzUrlaub\Service;
 
+use OCA\FlzOrganization\PublicApi\V1\HolidayCalendarProvider;
 use OCP\App\IAppManager;
 use OCP\Server;
 use Psr\Log\LoggerInterface;

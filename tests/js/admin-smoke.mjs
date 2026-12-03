@@ -28,6 +28,7 @@ function makeClassList(el)
     return (
     {
         add: (...names) => names.forEach(name => el.classes.add(name)),
+        remove: (...names) => names.forEach(name => el.classes.delete(name)),
     });
 }
 
@@ -221,6 +222,57 @@ async function flush(times = 10)
         requests: [],
     });
     runInNewContext(source, context, { filename: fileURLToPath(adminUrl) });
+}
+
+// Positiv: Sichtbarkeits-Panel lädt die Einstellungen und speichert sie per POST.
+{
+    const mode = element();
+    mode.value = 'own';
+    const officeLeadAll = element();
+    const save = element();
+    const notice = element();
+    const requests = [];
+    const context = buildContext(
+    {
+        elements:
+        {
+            'flz-vacation-demo-confirm': element(),
+            'flz-vacation-demo-install': element(),
+            'flz-vacation-demo-notice': element(),
+            'flz-vacation-admin-team-mode': mode,
+            'flz-vacation-admin-office-lead-all': officeLeadAll,
+            'flz-vacation-admin-visibility-save': save,
+            'flz-vacation-admin-visibility-notice': notice,
+        },
+        requests,
+    });
+    // ApiClient der gemeinsamen Hülle antwortet auf GET /api/admin/settings mit den gespeicherten Werten.
+    context.window.OCA.FlzUrlaub.Shared.api.ApiClient = class
+    {
+        async request(path, options = {})
+        {
+            requests.push({ path, options });
+            if (path === '/api/admin/settings' && (!options.method || options.method === 'GET'))
+            {
+                return { settings: { teamMode: 'organization', officeLeadAllOfficeTeams: false } };
+            }
+            return { settings: { teamMode: mode.value, officeLeadAllOfficeTeams: officeLeadAll.checked } };
+        }
+    };
+    runInNewContext(source, context, { filename: fileURLToPath(adminUrl) });
+    await flush();
+    if (mode.value !== 'organization') throw new Error('Geladener Modus wird nicht in die Auswahl übernommen.');
+    if (officeLeadAll.checked !== false) throw new Error('Geladenes BL-Flag wird nicht in die Checkbox übernommen.');
+    mode.value = 'own';
+    officeLeadAll.checked = true;
+    await save.listeners.click();
+    await flush();
+    const post = requests.find(r => r.path === '/api/admin/settings' && r.options.method === 'POST');
+    if (!post) throw new Error('Speichern löst keinen POST auf /api/admin/settings aus.');
+    if (post.options.body !== JSON.stringify({ teamMode: 'own', officeLeadAllOfficeTeams: true })) throw new Error('POST-Body enthält nicht die UI-Werte: ' + post.options.body);
+    if (!notice.classes.has('is-success')) throw new Error('Erfolgreiches Speichern muss is-success melden.');
+    if (notice.textContent !== 'Sichtbarkeit gespeichert.') throw new Error('Erfolgsmeldung fehlt: ' + notice.textContent);
+    if (save.disabled !== false) throw new Error('Speichern-Button muss nach Abschluss wieder bedienbar sein.');
 }
 
 console.log('Filzmann Urlaubsplanung admin smoke: OK');

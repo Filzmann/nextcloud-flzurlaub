@@ -3,6 +3,10 @@
 declare(strict_types=1);
 
 namespace OCP {
+    interface IAppConfig {
+        public function getValueString(string $appId, string $key, string $default = ''): string;
+        public function setValueString(string $appId, string $key, string $value): void;
+    }
     interface IGroupManager {
         public function get($gid);
         public function getUserGroupIds($user);
@@ -41,6 +45,7 @@ namespace {
     use OCA\FlzUrlaub\Service\VacationAuthorizationPolicy;
     use OCA\FlzUrlaub\Service\VacationSettingsService;
     use OCA\FlzUrlaub\Service\VacationVisibilityPolicy;
+    use OCA\FlzUrlaub\Service\VacationVisibilitySettings;
     use OCA\FlzUrlaub\Service\TemporaryAdminAccessChecker;
     use OCA\FlzUrlaub\Tests\Support\FixedOrganizationGateway;
     use OCP\IGroupManager;
@@ -65,7 +70,13 @@ namespace {
     };
 
     $organization = FixedOrganizationGateway::defaults();
-    $visibility = new VacationVisibilityPolicy($organization);
+    $config = new class implements \OCP\IAppConfig {
+        public array $values = [];
+        public function getValueString(string $appId, string $key, string $default = ''): string { return $this->values[$appId][$key] ?? $default; }
+        public function setValueString(string $appId, string $key, string $value): void { $this->values[$appId][$key] = $value; }
+    };
+    $visibilitySettings = new VacationVisibilitySettings($config);
+    $visibility = new VacationVisibilityPolicy($organization, $groups, $visibilitySettings);
     $authorization = new VacationAuthorizationPolicy($organization);
     $settings = new VacationSettingsService();
     $adminAccess = new TemporaryAdminAccessChecker();
@@ -111,6 +122,15 @@ namespace {
     $settings->approveGroups = [];
     $assert($access->canManage('target') === true, 'Peer-Bearbeitungsrecht für geplante Urlaube wird nicht angewendet.');
     $assert($access->canApprove('target') === false, 'Peer-Genehmigung ist trotz deaktiviertem Einzelrecht aktiv.');
+
+    // Trennung Berechtigung/Rolle: Sichtbarkeits-Konfiguration ändert keine Schreib- oder Genehmigungsrechte.
+    $groups->memberships = ['admin' => ['EB', 'Bereich-West', 'ASN-TeamA'], 'target' => ['Buero', 'Stab-HR', 'Bereich-West', 'ASN-TeamA']];
+    $decisions = [];
+    foreach ([['teamMode' => 'own', 'officeLeadAllOfficeTeams' => true], ['teamMode' => 'own', 'officeLeadAllOfficeTeams' => false], ['teamMode' => 'organization', 'officeLeadAllOfficeTeams' => true]] as $mode) {
+        $visibilitySettings->save($mode);
+        $decisions[] = [$access->canManage('target'), $access->canApprove('target')];
+    }
+    $assert($decisions === [[true, true], [true, true], [true, true]], 'Sichtbarkeits-Konfiguration verändert Berechtigungsentscheidungen: ' . json_encode($decisions));
 
     echo "VacationAccessService deny-by-default tests passed\n";
 }

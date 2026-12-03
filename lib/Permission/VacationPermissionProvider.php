@@ -74,7 +74,7 @@ final class VacationPermissionProvider implements PermissionProvider
         $eb = (string)$definition->roleGroupId('eb');
         foreach ($teams as $team)
         {
-            $rules[] = $this->rule('Urlaub', $team, 'Genehmigung durch zuständige Einsatzbegleitung; ausschließlich AS des gemeinsamen Teams', 'vacation.approve-team', 'Urlaub von AS des Teams genehmigen', 'team:' . $team, PermissionCondition::all([PermissionCondition::group($team), PermissionCondition::group($eb)]));
+            $rules[] = $this->rule('Urlaub', $team, 'Genehmigung durch zuständige Einsatzbegleitung für alle Teammitglieder; andere EB sowie BL/Stv. BL im Team bleiben ausgenommen', 'vacation.approve-team', 'Urlaub von Teammitgliedern genehmigen', 'team:' . $team, PermissionCondition::all([PermissionCondition::group($team), PermissionCondition::group($eb)]));
         }
 
         $asnPeer = $this->source->asnPeerGroup();

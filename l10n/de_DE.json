@@ -94,6 +94,17 @@
   "Wiebke Hahn (EB West, Stv. BL)": "Wiebke Hahn (EB West, Stv. BL)",
   "Zielkonto ist keine aktuelle Nextcloud-Administration.": "Zielkonto ist keine aktuelle Nextcloud-Administration.",
   "genehmigt": "genehmigt",
-  "geplant": "geplant"
-}
+  "geplant": "geplant",
+  "Die Sichtbarkeits-Einstellungen sind ungültig.": "Die Sichtbarkeits-Einstellungen sind ungültig.",
+  "Die Einstellungen konnten nicht gespeichert werden.": "Die Einstellungen konnten nicht gespeichert werden.",
+  "Teamsichtbarkeit": "Teamsichtbarkeit",
+  "Jede Person sieht nur ihre eigenen Teams (ASN-Team oder Bürozuordnung). Die Büroleitung sieht alle Teams des eigenen Büros.": "Jede Person sieht nur ihre eigenen Teams (ASN-Team oder Bürozuordnung). Die Büroleitung sieht alle Teams des eigenen Büros.",
+  "Die Sichtbarkeit betrifft nur die Anzeige; Schreib- und Genehmigungsrechte bleiben unverändert.": "Die Sichtbarkeit betrifft nur die Anzeige; Schreib- und Genehmigungsrechte bleiben unverändert.",
+  "Teamansicht": "Teamansicht",
+  "Nur eigene Teams (ASN/Büro)": "Nur eigene Teams (ASN/Büro)",
+  "Alle Organigrammansichten": "Alle Organigrammansichten",
+  "Büroleitung sieht alle Teams des eigenen Büros": "Büroleitung sieht alle Teams des eigenen Büros",
+  "Einstellungen speichern": "Einstellungen speichern",
+  "Sichtbarkeit gespeichert.": "Sichtbarkeit gespeichert."
+ }
 }

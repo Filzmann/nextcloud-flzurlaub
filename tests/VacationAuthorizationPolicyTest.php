@@ -70,7 +70,19 @@ if (!$planned('eb', ['EB', 'Bereich-West', 'ASN-TeamA'], 'as', ['ASN-TeamA'])) t
 if (!$approve('eb', ['EB', 'Bereich-West', 'ASN-TeamA'], 'as', ['ASN-TeamA'])) throw new RuntimeException('Zuständige EB kann Teamurlaub nicht genehmigen.');
 if ($approve('eb', ['EB', 'Bereich-West', 'ASN-TeamA'], 'as', ['ASN-TeamB'])) throw new RuntimeException('EB genehmigt Urlaub eines fremden ASN-Teams.');
 if ($approve('eb-a', ['EB', 'Bereich-West', 'ASN-TeamA'], 'eb-b', ['EB', 'Bereich-West', 'ASN-TeamA'])) throw new RuntimeException('EB-Teamzuständigkeit wird unzulässig auf andere EB erweitert.');
-if ($planned('eb', ['EB', 'Bereich-West', 'ASN-TeamA'], 'office', ['Buero', 'Bereich-West', 'ASN-TeamA'])) throw new RuntimeException('Eine manipulierte ASN-Mitgliedschaft macht Organigramm-Mitarbeitende zu AS-Unterstellten.');
+// ASN-Mitgliedschaft ist die massgebliche AS-Zuordnung: Teammitglieder mit Organigrammrolle (z. B. admin im Team C) sind ebenfalls AS-Unterstellte der zuständigen EB.
+if (!$planned('eb', ['EB', 'Bereich-West', 'ASN-TeamA'], 'member-with-role', ['Buero', 'Stab-HR', 'Bereich-West', 'ASN-TeamA'])) throw new RuntimeException('Zuständige EB kann geplantes Teammitglied mit Organigrammrolle nicht bearbeiten.');
+if (!$approve('eb', ['EB', 'Bereich-West', 'ASN-TeamA'], 'member-with-role', ['Buero', 'Stab-HR', 'Bereich-West', 'ASN-TeamA'])) throw new RuntimeException('Zuständige EB kann Teammitglied mit Organigrammrolle nicht genehmigen.');
+if ($approve('eb', ['EB', 'Bereich-West', 'ASN-TeamA'], 'bl-member', ['BL', 'Bereich-West', 'ASN-TeamA'])) throw new RuntimeException('EB genehmigt die Büroleitung des eigenen ASN-Teams.');
+if ($approve('eb', ['EB', 'Bereich-West', 'ASN-TeamA'], 'stvbl-member', ['StvBL', 'Bereich-West', 'ASN-TeamA'])) throw new RuntimeException('EB genehmigt die stellvertretende Büroleitung des eigenen ASN-Teams.');
+if ($approve('eb', ['EB', 'Bereich-West', 'ASN-TeamA'], 'office-no-team', ['Buero', 'Bereich-West'])) throw new RuntimeException('EB genehmigt Organigramm-Mitglied ohne ASN-Teammitgliedschaft.');
+
+// Büroleitung und stellvertretende Büroleitung genehmigen EB und BO ihres Büros; ASN spielt dabei keine Rolle.
+if (!$approve('bl', ['BL', 'Bereich-West'], 'eb', ['EB', 'Bereich-West'])) throw new RuntimeException('BL kann EB des eigenen Büros nicht genehmigen.');
+if (!$approve('stvbl', ['StvBL', 'Bereich-West'], 'eb', ['EB', 'Bereich-West'])) throw new RuntimeException('Stv. BL kann EB des eigenen Büros nicht genehmigen.');
+if (!$approve('stvbl', ['StvBL', 'Bereich-West'], 'office', ['Buero', 'Bereich-West'])) throw new RuntimeException('Stv. BL kann BO des eigenen Büros nicht genehmigen.');
+if ($approve('bl', ['BL', 'Bereich-West'], 'eb', ['EB', 'Bereich-Sued'])) throw new RuntimeException('BL genehmigt EB eines fremden Büros.');
+if ($approve('bl', ['BL', 'Bereich-West'], 'as', ['ASN-TeamA'])) throw new RuntimeException('BL genehmigt AS; dafür ist die zuständige EB zuständig.');
 
 if ($planned('peer-a', ['PFK'], 'peer-b', ['PFK'])) throw new RuntimeException('Peer-Bearbeitung ist ohne ausdrückliche Berechtigung aktiv.');
 if (!$planned('peer-a', ['PFK'], 'peer-b', ['PFK'], ['PFK'])) throw new RuntimeException('Ausdrücklich berechtigte Peers können geplante Urlaube nicht bearbeiten.');
@@ -150,6 +162,22 @@ foreach (['canManagePlanned', 'canApprove'] as $action)
     if (!$realPolicy->$action('eb', ['EB', 'Bereich-West', 'ASN-TeamA'], 'as', ['ASN-TeamA'], []))
     {
         throw new RuntimeException($action . ': responsible EB must remain authorized for its ASN team.');
+    }
+    if (!$realPolicy->$action('eb', ['EB', 'Bereich-West', 'ASN-TeamA'], 'member-with-role', ['Buero', 'Stab-HR', 'Bereich-West', 'ASN-TeamA'], []))
+    {
+        throw new RuntimeException($action . ': responsible EB must remain authorized for ASN team members holding org roles.');
+    }
+    if ($realPolicy->canApprove('eb', ['EB', 'Bereich-West', 'ASN-TeamA'], 'bl-member', ['BL', 'Bereich-West', 'ASN-TeamA'], []))
+    {
+        throw new RuntimeException('canApprove: EB must not approve office leadership within its ASN team.');
+    }
+    if (!$realPolicy->canApprove('bl', ['BL', 'Bereich-West'], 'eb', ['EB', 'Bereich-West'], []))
+    {
+        throw new RuntimeException('canApprove: BL must approve EB of the same office.');
+    }
+    if (!$realPolicy->canApprove('stvbl', ['StvBL', 'Bereich-West'], 'office', ['Buero', 'Bereich-West'], []))
+    {
+        throw new RuntimeException('canApprove: deputy BL must approve BO of the same office.');
     }
     if ($realPolicy->$action('peer-a', ['PFK'], 'peer-b', ['PFK'], []))
     {
