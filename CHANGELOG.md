@@ -2,6 +2,8 @@
 
 ## Unreleased
 
+- Store-Auftritt überarbeitet (beauftragt Simon, 04.12.2026): neues Filzmann-App-Icon (`img/app.svg`, Markenfarbe #245b78 mit Koffer-Motiv), Markdown-Beschreibungen de/en in `appinfo/info.xml` mit Feature-Liste und dezentem Verweis auf https://simonbeyer.de/filzmann/ sowie ein Store-Screenshot (`<screenshot>`-URL auf simonbeyer.de, lokale Kopie in `img/screenshots/`).
+
 ## 0.8.0 (2026-12-03)
 
 - Handbuch: echte Screenshots aus der DDEV-Demo-Umgebung statt Platzhaltern
