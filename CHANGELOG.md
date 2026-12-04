@@ -1,5 +1,9 @@
 # Changelog
 
+## Unreleased
+
+- Migration auf das zentrale Kategorie-A-Modul `SuiteNavigation` aus `flz_shared` 0.5.0 (orgsuite-SuiteMenuCapability-Consumer-Regel Simon 2026-12-01): Vendor-Bundle `vendor/flz-shared` neu gebaut (Lock-Version 0.5.0, inkl. `SuiteNavigation/StandaloneNavigationListener` und `SuiteMenuReader` mit korrekter NC-Schnittstelle `OCP\INavigationManager`, `TYPE_APPS === 'link'`). `lib/Listener/StandaloneNavigationListener.php` ist jetzt eine dünne Subklasse des Vendor-Listeners (app-lokal nur App-ID `flzurlaub`, Suite `flz` und der exakte Navigationseintrag: id/app `flzurlaub`, Order 82, Name „Urlaub“, Route `flzurlaub.page.index`); die DI-Registrierung in `Application.php` übergibt die Parameter inkl. `OCP\Capabilities\ICapabilitiesManager` für den Vendor-`SuiteMenuReader`. Ein app-lokaler `SuiteMenuGateway` existierte nicht. Tests auf die Vendor-Klassen umgebogen (`tests/StandaloneNavigationListenerTest.php` mit allen Szenarien inkl. `menu_apps.flz`-Fallback, Strukturtest `tests/Ui/StandaloneNavigationListenerCapabilityTest.php`); `php tests/run.php` und `node tests/run-js.mjs` grün.
+
 ## 0.8.2 (2026-12-04)
 
 - Standalone-Verhalten ohne `flz_organization` gedreht (beauftragt Simon, 04.12.2026): Alle Nutzer*innen sehen alle Urlaubszeiträume (Team "Alle") und verwalten ihre eigenen Anträge; fremde Anträge und Genehmigungen bleiben serverseitig verweigert (403). Die Einschränkung erfolgt über Nextcloud-App-Gruppen. Ein vorhandener, aber fehlerhafter Org-Provider bleibt fail-closed.

@@ -31,7 +31,14 @@ use OCP\AppFramework\Bootstrap\IRegistrationContext;
 use OCP\IDBConnection;
 use OCP\Lock\ILockingProvider;
 use OCP\IGroupManager;
+use OCP\App\IAppManager;
+use OCP\Capabilities\ICapabilitiesManager;
+use OCP\IL10N;
+use OCP\INavigationManager;
+use OCP\IURLGenerator;
+use OCP\IUserSession;
 use OCP\Navigation\Events\LoadAdditionalEntriesEvent;
+use Throwable;
 
 /** Zweck: Registriert Abwesenheits-, Capability- und Standalone-Navigationsverträge im Nextcloud-Bootstrap. */
 final class Application extends App implements IBootstrap
@@ -85,6 +92,25 @@ final class Application extends App implements IBootstrap
         $context->registerServiceAlias(TemporaryAdminAccessChecker::class, TemporaryAdminAccessService::class);
         $context->registerServiceAlias(TemporaryAdminAccessManager::class, TemporaryAdminAccessService::class);
         $context->registerEventListener(RegisterRetentionProvidersEvent::class, VacationPrivacyProviderListener::class);
+        // Standalone-Navigation konsumiert das zentrale SuiteNavigation-Modul aus
+        // flz_shared 0.5.0 (Vendor-Bundle); der orgsuite-SuiteMenuCapability-Vertrag
+        // wird ausschliesslich ueber die oeffentliche OCP-Capabilities-API gelesen.
+        $context->registerService(StandaloneNavigationListener::class, static function ($c): StandaloneNavigationListener {
+            try {
+                $capabilities = $c->get(ICapabilitiesManager::class);
+            } catch (Throwable) {
+                // Kein aufloesbarer CapabilitiesManager: Listener faellt auf leere Capabilities zurueck.
+                $capabilities = null;
+            }
+            return new StandaloneNavigationListener(
+                $c->get(IUserSession::class),
+                $c->get(IAppManager::class),
+                $c->get(INavigationManager::class),
+                $capabilities,
+                $c->get(IURLGenerator::class),
+                $c->get(IL10N::class),
+            );
+        });
         $context->registerEventListener(LoadAdditionalEntriesEvent::class, StandaloneNavigationListener::class);
     }
 

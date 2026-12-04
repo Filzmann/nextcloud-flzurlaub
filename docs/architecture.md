@@ -148,6 +148,22 @@ bedarfsgesteuert aktualisiert. Bei Ausfällen bleibt der letzte gültige Stand
 mit erkennbarem Veraltet-Status verfügbar. Ferien und Feiertage verändern
 weder Konflikte, Verfügbarkeit, Genehmigungen noch Rechte.
 
+## Suite-Navigation
+
+`lib/Listener/StandaloneNavigationListener.php` ist eine dünne Subklasse des
+Kategorie-A-Moduls `SuiteNavigation` aus dem app-lokalen Vendor-Bundle
+`flz_shared` 0.5.0 (`OCA\FlzUrlaub\Vendor\Filzmann\Shared\SuiteNavigation`).
+Ohne aktive OrgSuite registriert die App ihren eigenen Hauptnavigationseintrag
+(id/app `flzurlaub`, Order 82, Name „Urlaub“, Route `flzurlaub.page.index`);
+bei aktiver OrgSuite entscheidet der öffentliche `SuiteMenuCapability`-Vertrag
+(verbindliche Fallback-Regel Simon 2026-12-01: eigener Eintrag auch bei
+`menu_enabled === false` oder wenn die eigene App-ID in `menu_apps.flz`
+fehlt). Gelesen wird die Capability ausschließlich über den Vendor-`SuiteMenuReader`
+von der öffentlichen OCP-Capabilities-API (`OCP\Capabilities\ICapabilitiesManager`);
+private Nextcloud-APIs (`\OC\CapabilitiesManager`, `Server::get`) werden nicht
+verwendet. Die korrekte NC-Schnittstelle ist `OCP\INavigationManager`
+(`TYPE_APPS === 'link'`). Navigation erteilt keine Rechte.
+
 ## Standalone, Demo und Administration
 
 Ohne Filzmann Kalender bleibt Urlaubsplanung gültig; nur die automatische
