@@ -4,7 +4,7 @@
 
 namespace Composer\Autoload;
 
-class ComposerStaticInitFlzUrlaubFlzSharedf85e3a1064379e19
+class ComposerStaticInitFlzUrlaubFlzSharedaba142f004aff6b9
 {
     public static $prefixLengthsPsr4 = array (
         'O' => 
@@ -22,18 +22,28 @@ class ComposerStaticInitFlzUrlaubFlzSharedf85e3a1064379e19
 
     public static $classMap = array (
         'Composer\\InstalledVersions' => __DIR__ . '/..' . '/composer/InstalledVersions.php',
+        'OCA\\FlzUrlaub\\Vendor\\Filzmann\\Shared\\AdminAccess\\DbTemporaryAdminAccessRepository' => __DIR__ . '/../..' . '/src/AdminAccess/DbTemporaryAdminAccessRepository.php',
+        'OCA\\FlzUrlaub\\Vendor\\Filzmann\\Shared\\AdminAccess\\GroupTemporaryAdminAccessManagerPolicy' => __DIR__ . '/../..' . '/src/AdminAccess/GroupTemporaryAdminAccessManagerPolicy.php',
+        'OCA\\FlzUrlaub\\Vendor\\Filzmann\\Shared\\AdminAccess\\TemporaryAdminAccessChecker' => __DIR__ . '/../..' . '/src/AdminAccess/TemporaryAdminAccessChecker.php',
+        'OCA\\FlzUrlaub\\Vendor\\Filzmann\\Shared\\AdminAccess\\TemporaryAdminAccessController' => __DIR__ . '/../..' . '/src/AdminAccess/TemporaryAdminAccessController.php',
+        'OCA\\FlzUrlaub\\Vendor\\Filzmann\\Shared\\AdminAccess\\TemporaryAdminAccessDeniedException' => __DIR__ . '/../..' . '/src/AdminAccess/TemporaryAdminAccessDeniedException.php',
+        'OCA\\FlzUrlaub\\Vendor\\Filzmann\\Shared\\AdminAccess\\TemporaryAdminAccessManager' => __DIR__ . '/../..' . '/src/AdminAccess/TemporaryAdminAccessManager.php',
+        'OCA\\FlzUrlaub\\Vendor\\Filzmann\\Shared\\AdminAccess\\TemporaryAdminAccessManagerPolicy' => __DIR__ . '/../..' . '/src/AdminAccess/TemporaryAdminAccessManagerPolicy.php',
+        'OCA\\FlzUrlaub\\Vendor\\Filzmann\\Shared\\AdminAccess\\TemporaryAdminAccessRepositoryInterface' => __DIR__ . '/../..' . '/src/AdminAccess/TemporaryAdminAccessRepositoryInterface.php',
+        'OCA\\FlzUrlaub\\Vendor\\Filzmann\\Shared\\AdminAccess\\TemporaryAdminAccessService' => __DIR__ . '/../..' . '/src/AdminAccess/TemporaryAdminAccessService.php',
         'OCA\\FlzUrlaub\\Vendor\\Filzmann\\Shared\\Controller\\ApiResponder' => __DIR__ . '/../..' . '/src/Controller/ApiResponder.php',
         'OCA\\FlzUrlaub\\Vendor\\Filzmann\\Shared\\Model\\ModelApiTrait' => __DIR__ . '/../..' . '/src/Model/ModelApiTrait.php',
         'OCA\\FlzUrlaub\\Vendor\\Filzmann\\Shared\\Service\\AppLogger' => __DIR__ . '/../..' . '/src/Service/AppLogger.php',
         'OCA\\FlzUrlaub\\Vendor\\Filzmann\\Shared\\Service\\DemoAccountProvisioningService' => __DIR__ . '/../..' . '/src/Service/DemoAccountProvisioningService.php',
+        'OCA\\FlzUrlaub\\Vendor\\Filzmann\\Shared\\Service\\GroupProvisioningService' => __DIR__ . '/../..' . '/src/Service/GroupProvisioningService.php',
     );
 
     public static function getInitializer(ClassLoader $loader)
     {
         return \Closure::bind(function () use ($loader) {
-            $loader->prefixLengthsPsr4 = ComposerStaticInitFlzUrlaubFlzSharedf85e3a1064379e19::$prefixLengthsPsr4;
-            $loader->prefixDirsPsr4 = ComposerStaticInitFlzUrlaubFlzSharedf85e3a1064379e19::$prefixDirsPsr4;
-            $loader->classMap = ComposerStaticInitFlzUrlaubFlzSharedf85e3a1064379e19::$classMap;
+            $loader->prefixLengthsPsr4 = ComposerStaticInitFlzUrlaubFlzSharedaba142f004aff6b9::$prefixLengthsPsr4;
+            $loader->prefixDirsPsr4 = ComposerStaticInitFlzUrlaubFlzSharedaba142f004aff6b9::$prefixDirsPsr4;
+            $loader->classMap = ComposerStaticInitFlzUrlaubFlzSharedaba142f004aff6b9::$classMap;
 
         }, null, ClassLoader::class);
     }
