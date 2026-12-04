@@ -27,6 +27,25 @@ final class VacationTeamService {
     /** @return list<VacationTeam> */
     public function all(): array {
         $employees = $this->access->visibleEmployees();
+        // Standalone ohne installierten/aktiven Org-Provider (beauftragt Simon, 04.12.2026):
+        // ein Team "Alle" mit dem gesamten sichtbaren Personenkreis. Providerfehler bleiben
+        // fail-closed (kein Team).
+        $providerMissing = $this->organization->definition() === null
+            && in_array($this->organization->status(), [
+                OrganizationDefinitionGateway::MISSING,
+                OrganizationDefinitionGateway::DISABLED,
+            ], true);
+        if ($providerMissing)
+        {
+            return [VacationTeam::get([
+                'id' => 'all',
+                'code' => 'all',
+                'displayName' => 'Alle',
+                'category' => 'organization',
+                'employees' => $employees,
+                'sortOrder' => 0,
+            ])];
+        }
         $actorGroups = $this->access->currentUserGroups();
         // Konfigurierbar: Modus "organization" zeigt wieder alle Organigrammansichten; Admin-Freigabe ebenso.
         $showAllTeams = $this->access->hasFullAdminAccess()

@@ -23,10 +23,15 @@ final class VacationVisibilityPolicy {
 
     public function canView(string $actorUid, bool $isAdmin, array $actorGroups, string $targetUid, array $targetGroups): bool {
         if ($isAdmin) return true;
-        if ($this->definition() === null || !$this->hasRelevantMembership($actorGroups)) return false;
+        // Standalone ohne installierten/aktiven Org-Provider (beauftragt Simon, 04.12.2026):
+        // alle sehen alle Urlaubsdaten; die Einschränkung erfolgt über Nextcloud-App-Gruppen.
+        // Ein vorhandener, aber fehlerhafter Provider bleibt fail-closed.
+        if ($this->definition() === null) return $this->providerMissing();
+        if (!$this->hasRelevantMembership($actorGroups)) return false;
         if ($actorUid === $targetUid) return true;
         if ($this->hasOrganizationRole($actorGroups) && $this->hasOrganizationRole($targetGroups)) return true;
         if ($this->organization->canManage($actorUid, $actorGroups, $targetUid, $targetGroups, 'vacation.edit', false)) return true;
+        // Fail-closed bei vorhandem, aber (inzwischen) fehlerhaftem Provider.
         if ($this->definition() === null) return false;
         if (array_intersect($this->asnTeamCodes($actorGroups), $this->asnTeamCodes($targetGroups)) !== []) return true;
         foreach ($this->definition()->organizationTeams() as $team) {
@@ -136,5 +141,12 @@ final class VacationVisibilityPolicy {
 
     private function definition(): ?VacationOrganizationDefinition {
         return $this->organization->definition();
+    }
+
+    private function providerMissing(): bool {
+        return in_array($this->organization->status(), [
+            OrganizationDefinitionGateway::MISSING,
+            OrganizationDefinitionGateway::DISABLED,
+        ], true);
     }
 }

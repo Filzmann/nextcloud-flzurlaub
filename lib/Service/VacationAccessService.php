@@ -81,25 +81,43 @@ final class VacationAccessService {
         $isAdmin = $this->hasActiveAdminGrant($actor->getUID());
         $users = [];
         $definition = $this->organization->definition();
-        if ($definition === null) return [];
-        $roleGroups = $definition->roleGroupIds();
-        foreach ($roleGroups as $role) {
-            foreach ($this->groups->get($role)?->getUsers() ?? [] as $user) {
-                $users[$user->getUID()] = $user;
+        if ($definition === null)
+        {
+            // Standalone ohne installierten/aktiven Org-Provider (beauftragt Simon, 04.12.2026):
+            // alle Konten sind sichtbar; die Einschränkung erfolgt über Nextcloud-App-Gruppen.
+            // Ein vorhandener, aber fehlerhafter Provider bleibt fail-closed (leere Liste).
+            if (in_array($this->organization->status(), [
+                OrganizationDefinitionGateway::MISSING,
+                OrganizationDefinitionGateway::DISABLED,
+            ], true))
+            {
+                foreach ($this->users->search('') as $user)
+                {
+                    $users[$user->getUID()] = $user;
+                }
             }
         }
-
-        $teamPrefix = $definition->teamGroupPrefix();
-        foreach ($this->groups->search($teamPrefix) as $group) {
-            $groupId = (string)$group->getGID();
-            if (!str_starts_with($groupId, $teamPrefix) || $groupId === $teamPrefix) continue;
-            try {
-                $definition->normalizeTeamCode(substr($groupId, strlen($teamPrefix)));
-            } catch (\InvalidArgumentException) {
-                continue;
+        else
+        {
+            $roleGroups = $definition->roleGroupIds();
+            foreach ($roleGroups as $role) {
+                foreach ($this->groups->get($role)?->getUsers() ?? [] as $user) {
+                    $users[$user->getUID()] = $user;
+                }
             }
-            foreach ($group->getUsers() as $user) {
-                $users[$user->getUID()] = $user;
+
+            $teamPrefix = $definition->teamGroupPrefix();
+            foreach ($this->groups->search($teamPrefix) as $group) {
+                $groupId = (string)$group->getGID();
+                if (!str_starts_with($groupId, $teamPrefix) || $groupId === $teamPrefix) continue;
+                try {
+                    $definition->normalizeTeamCode(substr($groupId, strlen($teamPrefix)));
+                } catch (\InvalidArgumentException) {
+                    continue;
+                }
+                foreach ($group->getUsers() as $user) {
+                    $users[$user->getUID()] = $user;
+                }
             }
         }
 
@@ -108,9 +126,12 @@ final class VacationAccessService {
             $ids = array_map('strval', $this->groups->getUserGroupIds($user));
             if (!$this->visibility->canView($actor->getUID(), $isAdmin, $actorGroups, $user->getUID(), $ids)) continue;
 
-            $roles = array_values(array_intersect($roleGroups, $ids));
-            $hasAreaRole = array_filter($roles, $definition->roleIsAreaScopedByGroup(...)) !== [];
-            $areas = $hasAreaRole ? array_values(array_intersect($definition->areaGroupIds(), $ids)) : [];
+            $roles = $definition === null ? [] : array_values(array_intersect($definition->roleGroupIds(), $ids));
+            $areas = $definition === null ? [] : (
+                array_filter($roles, $definition->roleIsAreaScopedByGroup(...)) !== []
+                    ? array_values(array_intersect($definition->areaGroupIds(), $ids))
+                    : []
+            );
             $result[] = [
                 'uid' => $user->getUID(),
                 'displayName' => $user->getDisplayName(),

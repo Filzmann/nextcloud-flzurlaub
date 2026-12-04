@@ -2,7 +2,8 @@
 
 ## 0.8.2 (2026-12-04)
 
-- Store-Beschreibung de/en nennt jetzt ausdrücklich die Voraussetzung `flz_organization` (Filzmann Organisation) für sichtbare Teams, Personen, Rollen und Genehmigungswege; ohne die App ist die Urlaubsplanung nur eingeschränkt nutzbar (serverseitig 403, leere Teamliste).
+- Standalone-Verhalten ohne `flz_organization` gedreht (beauftragt Simon, 04.12.2026): Alle Nutzer*innen sehen alle Urlaubszeiträume (Team "Alle") und verwalten ihre eigenen Anträge; fremde Anträge und Genehmigungen bleiben serverseitig verweigert (403). Die Einschränkung erfolgt über Nextcloud-App-Gruppen. Ein vorhandener, aber fehlerhafter Org-Provider bleibt fail-closed.
+- Store-Beschreibung de/en beschreibt das Standalone-Verhalten; mit `flz_organization` gelten zusätzlich rollen-/bereichsbasierte Sichtbarkeit und Genehmigungswege.
 
 
 ## 0.8.1 (2026-12-04)

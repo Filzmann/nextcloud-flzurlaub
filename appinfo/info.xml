@@ -11,7 +11,7 @@
 - Jahresübersicht mit Ferien und Feiertagen (bei eingerichteter Organisationsschnittstelle)
 - Genehmigte Abwesenheiten read-only an andere lokale Apps bereitstellen
 
-**Voraussetzung:** Sichtbare Teams, Personen, Rollen und Genehmigungswege setzen die App `flz_organization` (Filzmann Organisation) voraus; ohne sie ist die Urlaubsplanung nur eingeschränkt nutzbar.
+**Ohne `flz_organization` (Filzmann Organisation):** sehen alle Nutzer*innen alle Urlaubszeiträume und verwalten ihre eigenen Anträge; die Einschränkung erfolgt über die Nextcloud-App-Gruppen. Mit `flz_organization` gelten zusätzlich rollen- und bereichsbasierte Sichtbarkeiten sowie Genehmigungswege.
 
 Offene App von Filzmann Software – mehr unter https://simonbeyer.de/filzmann/</description>
     <description lang="en">Plan, approve and keep track of vacation periods in one central place.
@@ -21,7 +21,7 @@ Offene App von Filzmann Software – mehr unter https://simonbeyer.de/filzmann/<
 - Yearly overview with school holidays and public holidays (with configured organization interface)
 - Approved absences provided read-only to other local apps
 
-**Requirement:** Visible teams, people, roles and approval workflows require the `flz_organization` app (Filzmann Organization); without it vacation planning is only usable to a limited extent.
+**Without `flz_organization` (Filzmann Organization):** all users see all vacation periods and manage their own requests; restriction happens via Nextcloud app groups. With `flz_organization`, role- and area-based visibility and approval workflows apply in addition.
 
 Open app by Filzmann Software – learn more at https://simonbeyer.de/filzmann/</description>
     <version>0.8.2</version>

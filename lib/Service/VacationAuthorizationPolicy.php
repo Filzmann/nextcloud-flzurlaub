@@ -17,9 +17,15 @@ final class VacationAuthorizationPolicy
 
     public function canManagePlanned(string $actorUid, array $actorGroups, string $targetUid, array $targetGroups, array $peerGroups): bool
     {
+        // Standalone ohne installierten/aktiven Org-Provider (beauftragt Simon, 04.12.2026):
+        // nur eigene geplante Urlaube verwaltbar; fremde bleiben geschützt. Ein vorhandener,
+        // aber fehlerhafter Provider bleibt fail-closed.
         if ($this->definition() === null)
         {
-            return false;
+            return in_array($this->organization->status(), [
+                OrganizationDefinitionGateway::MISSING,
+                OrganizationDefinitionGateway::DISABLED,
+            ], true) && $actorUid === $targetUid;
         }
         $allowed = $this->organization->canManage($actorUid, $actorGroups, $targetUid, $targetGroups, 'vacation.edit');
         return $this->organization->status() === OrganizationDefinitionGateway::VALID

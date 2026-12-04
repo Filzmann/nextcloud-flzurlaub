@@ -19,6 +19,7 @@ namespace OCP {
     }
     interface IUserManager {
         public function get($uid);
+        public function search($pattern, $limit = null, $offset = null);
     }
     interface IUserSession {
         public function getUser();
@@ -67,6 +68,7 @@ namespace {
     $users = new class implements IUserManager {
         public array $users = [];
         public function get($uid): ?object { return $this->users[$uid] ?? null; }
+        public function search($pattern, $limit = null, $offset = null): array { return array_values($this->users); }
     };
 
     $organization = FixedOrganizationGateway::defaults();
@@ -131,6 +133,29 @@ namespace {
         $decisions[] = [$access->canManage('target'), $access->canApprove('target')];
     }
     $assert($decisions === [[true, true], [true, true], [true, true]], 'Sichtbarkeits-Konfiguration verändert Berechtigungsentscheidungen: ' . json_encode($decisions));
+
+    // Standalone ohne Organisationsdefinition (beauftragt Simon, 04.12.2026): alle sehen alle,
+    // Einschränkung erfolgt über Nextcloud-App-Gruppen. Eigene Einträge verwaltbar, fremde nicht;
+    // Genehmigung ohne Hierarchie bleibt gesperrt.
+    $noOrg = new FixedOrganizationGateway(null, \OCA\FlzUrlaub\Service\OrganizationDefinitionGateway::MISSING);
+    $accessNoOrg = new VacationAccessService(
+        $groups,
+        $session,
+        $users,
+        new VacationVisibilityPolicy($noOrg, $groups, $visibilitySettings),
+        new VacationAuthorizationPolicy($noOrg),
+        $settings,
+        $adminAccess,
+        $noOrg,
+    );
+    $session->user = $actor;
+    $users->users['admin'] = $actor;
+    $assert($accessNoOrg->isVisibleEmployee('target') === true, 'Standalone ohne Org: fremde Person nicht sichtbar.');
+    $assert(count($accessNoOrg->visibleEmployees()) === 2, 'Standalone ohne Org: Mitarbeiterverzeichnis nicht vollständig.');
+    $assert($accessNoOrg->canManage('admin') === true, 'Standalone ohne Org: eigene Einträge nicht verwaltbar.');
+    $assert($accessNoOrg->canManage('target') === false, 'Standalone ohne Org: fremde Einträge unerlaubt verwaltbar.');
+    $assert($accessNoOrg->canApprove('target') === false, 'Standalone ohne Org: Genehmigung ohne Hierarchie erlaubt.');
+    $assert($accessNoOrg->canManageStatus('admin', 'approved') === false, 'Standalone ohne Org: Selbstgenehmigung nicht gesperrt.');
 
     echo "VacationAccessService deny-by-default tests passed\n";
 }
