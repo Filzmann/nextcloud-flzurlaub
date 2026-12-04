@@ -9,7 +9,9 @@ use Doctrine\DBAL\Schema\Schema;
 use OCA\FlzUrlaub\Migration\Version000001Date202607130001;
 use OCA\FlzUrlaub\Migration\Version000003Date202607130003;
 use OC\DB\Connection;
+use OC\DB\Schema\Table;
 use OC\DB\SchemaWrapper;
+use OCP\DB\Schema\ITable;
 use OCP\DB\Types;
 use OCP\Migration\IOutput;
 
@@ -25,20 +27,21 @@ final class IsolatedVacationSchemaWrapper extends SchemaWrapper {
         parent::__construct($connection, $schema);
     }
 
-    public function getTable($tableName) {
-        return $this->schema->getTable($this->physicalTable);
+    public function getTable($tableName): ITable {
+        return new Table($this->schema->getTable($this->physicalTable));
     }
 
-    public function hasTable($tableName) {
+    public function hasTable($tableName): bool {
         return $this->schema->hasTable($this->physicalTable);
     }
 
-    public function createTable($tableName) {
-        return $this->schema->createTable($this->physicalTable);
+    public function createTable($tableName): ITable {
+        return new Table($this->schema->createTable($this->physicalTable));
     }
 
-    public function dropTable($tableName) {
-        return $this->schema->dropTable($this->physicalTable);
+    public function dropTable($tableName): self {
+        $this->schema->dropTable($this->physicalTable);
+        return $this;
     }
 }
 
