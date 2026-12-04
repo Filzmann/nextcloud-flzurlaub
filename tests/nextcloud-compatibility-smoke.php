@@ -22,8 +22,8 @@ return [
     'uiPath' => '/index.php/apps/flzurlaub/',
     'preGrantUiStatuses' => [200],
     'postGrantUiStatuses' => [200],
-    'grantService' => OCA\FlzUrlaub\Service\TemporaryAdminAccessService::class,
-    'grantManagerGroups' => static fn(): array => [OCA\FlzUrlaub\Service\TemporaryAdminAccessService::GRANT_MANAGER_GROUP],
+    'grantService' => OCA\FlzUrlaub\Vendor\Filzmann\Shared\AdminAccess\TemporaryAdminAccessService::class,
+    'grantManagerGroups' => static fn(): array => ['Datenschutzbeauftragte'],
     'permissionProbe' => static fn(string $uid): bool => OCP\Server::get(VacationAccessService::class)->canApprove($uid),
     'apiSmokes' => [
         ['/index.php/apps/flzurlaub/api/week?start=2035-01-01', [200]],

@@ -9,7 +9,7 @@ namespace OCP\AppFramework { class Controller { public function __construct(stri
 namespace OCP\AppFramework\Http { final class TemplateResponse { public function __construct(public string $app,public string $template,public array $params=[]){} } }
 namespace OCP\AppFramework\Http\Attribute { #[\Attribute] final class NoAdminRequired {} #[\Attribute] final class NoCSRFRequired {} }
 namespace OCA\FlzUrlaub\AppInfo { final class Application { public const APP_ID='flzurlaub'; } }
-namespace OCA\FlzUrlaub\Service { final class TemporaryAdminAccessService { public function __construct(public bool $canManage,public bool $needsGrant){}public function canManageGrants():bool{return $this->canManage;}public function currentAdminNeedsGrant():bool{return $this->needsGrant;} } }
+namespace OCA\FlzUrlaub\Service { final class TemporaryAdminAccessService implements \OCA\FlzUrlaub\Vendor\Filzmann\Shared\AdminAccess\TemporaryAdminAccessManager { public function __construct(public bool $canManage,public bool $needsGrant){}public function canManageGrants():bool{return $this->canManage;}public function currentAdminNeedsGrant():bool{return $this->needsGrant;}public function state():array{return ['maxDurationMinutes'=>1440,'history'=>[]];}public function activate(string $targetUid,int $durationMinutes):array{return [];}public function revoke(string $targetUid):bool{return true;} } }
 
 namespace {
     use OCA\FlzUrlaub\Controller\PageController;

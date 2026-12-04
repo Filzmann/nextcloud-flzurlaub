@@ -4,6 +4,7 @@ declare(strict_types=1);
 
 namespace OCA\FlzUrlaub\Service;
 
+use OCA\FlzUrlaub\Vendor\Filzmann\Shared\AdminAccess\TemporaryAdminAccessChecker;
 use OCP\IGroupManager;
 use OCP\IUser;
 use OCP\IUserManager;

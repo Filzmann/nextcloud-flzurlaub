@@ -7,21 +7,20 @@ namespace OCP\AppFramework { class Controller { public function __construct(stri
 namespace OCP\AppFramework\Http { final class JSONResponse { public function __construct(private array $data=[],private int $status=200){}public function getData():array{return $this->data;}public function getStatus():int{return $this->status;} } }
 namespace OCP\AppFramework\Http\Attribute { #[\Attribute(\Attribute::TARGET_METHOD)] final class NoCSRFRequired {} #[\Attribute(\Attribute::TARGET_METHOD)] final class NoAdminRequired {} }
 namespace Psr\Log { interface LoggerInterface { public function error(string $message,array $context=[]):void; } }
-namespace OCA\FlzUrlaub\Service {
-    final class TemporaryAdminAccessService {
+namespace {
+    use OCA\FlzUrlaub\Controller\TemporaryAdminAccessController;
+    use OCA\FlzUrlaub\Vendor\Filzmann\Shared\AdminAccess\TemporaryAdminAccessDeniedException;
+    use OCA\FlzUrlaub\Vendor\Filzmann\Shared\AdminAccess\TemporaryAdminAccessManager;
+    use OCP\AppFramework\Http;
+
+    $service=new class implements TemporaryAdminAccessManager {
         public string $mode='allowed'; public int $mutations=0;
         public function state():array { if($this->mode==='denied')throw new TemporaryAdminAccessDeniedException();return ['maxDurationMinutes'=>1440,'history'=>[]]; }
         public function activate(string $uid,int $minutes):array { if($this->mode==='invalid')throw new \InvalidArgumentException();if($this->mode==='failed')throw new \LogicException();$this->mutations++;return ['id'=>1,'targetUid'=>$uid,'grantedBy'=>'operator','startsAt'=>new \DateTimeImmutable('2026-08-25T10:00:00Z'),'endsAt'=>new \DateTimeImmutable('2026-08-25T11:00:00Z'),'revokedAt'=>null,'revokedBy'=>null]; }
         public function revoke(string $uid):bool { if($this->mode==='invalid')throw new \InvalidArgumentException();$this->mutations++;return true; }
-    }
-    final class TemporaryAdminAccessDeniedException extends \RuntimeException {}
-}
-namespace {
-    use OCA\FlzUrlaub\Controller\TemporaryAdminAccessController;
-    use OCA\FlzUrlaub\Service\TemporaryAdminAccessService;
-    use OCP\AppFramework\Http;
-
-    $service=new TemporaryAdminAccessService();
+        public function canManageGrants():bool { return true; }
+        public function currentAdminNeedsGrant():bool { return false; }
+    };
     $logger=new class implements Psr\Log\LoggerInterface { public array $errors=[];public function error(string $message,array $context=[]):void{$this->errors[]=$message;} };
     $controller=new TemporaryAdminAccessController(new class implements OCP\IRequest{},$service,$logger);
     $statusMethod=new ReflectionMethod(TemporaryAdminAccessController::class,'status');
