@@ -53,3 +53,12 @@ Stand: 30. November 2026
 - Store-Kandidat: `dist/flzurlaub-store-0.8.0.tar.gz` (Gate grün); signiert `dist/flzurlaub-store-v0.8.0-signed.tar.gz`, SHA-256 `616b318a0ea5e8a9749a05d1457544a073275480ffa77e2828742ae16e2c0040`; signature.json 117 Hashes; `occ integrity:check-app` Exit 0 + manuell sha512 117/117.
 - GitHub-Release v0.8.0 (Commit 9a51563): https://github.com/Filzmann/nextcloud-flzurlaub/releases/download/v0.8.0/flzurlaub-store-v0.8.0-signed.tar.gz (HTTP 200 verifiziert).
 - Store-Upload: POST /api/v1/apps/releases (JSON) → HTTP 201 am 2026-12-03; Store-Seite apps/flzurlaub listet 0.8.0.
+
+## 10. Patch-Release 0.8.2 (2026-12-04) — Standalone-Drehung
+- Version 0.8.2 in `appinfo/info.xml`, CHANGELOG ergaenzt; Commit f152c0e auf Branch `feat/store-auftritt` (gepusht).
+- Inhalt: Ohne `flz_organization` (Provider-Status MISSING/DISABLED) sehen alle eingeloggten Konten alle Urlaubszeitraeume (Team "Alle") und verwalten eigene Antraege; Genehmigung bleibt ohne Hierarchie gesperrt (403); fehlerhafter Provider bleibt fail-closed. Einschraenkung ueber Nextcloud-App-Gruppen. Red-Green nachgewiesen; Clean-Instanz verifiziert (30 Personen, eigener Antrag 200, fremder 403, Genehmigung 403). Store-Text de/en nennt das Standalone-Verhalten.
+- Store-Kandidat: `dist/flzurlaub-store-0.8.2.tar.gz` (Gate gruen, Commit f152c0e), SHA-256 `7216a14330fef75bfe028213218f3ec528bfecdea740b979c5569dd8e5417e28`; Evidence `dist/flzurlaub-store-0.8.2.evidence.json`.
+- Signierung auf Clean-Instanz (nc-compat-reserved, NC 35.0.3.2): `occ integrity:sign-app` (Zertifikat CN=flzurlaub); signiertes Paket `dist/flzurlaub-store-v0.8.2-signed.tar.gz`, SHA-256 `1e542f01423f618afd0e801e21b9efb875a19e60cfee2712fc45c2b0c8c7dd97`; signature.json 118 Hashes, manuell sha512 118/118 verifiziert, `occ integrity:check-app` Exit 0. Private Key lag nur in /tmp der Instanz und wurde entfernt.
+- Release-Signatur (base64 sha512, gegen flzurlaub.crt verifiziert: "Verified OK"): /tmp/sig-flzurlaub-v0.8.2.txt
+- GitHub-Release v0.8.2 (Commit f152c0e): https://github.com/Filzmann/nextcloud-flzurlaub/releases/download/v0.8.2/flzurlaub-store-v0.8.2-signed.tar.gz (HTTP 200 verifiziert).
+- Store-Upload: POST /api/v1/apps/releases (JSON download+signature, Account-API-Token) -> HTTP 201 am 2026-12-04; Store-Seite apps/flzurlaub listet 0.8.2.
