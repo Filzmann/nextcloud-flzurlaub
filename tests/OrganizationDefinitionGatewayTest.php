@@ -21,6 +21,18 @@ namespace OCP\App
 
 namespace OCP
 {
+    interface IGroupManager
+    {
+        public function get($gid);
+        public function getUserGroupIds($user);
+        public function isAdmin($uid);
+        public function search($search);
+    }
+    interface IAppConfig
+    {
+        public function getValueString(string $appId, string $key, string $default = ''): string;
+        public function setValueString(string $appId, string $key, string $value): void;
+    }
     final class Server
     {
         /** @var array<string, object> */
@@ -244,7 +256,15 @@ namespace
     $gateway = new OrganizationDefinitionGateway(new GatewayApps(['flz_organization'], ['flz_organization']), $logger);
     $assert($gateway->status() === VacationSettingsService::VALID, 'Die Sichtprobe benötigt einen gültigen Provider.');
     $authorization->failManagement = true;
-    $visibility = new \OCA\FlzUrlaub\Service\VacationVisibilityPolicy($gateway);
+    $visibility = new \OCA\FlzUrlaub\Service\VacationVisibilityPolicy($gateway, new class implements \OCP\IGroupManager {
+        public function get($gid) { return null; }
+        public function getUserGroupIds($user): array { return []; }
+        public function isAdmin($uid): bool { return false; }
+        public function search($search): array { return []; }
+    }, new \OCA\FlzUrlaub\Service\VacationVisibilitySettings(new class implements \OCP\IAppConfig {
+        public function getValueString(string $appId, string $key, string $default = ''): string { return $default; }
+        public function setValueString(string $appId, string $key, string $value): void {}
+    }));
     $assert(!$visibility->canView('actor', false, ['ASN-TeamA'], 'target', ['ASN-TeamA']), 'Ein Autorisierungsfehler darf keine lokale Teamsicht erlauben.');
     $assert(count($logger->warnings) === 2, 'Ein Sicht-Autorisierungsfehler wird nicht protokolliert.');
     $authorization->failManagement = false;

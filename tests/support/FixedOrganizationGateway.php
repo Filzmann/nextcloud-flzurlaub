@@ -10,7 +10,10 @@ use OCA\FlzOrganization\Organization\OrganizationDefinition;
 
 final class FixedOrganizationGateway extends OrganizationDefinitionGateway
 {
-    public function __construct(private ?VacationOrganizationDefinition $value = null)
+    public function __construct(
+        private ?VacationOrganizationDefinition $value = null,
+        private ?string $statusOverride = null,
+    )
     {
     }
 
@@ -23,7 +26,7 @@ final class FixedOrganizationGateway extends OrganizationDefinitionGateway
 
     public function status(): string
     {
-        return $this->value === null ? self::INVALID : self::VALID;
+        return $this->statusOverride ?? ($this->value === null ? self::INVALID : self::VALID);
     }
 
     public function definition(): ?VacationOrganizationDefinition

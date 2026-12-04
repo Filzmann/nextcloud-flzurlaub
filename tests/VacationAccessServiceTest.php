@@ -3,6 +3,10 @@
 declare(strict_types=1);
 
 namespace OCP {
+    interface IAppConfig {
+        public function getValueString(string $appId, string $key, string $default = ''): string;
+        public function setValueString(string $appId, string $key, string $value): void;
+    }
     interface IGroupManager {
         public function get($gid);
         public function getUserGroupIds($user);
@@ -15,6 +19,7 @@ namespace OCP {
     }
     interface IUserManager {
         public function get($uid);
+        public function search($pattern, $limit = null, $offset = null);
     }
     interface IUserSession {
         public function getUser();
@@ -41,6 +46,7 @@ namespace {
     use OCA\FlzUrlaub\Service\VacationAuthorizationPolicy;
     use OCA\FlzUrlaub\Service\VacationSettingsService;
     use OCA\FlzUrlaub\Service\VacationVisibilityPolicy;
+    use OCA\FlzUrlaub\Service\VacationVisibilitySettings;
     use OCA\FlzUrlaub\Service\TemporaryAdminAccessChecker;
     use OCA\FlzUrlaub\Tests\Support\FixedOrganizationGateway;
     use OCP\IGroupManager;
@@ -62,10 +68,17 @@ namespace {
     $users = new class implements IUserManager {
         public array $users = [];
         public function get($uid): ?object { return $this->users[$uid] ?? null; }
+        public function search($pattern, $limit = null, $offset = null): array { return array_values($this->users); }
     };
 
     $organization = FixedOrganizationGateway::defaults();
-    $visibility = new VacationVisibilityPolicy($organization);
+    $config = new class implements \OCP\IAppConfig {
+        public array $values = [];
+        public function getValueString(string $appId, string $key, string $default = ''): string { return $this->values[$appId][$key] ?? $default; }
+        public function setValueString(string $appId, string $key, string $value): void { $this->values[$appId][$key] = $value; }
+    };
+    $visibilitySettings = new VacationVisibilitySettings($config);
+    $visibility = new VacationVisibilityPolicy($organization, $groups, $visibilitySettings);
     $authorization = new VacationAuthorizationPolicy($organization);
     $settings = new VacationSettingsService();
     $adminAccess = new TemporaryAdminAccessChecker();
@@ -111,6 +124,38 @@ namespace {
     $settings->approveGroups = [];
     $assert($access->canManage('target') === true, 'Peer-Bearbeitungsrecht für geplante Urlaube wird nicht angewendet.');
     $assert($access->canApprove('target') === false, 'Peer-Genehmigung ist trotz deaktiviertem Einzelrecht aktiv.');
+
+    // Trennung Berechtigung/Rolle: Sichtbarkeits-Konfiguration ändert keine Schreib- oder Genehmigungsrechte.
+    $groups->memberships = ['admin' => ['EB', 'Bereich-West', 'ASN-TeamA'], 'target' => ['Buero', 'Stab-HR', 'Bereich-West', 'ASN-TeamA']];
+    $decisions = [];
+    foreach ([['teamMode' => 'own', 'officeLeadAllOfficeTeams' => true], ['teamMode' => 'own', 'officeLeadAllOfficeTeams' => false], ['teamMode' => 'organization', 'officeLeadAllOfficeTeams' => true]] as $mode) {
+        $visibilitySettings->save($mode);
+        $decisions[] = [$access->canManage('target'), $access->canApprove('target')];
+    }
+    $assert($decisions === [[true, true], [true, true], [true, true]], 'Sichtbarkeits-Konfiguration verändert Berechtigungsentscheidungen: ' . json_encode($decisions));
+
+    // Standalone ohne Organisationsdefinition (beauftragt Simon, 04.12.2026): alle sehen alle,
+    // Einschränkung erfolgt über Nextcloud-App-Gruppen. Eigene Einträge verwaltbar, fremde nicht;
+    // Genehmigung ohne Hierarchie bleibt gesperrt.
+    $noOrg = new FixedOrganizationGateway(null, \OCA\FlzUrlaub\Service\OrganizationDefinitionGateway::MISSING);
+    $accessNoOrg = new VacationAccessService(
+        $groups,
+        $session,
+        $users,
+        new VacationVisibilityPolicy($noOrg, $groups, $visibilitySettings),
+        new VacationAuthorizationPolicy($noOrg),
+        $settings,
+        $adminAccess,
+        $noOrg,
+    );
+    $session->user = $actor;
+    $users->users['admin'] = $actor;
+    $assert($accessNoOrg->isVisibleEmployee('target') === true, 'Standalone ohne Org: fremde Person nicht sichtbar.');
+    $assert(count($accessNoOrg->visibleEmployees()) === 2, 'Standalone ohne Org: Mitarbeiterverzeichnis nicht vollständig.');
+    $assert($accessNoOrg->canManage('admin') === true, 'Standalone ohne Org: eigene Einträge nicht verwaltbar.');
+    $assert($accessNoOrg->canManage('target') === false, 'Standalone ohne Org: fremde Einträge unerlaubt verwaltbar.');
+    $assert($accessNoOrg->canApprove('target') === false, 'Standalone ohne Org: Genehmigung ohne Hierarchie erlaubt.');
+    $assert($accessNoOrg->canManageStatus('admin', 'approved') === false, 'Standalone ohne Org: Selbstgenehmigung nicht gesperrt.');
 
     echo "VacationAccessService deny-by-default tests passed\n";
 }

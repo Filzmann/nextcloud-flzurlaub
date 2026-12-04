@@ -113,6 +113,46 @@ ist.
 | F5 | Tastaturbedienung und Fokus | Steuerung, Dauer, Bestätigung, Absenden, Historie und Widerruf nur per Tastatur bedienen; Fehlermeldung auslösen. | Alle Funktionen sind erreichbar, Fokus sichtbar, Status verständlich und Fehler werden als Alert ausgegeben. | [ ] erfolgreich [ ] nicht erfolgreich [ ] nicht geprüft | |
 
 
+## Bedienungsregression (Release-Gate)
+
+Verbindliches Prinzip ab 2026-12-04: „Was funktioniert, darf bleiben“. Vor
+jedem Release ist eine nachvollziehbare Auswirkungsanalyse des erlernten
+Bedienablaufs zu dokumentieren; unbegründete Bedienungsregressionen oder
+fehlende verpflichtende Nachweise blockieren die reguläre Freigabe. Details
+stehen im lokalen Skill `work-in-nextcloud-app` (Abschnitt „UI and
+accessibility contract“).
+
+Dokumentierter Referenzstand bei Einführung (2026-12-04): freigegebene Tags: store-1, v0.7.0; Entwicklungsreferenzstand `921e3c7` (HEAD), Nextcloud 35.0.3 (lokale DDEV-Runtime) – als Entwicklungsstand, nicht als freigegeben, kennzeichnen.
+
+Automatisierter semantischer Browser-Smoke (lokales DDEV, synthetischer Testnutzer `flz-smoke`, 2026-12-04, Stand `27cddbf`, Nextcloud 35.0.3, synthetische Daten, keine Pixelvergleiche): BESTANDEN – HTTP 200; Menüpunkt „Urlaub“ aktiv, App-Root sichtbar, Bezeichnung korrekt. Flow: `tests/js/browser-ddev-smoke.mjs` über `scripts/browser-ddev-smoke.sh` (Parent).
+
+| Feld | Eintrag |
+|---|---|
+| Referenzstand (Release/Tag/Commit) | |
+| Plattformversion (Nextcloud) | |
+| Referenzstand freigegeben? | [ ] ja [ ] nein – dann eindeutig als Entwicklungsreferenzstand kennzeichnen, nicht als freigegeben ausgeben |
+| Betroffene Rollen | |
+| Betroffene Kernabläufe | |
+
+
+Kernabläufe anhand stabiler semantischer Merkmale prüfen: notwendige Aktionen
+auffindbar, Bezeichnungen und Reihenfolge nachvollziehbar, Navigation und
+Kernabläufe erhalten, Berechtigungsgrenzen korrekt; bei relevanter Änderung
+zusätzlich Tastatur/Fokus, responsive Ansicht, Fehlersituationen und fachliche
+Standardwerte. Visuelle Vergleiche nur mit synthetischen Testdaten und nach
+bewusster Prüfung. Ergebnis je Kernablauf dokumentieren (bestanden /
+fehlgeschlagen / nicht geprüft / nicht betroffen mit Begründung); die
+projektspezifischen Statusbegriffe dieses Formulars haben Vorrang.
+
+| ID | Kernablauf | Geprüfte semantische Merkmale | Ergebnis | Warum/Beleg/Abweichung |
+|---|---|---|---|---|
+| R1 | Abschnitt A: Einstieg, Ansichten und Jahresmatrix | | [ ] bestanden [ ] fehlgeschlagen [ ] nicht geprüft [ ] nicht betroffen | |
+| R2 | Abschnitt B: Eigene Urlaubszeiträume | | [ ] bestanden [ ] fehlgeschlagen [ ] nicht geprüft [ ] nicht betroffen | |
+| R3 | Abschnitt C: Genehmigung, Sichtbarkeit und Hierarchie | | [ ] bestanden [ ] fehlgeschlagen [ ] nicht geprüft [ ] nicht betroffen | |
+| R4 | Abschnitt D: Ferien, Feiertage und zugängliche Darstellung | | [ ] bestanden [ ] fehlgeschlagen [ ] nicht geprüft [ ] nicht betroffen | |
+| R5 | Abschnitt E: Filzmann-Kalender-Integration und Standalone-Betrieb | | [ ] bestanden [ ] fehlgeschlagen [ ] nicht geprüft [ ] nicht betroffen | |
+| R6 | Abschnitt F: DPO-gesteuerte Adminfreigabe | | [ ] bestanden [ ] fehlgeschlagen [ ] nicht geprüft [ ] nicht betroffen | |
+
 ## Abschlussentscheidung
 
 | Feld | Eintrag |

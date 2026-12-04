@@ -1,0 +1,4 @@
+id	kategorie	zielgruppe	datei	beschreibung	synthetische_daten
+hauptansicht	hauptansicht	nutzer	screenshots/hauptansicht.png	Jahresmatrix des Assistenzteams C (2026) mit genehmigtem Urlaub (grüne U-Zeile), Schulferien- und Feiertagsbändern; oben Team- und Jahrauswahl	ja
+bedienung	bedienung	nutzer	screenshots/bedienung.png	Kopfbereich mit Team- und Jahrauswahl, Statuslegende (geplant, genehmigt, Schulferien, Feiertage) und eigenem Urlaubsformular (Von, Bis, Notiz, Eintragen)	ja
+admin	admin	admin	screenshots/admin.png	Admin-Bereich der App mit dem Panel Teamsichtbarkeit (Teamsicht, Büroleitung-Checkbox, Einstellungen speichern)	ja

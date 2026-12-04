@@ -33,12 +33,28 @@ LocalBase noch Dateien aus einem benachbarten Workspace-Repository.
 
 ## Sichtbarkeit und Genehmigung
 
-Organigramm-Mitglieder lesen alle Organigramm-Mitarbeitenden über getrennte
-Filter für Geschäftsführung/Stab, Pflege, BO je Büro und EB je Büro. AS und
-die zuständige EB lesen das gemeinsame ASN-Team. Nutzer*innen planen eigene
-Urlaube. Direkte Vorgesetzte bearbeiten geplante Urlaube und genehmigen;
-zuständige EB gelten für AS desselben ASN-Teams als direkte Vorgesetzte. Eine
-Genehmigung genügt vorerst. Peer-Bearbeitung und Peer-Genehmigung sind
+Jede Person sieht nur ihre eigenen Teams: eigene ASN-Teams (ASN-Mitgliedschaft)
+und die Teams der eigenen Bürozuordnung (Büro-Ansicht des eigenen Bereichs, EB
+zusätzlich die EB-Ansicht des eigenen Büros; rollenbasierte Fachgruppen wie
+Geschäftsführung/Stab, Pflege, Fahrzeugverwaltung und Empfang). Die Büroleitung
+(BL und Stv. BL) sieht alle Teams des eigenen Büros inklusive der ASN-Teams,
+deren zuständige EB in diesem Büro ist, samt deren Mitgliedern. Native Admins
+mit aktiver app-lokaler Vollzugriffsfreigabe sehen weiterhin alle Teams.
+
+Die Sichtbarkeit ist app-lokal konfigurierbar (Admin-Einstellungen,
+`VacationVisibilitySettings`, IAppConfig-Schlüssel `visibility_settings`):
+Modus `own` (Default) oder `organization` (alle Organigrammansichten) sowie das
+BL-Flag `officeLeadAllOfficeTeams`; Admin-API `GET/POST /api/admin/settings`
+nur für native Admins, Schreiben CSRF-geschützt und validiert. Die Konfiguration
+betrifft ausschließlich Lesepfade (Teamkatalog, Personensicht) und erteilt
+niemals Schreib- oder Genehmigungsrechte.
+
+Nutzer*innen planen eigene Urlaube. Direkte Vorgesetzte bearbeiten geplante Urlaube und
+genehmigen; die zuständige EB des ASN-Teams gilt für alle Teammitglieder als
+direkte Vorgesetzte (ASN-Mitgliedschaft massgeblich, auch bei weiteren
+Organigrammrollen; andere EB sowie BL/Stv. BL im selben Team ausgenommen).
+BL und Stv. BL genehmigen EB und BO ihres Büros, dabei spielt ASN keine Rolle.
+Eine Genehmigung genügt vorerst. Peer-Bearbeitung und Peer-Genehmigung sind
 getrennte, standardmäßig deaktivierte Rechte. Bereichsgrenzen bleiben für
 BO/EB wirksam. Eigene Genehmigung bleibt außer bei aktivem app-lokalem
 Admin-Vollzugriff gesperrt.
