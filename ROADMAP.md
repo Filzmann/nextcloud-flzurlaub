@@ -99,3 +99,23 @@ Bei der späteren Umsetzung werden sichtbare Texte sowie Monats- und
 Wochentagsnamen app-lokal auf Nextcloud-l10n umgestellt; ISO-Zeiträume,
 Status-, Rollen-, Bereichs- und Providerwerte bleiben sprachneutral.
 Provider-Namen werden nur gemäß ihrer belastbaren Locale-Quelle dargestellt.
+
+## Marktanalyse 2026-12-06 (Quelle: Parent docs/market-analysis/, siehe roadmap-empfehlungen.md, produkte/flzurlaub.md, review-2026-12-06.md)
+
+### MKT-URL-01 – Export/Portabilität der Urlaubsdaten konzipieren und umsetzen
+
+- Aufgabe: Export/Portabilität der Urlaubsdaten (maschinenlesbar, z. B. CSV/JSON) konzipieren und umsetzen — additive Änderung nach ADR 0005 mit Tests.
+- Begründung: Lücke aus der Marktanalyse — `docs/market-analysis/produkte/flzurlaub.md` belegt „kein Export/Import“; Art. 20 DSGVO / EU Data Act (Switching-Pflichten ab 12.09.2027) machen Portabilität zum Wechselargument (`docs/market-analysis/roadmap-empfehlungen.md`, H1 „Export-Lücken schließen“).
+- Status: offen; Gate: Freigabe Simon.
+
+### MKT-URL-02 – Vermarktungs-/Handbuchunterlagen (RR-01) für die Production-App
+
+- Aufgabe: Vermarktungs-/Handbuchunterlagen (RR-01) für die Production-App (Store seit 30.11.2026) mit Positionierung „souveräne On-Prem-Urlaubsverwaltung“ (DSGVO, kein AVV mit US-Cloud) erstellen.
+- Begründung: `docs/market-analysis/roadmap-empfehlungen.md` P0 — Store-Präsenz aktiv vermarkten mit Positionierung „souveräne On-Prem-Alternative“ (DSGVO-Kaufdruck, NC-Store-Lücke in der Domäne); siehe auch `docs/market-analysis/review-2026-12-06.md`.
+- Status: offen; Gate: Freigabe Simon.
+
+### MKT-URL-03 – Retention-V2 (löschend) nach DP-09 ausrollen
+
+- Aufgabe: Retention-V2 (löschend) nach DP-09 ausrollen, sobald flz_data_protection V2 freigegeben ist (aktuell REVIEW-only).
+- Begründung: `docs/market-analysis/roadmap-empfehlungen.md` — Retention derzeit nur Dry-Run/REVIEW; produktives Löschregime ist erst nach Freigabe von flz_data_protection V2 fachlich zulässig.
+- Status: zurückgestellt (bis Freigabe flz_data_protection V2); Gate: Freigabe Simon.
