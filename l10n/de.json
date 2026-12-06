@@ -1,5 +1,6 @@
 {
  "translations": {
+  "Urlaubsplanung – DSGVO-konform, self-hosted auf Ihrem eigenen Nextcloud-Server.": "Urlaubsplanung – DSGVO-konform, self-hosted auf Ihrem eigenen Nextcloud-Server.",
   " Ich bestätige die Installation synthetischer Demodaten.": " Ich bestätige die Installation synthetischer Demodaten.",
   "Alexis Dorn (AsdGF-Digi)": "Alexis Dorn (AsdGF-Digi)",
   "Alma Adler (GF-AS)": "Alma Adler (GF-AS)",
@@ -89,7 +90,6 @@
   "Urlaub {year}": "Urlaub {year}",
   "Urlaubs-Demo-Pack installieren": "Urlaubs-Demo-Pack installieren",
   "Urlaubsantrag löschen": "Urlaubsantrag löschen",
-  "Urlaubsplanung für alle Filzmann-Fachgruppen.": "Urlaubsplanung für alle Filzmann-Fachgruppen.",
   "Urlaubsstatus gespeichert.": "Urlaubsstatus gespeichert.",
   "Wiebke Hahn (EB West, Stv. BL)": "Wiebke Hahn (EB West, Stv. BL)",
   "Zielkonto ist keine aktuelle Nextcloud-Administration.": "Zielkonto ist keine aktuelle Nextcloud-Administration.",

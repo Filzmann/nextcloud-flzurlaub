@@ -2,6 +2,7 @@
 
 ## Unreleased
 
+- info.xml: Marketing-Positionierung (DSGVO/Self-Hosted/AGPL, Filzmann-Brand) in name/summary/description; website/bugs-URL ergaenzt; l10n-Kataloge synchronisiert.
 - `VacationPermissionProvider` konsolidiert die Projektionen: eine Regel „Eigenes Team“
   (`team:own`, Bedingung `any(teams)`) statt pro Team, eine Regel „Peer-Gruppe“
   (`peer:configured`, `any(configured groups minus asnPeer)`) statt pro Peer-Gruppe und
