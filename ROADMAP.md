@@ -76,8 +76,9 @@ erledigte Änderungen in `CHANGELOG.md` und geltende Architektur in
   `10f5efac2c410121215c4a38f6abb19e62974fb97532fdc3fc99817c37139961`,
   überschreibt URL-STORE-03-Paket von `aeeccdd`).
 - **Zertifikatsantrag-PR** gegen `nextcloud/app-certificate-requests` (Datei
-  `flzurlaub/flzurlaub.csr`, CN=flzurlaub) — **pending Simon** (externer Schritt,
-  separate Freigabe, analog flzcalendar PR #1510).
+  `flzurlaub/flzurlaub.csr`, CN=flzurlaub) — **PR #1512 gemerged 30.11.2026 14:02Z**
+  (Stand 07.12.2026 geprüft): signiertes Zertifikat liegt im Registry (upstream master
+  `flzurlaub/flzurlaub.crt`) und lokal in `~/.nextcloud/certificates/flzurlaub.crt`.
 - **Signierung/Upload:** verbleibende separate Freigabeschritte (URL-STORE-08).
 
 ## Geplante Erweiterungen

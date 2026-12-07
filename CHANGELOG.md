@@ -2,6 +2,7 @@
 
 ## Unreleased
 
+- Store: Zertifikats-PR nextcloud/app-certificate-requests#1512 am 30.11.2026 gemerged; `flzurlaub.crt` liegt im Registry (upstream master) und lokal in `~/.nextcloud/certificates/flzurlaub.crt` (geprüft 07.12.2026) — nächster Store-Release signierbar.
 - info.xml: Marketing-Positionierung (DSGVO/Self-Hosted/AGPL, Filzmann-Brand) in name/summary/description; website/bugs-URL ergaenzt; l10n-Kataloge synchronisiert.
 - `VacationPermissionProvider` konsolidiert die Projektionen: eine Regel „Eigenes Team“
   (`team:own`, Bedingung `any(teams)`) statt pro Team, eine Regel „Peer-Gruppe“
