@@ -112,7 +112,7 @@ Provider-Namen werden nur gemäß ihrer belastbaren Locale-Quelle dargestellt.
 
 - Aufgabe: Vermarktungs-/Handbuchunterlagen (RR-01) für die Production-App (Store seit 30.11.2026) mit Positionierung „souveräne On-Prem-Urlaubsverwaltung“ (DSGVO, kein AVV mit US-Cloud) erstellen.
 - Begründung: `docs/market-analysis/roadmap-empfehlungen.md` P0 — Store-Präsenz aktiv vermarkten mit Positionierung „souveräne On-Prem-Alternative“ (DSGVO-Kaufdruck, NC-Store-Lücke in der Domäne); siehe auch `docs/market-analysis/review-2026-12-06.md`.
-- Status: offen; Gate: Freigabe Simon.
+- Status: Handbuch-Verankerung „Souveräne On-Prem-Urlaubsverwaltung“ in `docs/manual/HANDBUCH.md` ergänzt 2026-12-06. Verbleibend: weitere Vermarktungs-/Vertriebsunterlagen außerhalb des App-Repos. Gate: Freigabe Simon.
 
 ### MKT-URL-03 – Retention-V2 (löschend) nach DP-09 ausrollen
 

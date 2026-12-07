@@ -6,6 +6,11 @@ Urlaubsplanung für alle Filzmann-Fachgruppen.
 
 Sie öffnen die App über das App-Menü oben in Nextcloud. Urlaubsverwaltung für alle Filzmann-Fachgruppen: ganztägige Urlaubszeiträume planen, genehmigen und in der Jahresmatrix mit Ferien und Feiertagen übersichtlich darstellen; genehmigte Urlaube werden anderen lokalen Apps read-only bereitgestellt. Offene App von Filzmann Software – mehr unter https://simonbeyer.de/filzmann/
 
+**Souveräne On-Prem-Urlaubsverwaltung:** Filzmann Urlaubsplanung läuft
+DSGVO-konform auf Ihrem eigenen Nextcloud-Server. Urlaubsdaten verlassen die
+eigene Instanz nicht, ein AVV mit US-Cloud-Anbietern ist nicht nötig —
+ die souveräne Alternative zu Cloud-Urlaubstools.
+
 ![Hauptansicht mit synthetischen Demo-Daten](screenshots/hauptansicht.png)
 
 Die Hauptansicht zeigt die Jahresmatrix eines Teams: eine Zeile pro Person,
