@@ -25,6 +25,13 @@ Die wichtigsten Bedienschritte im Überblick:
 Oben wählen Sie `Team` und `Jahr` aus. Darunter tragen Sie eigenen Urlaub mit
 `Von`, `Bis`, optionaler `Notiz` und dem Button `Eintragen` ein.
 
+**Datenexport (Art. 20 DSGVO / EU Data Act):** Über `GET /api/export/json`
+oder `GET /api/export/csv` laden Sie alle Ihre eigenen Urlaube als
+maschinenlesbare Datei herunter (JSON bzw. CSV mit den Spalten `id`,
+`employee_uid`, `start_date`, `end_date`, `status`, `note`). Der Export
+enthält ausschließlich Ihre eigenen Einträge; die Prüfung erfolgt serverseitig
+an der angemeldeten Sitzung.
+
 ## Für Administratorinnen und Administratoren
 
 Die App wird in der App-Verwaltung von Nextcloud aktiviert und im eigenen

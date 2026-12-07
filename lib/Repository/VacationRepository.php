@@ -85,6 +85,20 @@ final class VacationRepository {
         return Vacation::get_all(array_map([$this,'mapRow'],$rows));
     }
 
+    /** Alle Urlaube einer Person (Export, Art. 20 DSGVO), aufsteigend nach Startdatum. @return list<Vacation> */
+    public function findAllByEmployeeUid(string $employeeUid): array
+    {
+        $qb = $this->db->getQueryBuilder();
+        $rows = $qb->select('id', 'employee_uid', 'start_date', 'end_date', 'status', 'note')
+            ->from('flz_vacation_vacations')
+            ->where($qb->expr()->eq('employee_uid', $qb->createNamedParameter($employeeUid, IQueryBuilder::PARAM_STR)))
+            ->orderBy('start_date', 'ASC')
+            ->addOrderBy('id', 'ASC')
+            ->executeQuery()
+            ->fetchAllAssociative();
+        return Vacation::get_all(array_map([$this, 'mapRow'], $rows));
+    }
+
     /** @return list<Vacation> */
     public function findEndedByEmployeeUid(string $employeeUid,string $cutoff,int $limit):array{
         $qb=$this->db->getQueryBuilder();

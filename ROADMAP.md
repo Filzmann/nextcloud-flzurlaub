@@ -106,7 +106,7 @@ Provider-Namen werden nur gemäß ihrer belastbaren Locale-Quelle dargestellt.
 
 - Aufgabe: Export/Portabilität der Urlaubsdaten (maschinenlesbar, z. B. CSV/JSON) konzipieren und umsetzen — additive Änderung nach ADR 0005 mit Tests.
 - Begründung: Lücke aus der Marktanalyse — `docs/market-analysis/produkte/flzurlaub.md` belegt „kein Export/Import“; Art. 20 DSGVO / EU Data Act (Switching-Pflichten ab 12.09.2027) machen Portabilität zum Wechselargument (`docs/market-analysis/roadmap-empfehlungen.md`, H1 „Export-Lücken schließen“).
-- Status: offen; Gate: Freigabe Simon.
+- Status: umgesetzt 2026-12-06 — `GET /api/export/{json|csv}` exportiert alle eigenen Urlaube maschinenlesbar (additiv nach ADR 0005; serverseitig auf die eigene UID beschränkt). TDD: `tests/Controller/ApiControllerExportTest.php` (Red: undefined method, Green nach Implementierung); `php tests/run.php` + `node tests/run-js.mjs` grün, L10n-Rohtext-Gate via Katalogeintrag erfüllt. Vermerkt in `resources/privacy-processing.json` (exports_and_reports) und `docs/manual/HANDBUCH.md`. Offen: UI-Download-Button im Einstellungs-Tab, Admin-Gesamtexport.
 
 ### MKT-URL-02 – Vermarktungs-/Handbuchunterlagen (RR-01) für die Production-App
 

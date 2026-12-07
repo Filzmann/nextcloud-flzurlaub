@@ -83,6 +83,7 @@ OC.L10N.register(
     "Ungültiger Urlaubsstatus." : "Invalid vacation status.",
     "Ungültiger Urlaubszeitraum." : "Invalid vacation period.",
     "Ungültiges Jahr." : "Invalid year.",
+    "Ungültiges Exportformat." : "Invalid export format.",
     "Ungültiges Urlaubsteam." : "Invalid vacation team.",
     "Urlaub" : "Vacation",
     "Urlaub eingetragen." : "Vacation added.",
