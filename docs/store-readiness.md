@@ -102,3 +102,10 @@ eingebetteten Screenshots im Paket). Artefakt + Evidence:
 `dist/flzurlaub-store-rc-gate-2026-12-03.tar.gz(.evidence.json)`.
 DDEV-Runtime auf NC 35.0.3 grün: `tests/access-matrix-ddev-smoke.sh` exit 0
 (inkl. Modus-Wechsel own → organization → own).
+
+## Stand 2026-12-08 (Signierung nc35-rc20261208-02)
+
+- Store-Kandidat frisch gebaut aus HEAD `a03ebb9` (Arbeitsbaum clean; Gate exit 0, alle Maschinenprüfungen OK): `dist/flzurlaub-store-nc35-rc20261208-02.tar.gz`, SHA-256 `0cd529421d2a9ab319ab377160704fced27f42d2f23f9b996530b16954ce8e5a`, Evidence `dist/flzurlaub-store-nc35-rc20261208-02.evidence.json`.
+- Signierung in DDEV (NC 35.0.3.2) mit `occ integrity:sign-app` (key + `flzurlaub.crt` aus PR #1512, SHA-256 `e5b4ca487528456b9d20e38ee3f63cea0705a120f030ff3fe00461b55e67271b`, identisch mit upstream master; key↔cert-Pubkey-Match verifiziert): signiertes Archiv `dist/flzurlaub-store-nc35-rc20261208-02-signed.tar.gz`, SHA-256 `d9ffc3c7acf91954ed6782aaf67e6bd82680bb0ce586fda7cc1ea1a6d3ca0552`, 166 Dateien, signiert 2026-12-08T13:59:13Z (reproduzierbar, SOURCE_DATE_EPOCH=1796663491 = Commit-Epoche), Evidence `dist/flzurlaub-store-nc35-rc20261208-02-signed.tar.gz.evidence.json`.
+- Verifikation: alle 125 Hashes aus `appinfo/signature.json` sha512-match (mismatches=0); Negativtest (Tamper an `appinfo/info.xml`) erkannt (mismatches=1), nach Restore wieder 0. Log: `/home/filzmann/br-compat-gate/work/buildsign-20261208-02.log`.
+- Verbleibend (eigener Freigabeschritt, Simon): Store-Upload, GitHub-Release. URL-STORE-08 bleibt bis dahin offen.
