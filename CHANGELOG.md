@@ -2,6 +2,11 @@
 
 ## Unreleased
 
+## 0.8.3 (2026-12-08)
+
+- Store-Release 0.8.3: Versions-Bump, weil der Store bestehende Versionen nicht überschreibt (Kandidat nc35-rc20261208-02 wurde als 0.8.2 mit HTTP 200 abgelehnt). Inhalt: alle seit 0.8.2 unreleased Änderungen (siehe bisheriger Unreleased-Abschnitt). Kandidat nc35-rc20261208-03, signiert, Store-Upload HTTP 201.
+
+
 - Store 2026-12-08: Kandidat `nc35-rc20261208-02` aus HEAD `a03ebb9` gebaut (Gate exit 0, SHA-256 `0cd52942…e5a`) und in DDEV signiert + sha512-verifiziert inkl. Negativtest — `dist/flzurlaub-store-nc35-rc20261208-02-signed.tar.gz` (SHA-256 `d9ffc3c7…0552`, 166 Dateien; Zertifikat PR #1512, crt-SHA-256 `e5b4ca48…71b` gegen upstream master verifiziert). Verbleibend: Store-Upload (Simon). Details in `docs/store-readiness.md`.
 - Store: Zertifikats-PR nextcloud/app-certificate-requests#1512 am 30.11.2026 gemerged; `flzurlaub.crt` liegt im Registry (upstream master) und lokal in `~/.nextcloud/certificates/flzurlaub.crt` (geprüft 07.12.2026) — nächster Store-Release signierbar.
 - info.xml: Marketing-Positionierung (DSGVO/Self-Hosted/AGPL, Filzmann-Brand) in name/summary/description; website/bugs-URL ergaenzt; l10n-Kataloge synchronisiert.
