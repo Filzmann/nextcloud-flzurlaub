@@ -165,3 +165,7 @@ projektspezifischen Statusbegriffe dieses Formulars haben Vorrang.
 | Gesamtentscheidung | [ ] abgenommen [ ] mit Auflagen abgenommen [ ] nicht abgenommen |
 | Begründung der Gesamtentscheidung | |
 | Name / Datum | |
+
+## Staging-Pass 2026-12-08 (DDEV nextcloud-dev, NC 35.0.3.2, nach `occ upgrade`)
+
+- http-smoke OK (admin); access-matrix-ddev-smoke OK (inkl. access-http OK je Smoke-User pdl/eb); migration-schema-ddev-smoke OK. Version 0.8.3 nach Upgrade in DDEV aktiv.
