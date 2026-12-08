@@ -2,6 +2,8 @@
 
 ## Unreleased
 
+- Store-Release 0.8.3 live (2026-12-08): Bump nötig, weil der Store 0.8.2 (seit 04.12.) nicht überschreibt (POST war HTTP 200). Kandidat `nc35-rc20261208-03` aus `298f322` signiert (SHA-256 `caace136…374c`), GitHub-Release v0.8.3 + Store-POST HTTP 201; Store-Seite listet 0.8.3. URL-STORE-08 erledigt.
+
 ## 0.8.3 (2026-12-08)
 
 - Store-Release 0.8.3: Versions-Bump, weil der Store bestehende Versionen nicht überschreibt (Kandidat nc35-rc20261208-02 wurde als 0.8.2 mit HTTP 200 abgelehnt). Inhalt: alle seit 0.8.2 unreleased Änderungen (siehe bisheriger Unreleased-Abschnitt). Kandidat nc35-rc20261208-03, signiert, Store-Upload HTTP 201.
