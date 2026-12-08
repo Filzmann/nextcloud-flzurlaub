@@ -80,7 +80,7 @@ erledigte Änderungen in `CHANGELOG.md` und geltende Architektur in
   (Stand 07.12.2026 geprüft): signiertes Zertifikat liegt im Registry (upstream master
   `flzurlaub/flzurlaub.crt`) und lokal in `~/.nextcloud/certificates/flzurlaub.crt`.
 - **Signierung/Upload:** verbleibende separate Freigabeschritte (URL-STORE-08).
-- **Aktualisiert 08.12.2026:** Kandidat `nc35-rc20261208-02` aus HEAD `a03ebb9` gebaut (Gate exit 0) und in DDEV signiert + sha512-verifiziert inkl. Negativtest — signiertes Archiv `dist/flzurlaub-store-nc35-rc20261208-02-signed.tar.gz` SHA-256 `d9ffc3c7…0552` (166 Dateien; crt-SHA-256 `e5b4ca48…71b` gegen upstream verifiziert). Verbleibend: Store-Upload (eigener Freigabeschritt). Details: `docs/store-readiness.md`.
+- **Aktualisiert 08.12.2026:** Kandidat `nc35-rc20261208-02` aus HEAD `a03ebb9` gebaut (Gate exit 0) und in DDEV signiert + sha512-verifiziert inkl. Negativtest — signiertes Archiv `dist/flzurlaub-store-nc35-rc20261208-02-signed.tar.gz` SHA-256 `d9ffc3c7…0552` (166 Dateien; crt-SHA-256 `e5b4ca48…71b` gegen upstream verifiziert). Verbleibend: Store-Upload (eigener Freigabeschritt). **08.12.2026:** Store-POST für 0.8.2 war HTTP 200 (Version existiert seit 04.12., kein Overwrite) → Entscheidung Simon: Bump. Version 0.8.3 (`298f322`), Kandidat `nc35-rc20261208-03` signiert (SHA-256 `caace136…374c`), GitHub-Release v0.8.3 angelegt; Store-POST folgt mit neuem Account-Token. Details: `docs/store-readiness.md`.
 
 ## Geplante Erweiterungen
 
