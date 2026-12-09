@@ -1,5 +1,25 @@
 # Changelog
 
+## Unreleased
+
+- Store-Release 0.8.3 live (2026-12-08): Bump nötig, weil der Store 0.8.2 (seit 04.12.) nicht überschreibt (POST war HTTP 200). Kandidat `nc35-rc20261208-03` aus `298f322` signiert (SHA-256 `caace136…374c`), GitHub-Release v0.8.3 + Store-POST HTTP 201; Store-Seite listet 0.8.3. URL-STORE-08 erledigt.
+
+## 0.8.3 (2026-12-08)
+
+- Store-Release 0.8.3: Versions-Bump, weil der Store bestehende Versionen nicht überschreibt (Kandidat nc35-rc20261208-02 wurde als 0.8.2 mit HTTP 200 abgelehnt). Inhalt: alle seit 0.8.2 unreleased Änderungen (siehe bisheriger Unreleased-Abschnitt). Kandidat nc35-rc20261208-03, signiert, Store-Upload HTTP 201.
+
+
+- Store 2026-12-08: Kandidat `nc35-rc20261208-02` aus HEAD `a03ebb9` gebaut (Gate exit 0, SHA-256 `0cd52942…e5a`) und in DDEV signiert + sha512-verifiziert inkl. Negativtest — `dist/flzurlaub-store-nc35-rc20261208-02-signed.tar.gz` (SHA-256 `d9ffc3c7…0552`, 166 Dateien; Zertifikat PR #1512, crt-SHA-256 `e5b4ca48…71b` gegen upstream master verifiziert). Verbleibend: Store-Upload (Simon). Details in `docs/store-readiness.md`.
+- Store: Zertifikats-PR nextcloud/app-certificate-requests#1512 am 30.11.2026 gemerged; `flzurlaub.crt` liegt im Registry (upstream master) und lokal in `~/.nextcloud/certificates/flzurlaub.crt` (geprüft 07.12.2026) — nächster Store-Release signierbar.
+- info.xml: Marketing-Positionierung (DSGVO/Self-Hosted/AGPL, Filzmann-Brand) in name/summary/description; website/bugs-URL ergaenzt; l10n-Kataloge synchronisiert.
+- `VacationPermissionProvider` konsolidiert die Projektionen: eine Regel „Eigenes Team“
+  (`team:own`, Bedingung `any(teams)`) statt pro Team, eine Regel „Peer-Gruppe“
+  (`peer:configured`, `any(configured groups minus asnPeer)`) statt pro Peer-Gruppe und
+  eine Regel pro Rollen-Sichtbarkeit (`any(roleGroupIds)`). Die Berechtigungsmatrix zeigt
+  dadurch 32 statt 61 Zeilen; das fachliche Berechtigungsverhalten ist unverändert
+  (TDD: Provider-Test red→green, Suiten grün).
+- Migration auf das zentrale Kategorie-A-Modul `SuiteNavigation` aus `flz_shared` 0.5.0 (orgsuite-SuiteMenuCapability-Consumer-Regel Simon 2026-12-01): Vendor-Bundle `vendor/flz-shared` neu gebaut (Lock-Version 0.5.0, inkl. `SuiteNavigation/StandaloneNavigationListener` und `SuiteMenuReader` mit korrekter NC-Schnittstelle `OCP\INavigationManager`, `TYPE_APPS === 'link'`). `lib/Listener/StandaloneNavigationListener.php` ist jetzt eine dünne Subklasse des Vendor-Listeners (app-lokal nur App-ID `flzurlaub`, Suite `flz` und der exakte Navigationseintrag: id/app `flzurlaub`, Order 82, Name „Urlaub“, Route `flzurlaub.page.index`); die DI-Registrierung in `Application.php` übergibt die Parameter inkl. `OCP\Capabilities\ICapabilitiesManager` für den Vendor-`SuiteMenuReader`. Ein app-lokaler `SuiteMenuGateway` existierte nicht. Tests auf die Vendor-Klassen umgebogen (`tests/StandaloneNavigationListenerTest.php` mit allen Szenarien inkl. `menu_apps.flz`-Fallback, Strukturtest `tests/Ui/StandaloneNavigationListenerCapabilityTest.php`); `php tests/run.php` und `node tests/run-js.mjs` grün.
+
 ## 0.8.2 (2026-12-04)
 
 - Standalone-Verhalten ohne `flz_organization` gedreht (beauftragt Simon, 04.12.2026): Alle Nutzer*innen sehen alle Urlaubszeiträume (Team "Alle") und verwalten ihre eigenen Anträge; fremde Anträge und Genehmigungen bleiben serverseitig verweigert (403). Die Einschränkung erfolgt über Nextcloud-App-Gruppen. Ein vorhandener, aber fehlerhafter Org-Provider bleibt fail-closed.

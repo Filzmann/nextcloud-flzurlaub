@@ -1,6 +1,7 @@
 OC.L10N.register(
     "flzurlaub",
     {
+  "Urlaubsplanung – DSGVO-konform, self-hosted auf Ihrem eigenen Nextcloud-Server.":"Urlaubsplanung – DSGVO-konform, self-hosted auf Ihrem eigenen Nextcloud-Server.",
   "Robin Keller (PFK)":"Robin Keller (PFK)",
   "Petra Falk (PFK)":"Petra Falk (PFK)",
   "Eda Sommer (EB Süd)":"Eda Sommer (EB Süd)",
@@ -90,7 +91,6 @@ OC.L10N.register(
     "Urlaub {year}" : "Urlaub {year}",
     "Urlaubs-Demo-Pack installieren" : "Urlaubs-Demo-Pack installieren",
     "Urlaubsantrag löschen" : "Urlaubsantrag löschen",
-    "Urlaubsplanung für alle Filzmann-Fachgruppen." : "Urlaubsplanung für alle Filzmann-Fachgruppen.",
     "Urlaubsstatus gespeichert." : "Urlaubsstatus gespeichert.",
     "Zielkonto ist keine aktuelle Nextcloud-Administration." : "Zielkonto ist keine aktuelle Nextcloud-Administration.",
     "genehmigt" : "genehmigt",

@@ -76,9 +76,11 @@ erledigte Änderungen in `CHANGELOG.md` und geltende Architektur in
   `10f5efac2c410121215c4a38f6abb19e62974fb97532fdc3fc99817c37139961`,
   überschreibt URL-STORE-03-Paket von `aeeccdd`).
 - **Zertifikatsantrag-PR** gegen `nextcloud/app-certificate-requests` (Datei
-  `flzurlaub/flzurlaub.csr`, CN=flzurlaub) — **pending Simon** (externer Schritt,
-  separate Freigabe, analog flzcalendar PR #1510).
+  `flzurlaub/flzurlaub.csr`, CN=flzurlaub) — **PR #1512 gemerged 30.11.2026 14:02Z**
+  (Stand 07.12.2026 geprüft): signiertes Zertifikat liegt im Registry (upstream master
+  `flzurlaub/flzurlaub.crt`) und lokal in `~/.nextcloud/certificates/flzurlaub.crt`.
 - **Signierung/Upload:** verbleibende separate Freigabeschritte (URL-STORE-08).
+- **Aktualisiert 08.12.2026:** Kandidat `nc35-rc20261208-02` aus HEAD `a03ebb9` gebaut (Gate exit 0) und in DDEV signiert + sha512-verifiziert inkl. Negativtest — signiertes Archiv `dist/flzurlaub-store-nc35-rc20261208-02-signed.tar.gz` SHA-256 `d9ffc3c7…0552` (166 Dateien; crt-SHA-256 `e5b4ca48…71b` gegen upstream verifiziert). Verbleibend: Store-Upload (eigener Freigabeschritt). **08.12.2026:** Store-POST für 0.8.2 war HTTP 200 (Version existiert seit 04.12., kein Overwrite) → Entscheidung Simon: Bump. Version 0.8.3 (`298f322`), Kandidat `nc35-rc20261208-03` signiert (SHA-256 `caace136…374c`), GitHub-Release v0.8.3 angelegt; Store-POST folgt mit neuem Account-Token. Details: `docs/store-readiness.md`.
 
 ## Geplante Erweiterungen
 
@@ -99,3 +101,23 @@ Bei der späteren Umsetzung werden sichtbare Texte sowie Monats- und
 Wochentagsnamen app-lokal auf Nextcloud-l10n umgestellt; ISO-Zeiträume,
 Status-, Rollen-, Bereichs- und Providerwerte bleiben sprachneutral.
 Provider-Namen werden nur gemäß ihrer belastbaren Locale-Quelle dargestellt.
+
+## Marktanalyse 2026-12-06 (Quelle: Parent docs/market-analysis/, siehe roadmap-empfehlungen.md, produkte/flzurlaub.md, review-2026-12-06.md)
+
+### MKT-URL-01 – Export/Portabilität der Urlaubsdaten konzipieren und umsetzen
+
+- Aufgabe: Export/Portabilität der Urlaubsdaten (maschinenlesbar, z. B. CSV/JSON) konzipieren und umsetzen — additive Änderung nach ADR 0005 mit Tests.
+- Begründung: Lücke aus der Marktanalyse — `docs/market-analysis/produkte/flzurlaub.md` belegt „kein Export/Import“; Art. 20 DSGVO / EU Data Act (Switching-Pflichten ab 12.09.2027) machen Portabilität zum Wechselargument (`docs/market-analysis/roadmap-empfehlungen.md`, H1 „Export-Lücken schließen“).
+- Status: umgesetzt 2026-12-06 — `GET /api/export/{json|csv}` exportiert alle eigenen Urlaube maschinenlesbar (additiv nach ADR 0005; serverseitig auf die eigene UID beschränkt). TDD: `tests/Controller/ApiControllerExportTest.php` (Red: undefined method, Green nach Implementierung); `php tests/run.php` + `node tests/run-js.mjs` grün, L10n-Rohtext-Gate via Katalogeintrag erfüllt. Vermerkt in `resources/privacy-processing.json` (exports_and_reports) und `docs/manual/HANDBUCH.md`. Offen: UI-Download-Button im Einstellungs-Tab, Admin-Gesamtexport.
+
+### MKT-URL-02 – Vermarktungs-/Handbuchunterlagen (RR-01) für die Production-App
+
+- Aufgabe: Vermarktungs-/Handbuchunterlagen (RR-01) für die Production-App (Store seit 30.11.2026) mit Positionierung „souveräne On-Prem-Urlaubsverwaltung“ (DSGVO, kein AVV mit US-Cloud) erstellen.
+- Begründung: `docs/market-analysis/roadmap-empfehlungen.md` P0 — Store-Präsenz aktiv vermarkten mit Positionierung „souveräne On-Prem-Alternative“ (DSGVO-Kaufdruck, NC-Store-Lücke in der Domäne); siehe auch `docs/market-analysis/review-2026-12-06.md`.
+- Status: Handbuch-Verankerung „Souveräne On-Prem-Urlaubsverwaltung“ in `docs/manual/HANDBUCH.md` ergänzt 2026-12-06. Verbleibend: weitere Vermarktungs-/Vertriebsunterlagen außerhalb des App-Repos. Gate: Freigabe Simon.
+
+### MKT-URL-03 – Retention-V2 (löschend) nach DP-09 ausrollen
+
+- Aufgabe: Retention-V2 (löschend) nach DP-09 ausrollen, sobald flz_data_protection V2 freigegeben ist (aktuell REVIEW-only).
+- Begründung: `docs/market-analysis/roadmap-empfehlungen.md` — Retention derzeit nur Dry-Run/REVIEW; produktives Löschregime ist erst nach Freigabe von flz_data_protection V2 fachlich zulässig.
+- Status: zurückgestellt (bis Freigabe flz_data_protection V2); Gate: Freigabe Simon.

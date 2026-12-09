@@ -3,27 +3,27 @@
 declare(strict_types=1);
 
 namespace OCP { interface IRequest {} }
-namespace OCP\Capabilities { interface ICapabilitiesManager { public function getCapabilities(): array; } }
-namespace OCP { final class Server { public static ?\OCP\Capabilities\ICapabilitiesManager $capabilitiesManager = null; public static function get(string $class): mixed { if ($class === '\\OC\\CapabilitiesManager') { if (self::$capabilitiesManager === null) throw new \RuntimeException('kein Capability-Manager registriert'); return self::$capabilitiesManager; } throw new \RuntimeException('unbekannter Dienst: ' . $class); } } }
+namespace OC { class CapabilitiesManager { public function getCapabilities(bool $public = false, bool $initialState = false): array { return []; } } }
+namespace OCP { final class Server { public static ?\OC\CapabilitiesManager $capabilitiesManager = null; public static function get(string $class): mixed { if ($class === '\\OC\\CapabilitiesManager') { if (self::$capabilitiesManager === null) throw new \RuntimeException('kein Capability-Manager registriert'); return self::$capabilitiesManager; } throw new \RuntimeException('unbekannter Dienst: ' . $class); } } }
 namespace OCP\AppFramework { class Controller { public function __construct(string $appName,\OCP\IRequest $request){} } }
 namespace OCP\AppFramework\Http { final class TemplateResponse { public function __construct(public string $app,public string $template,public array $params=[]){} } }
 namespace OCP\AppFramework\Http\Attribute { #[\Attribute] final class NoAdminRequired {} #[\Attribute] final class NoCSRFRequired {} }
 namespace OCA\FlzUrlaub\AppInfo { final class Application { public const APP_ID='flzurlaub'; } }
-namespace OCA\FlzUrlaub\Service { final class TemporaryAdminAccessService { public function __construct(public bool $canManage,public bool $needsGrant){}public function canManageGrants():bool{return $this->canManage;}public function currentAdminNeedsGrant():bool{return $this->needsGrant;} } }
+namespace OCA\FlzUrlaub\Service { final class TemporaryAdminAccessService implements \OCA\FlzUrlaub\Vendor\Filzmann\Shared\AdminAccess\TemporaryAdminAccessManager { public function __construct(public bool $canManage,public bool $needsGrant){}public function canManageGrants():bool{return $this->canManage;}public function currentAdminNeedsGrant():bool{return $this->needsGrant;}public function state():array{return ['maxDurationMinutes'=>1440,'history'=>[]];}public function activate(string $targetUid,int $durationMinutes):array{return [];}public function revoke(string $targetUid):bool{return true;} } }
 
 namespace {
     use OCA\FlzUrlaub\Controller\PageController;
     use OCA\FlzUrlaub\Service\TemporaryAdminAccessService;
-    use OCP\Capabilities\ICapabilitiesManager;
+    use OC\CapabilitiesManager;
     use OCP\IRequest;
     use OCP\Server;
 
-    final class FakeCapabilitiesManager implements ICapabilitiesManager {
+    final class FakeCapabilitiesManager extends CapabilitiesManager {
         public function __construct(private array $capabilities) {}
-        public function getCapabilities(): array { return $this->capabilities; }
+        public function getCapabilities(bool $public = false, bool $initialState = false): array { return $this->capabilities; }
     }
-    final class ThrowingCapabilitiesManager implements ICapabilitiesManager {
-        public function getCapabilities(): array { throw new \RuntimeException('Capabilities nicht verfügbar'); }
+    final class ThrowingCapabilitiesManager extends CapabilitiesManager {
+        public function getCapabilities(bool $public = false, bool $initialState = false): array { throw new \RuntimeException('Capabilities nicht verfügbar'); }
     }
 
     $request = new class implements IRequest {};

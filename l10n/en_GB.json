@@ -1,5 +1,6 @@
 {
  "translations": {
+  "Urlaubsplanung – DSGVO-konform, self-hosted auf Ihrem eigenen Nextcloud-Server.": "Vacation planning – GDPR-compliant, self-hosted on your own Nextcloud server.",
   " Ich bestätige die Installation synthetischer Demodaten.": " I confirm the installation of synthetic demo data.",
   "Alexis Dorn (AsdGF-Digi)": "Alexis Dorn (assistant GF digital)",
   "Alma Adler (GF-AS)": "Alma Adler (GF-AS)",
@@ -81,6 +82,7 @@
   "Ungültiger Urlaubsstatus.": "Invalid vacation status.",
   "Ungültiger Urlaubszeitraum.": "Invalid vacation period.",
   "Ungültiges Jahr.": "Invalid year.",
+  "Ungültiges Exportformat.": "Invalid export format.",
   "Ungültiges Urlaubsteam.": "Invalid vacation team.",
   "Urlaub": "Vacation",
   "Urlaub eingetragen.": "Vacation added.",
@@ -89,7 +91,6 @@
   "Urlaub {year}": "Vacation {year}",
   "Urlaubs-Demo-Pack installieren": "Install vacation demo pack",
   "Urlaubsantrag löschen": "Delete vacation request",
-  "Urlaubsplanung für alle Filzmann-Fachgruppen.": "Vacation planning for all Filzmann functional groups.",
   "Urlaubsstatus gespeichert.": "Vacation status saved.",
   "Wiebke Hahn (EB West, Stv. BL)": "Wiebke Hahn (EB west, deputy BL)",
   "Zielkonto ist keine aktuelle Nextcloud-Administration.": "Target account is not a current Nextcloud administration.",

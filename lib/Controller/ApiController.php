@@ -17,6 +17,7 @@ use OCP\AppFramework\Controller;
 use OCP\AppFramework\Http;
 use OCP\AppFramework\Http\Attribute\NoAdminRequired;
 use OCP\AppFramework\Http\Attribute\NoCSRFRequired;
+use OCP\AppFramework\Http\DataDownloadResponse;
 use OCP\AppFramework\Http\JSONResponse;
 use OCP\IRequest;
 use OCP\IL10N;
@@ -117,6 +118,38 @@ final class ApiController extends Controller
         catch (\Throwable $error)
         {
             return $this->unexpected($error, 'year', 'Das Urlaubsjahr konnte nicht geladen werden.');
+        }
+    }
+
+    /**
+     * Exportiert alle Urlaube des angemeldeten Kontos maschinenlesbar (Art. 20 DSGVO / EU Data Act).
+     * Read-only GET; serverseitig auf die eigenen Daten des Subjects beschränkt (deny by default).
+     */
+    #[NoAdminRequired, NoCSRFRequired]
+    public function export(string $format): DataDownloadResponse|JSONResponse
+    {
+        if (!$this->access->canView())
+        {
+            return $this->denied();
+        }
+        $actor = $this->access->currentUser();
+        if ($actor === null)
+        {
+            return $this->denied();
+        }
+
+        try
+        {
+            $export = $this->vacations->export($actor->getUID(), $format);
+            return new DataDownloadResponse($export['content'], $export['filename'], $export['content_type']);
+        }
+        catch (\InvalidArgumentException)
+        {
+            return new JSONResponse(['error' => $this->t('Ungültiges Exportformat.')], Http::STATUS_BAD_REQUEST);
+        }
+        catch (\Throwable $error)
+        {
+            return $this->unexpected($error, 'export', 'Der Export konnte nicht erstellt werden.');
         }
     }
 

@@ -9,6 +9,7 @@ return ['routes' => [
     ['name' => 'api#create', 'url' => '/api/vacations', 'verb' => 'POST'],
     ['name' => 'api#update', 'url' => '/api/vacations/{id}', 'verb' => 'PUT'],
     ['name' => 'api#delete', 'url' => '/api/vacations/{id}', 'verb' => 'DELETE'],
+    ['name' => 'api#export', 'url' => '/api/export/{format}', 'verb' => 'GET'],
     ['name' => 'demo_admin#install', 'url' => '/api/admin/demo-pack/install', 'verb' => 'POST'],
     ['name' => 'admin_settings#get', 'url' => '/api/admin/settings', 'verb' => 'GET'],
     ['name' => 'admin_settings#save', 'url' => '/api/admin/settings', 'verb' => 'POST'],

@@ -47,13 +47,17 @@ final class VacationPermissionProvider implements PermissionProvider
             );
         }
 
-        foreach ($definition->roleGroupIds() as $group)
+        // Rollen- und Teamprojektionen erfolgen nicht pro Rolle/Team einzeln, sondern
+        // einmal konsolidiert; das konkrete Team folgt zur Laufzeit aus der
+        // Teammitgliedschaft des Akteurs.
+        $roleGroups = array_values($definition->roleGroupIds());
+        if ($roleGroups !== [])
         {
-            $rules[] = $this->rule('Urlaubsansicht', 'Organisationssicht', 'Nur der durch VacationVisibilityPolicy erlaubte Personenausschnitt', 'vacation.view-scope', 'Urlaubsansicht lesen', 'visibility-policy', PermissionCondition::group($group));
+            $rules[] = $this->rule('Urlaubsansicht', 'Organisationssicht', 'Nur der durch VacationVisibilityPolicy erlaubte Personenausschnitt', 'vacation.view-scope', 'Urlaubsansicht lesen', 'visibility-policy', $this->anyCondition($roleGroups));
         }
-        foreach ($teams as $team)
+        if ($teams !== [])
         {
-            $rules[] = $this->rule('Urlaubsansicht', $team, 'Gemeinsames Assistenzteam lesen', 'vacation.view-team', 'Teamurlaub lesen', 'team:' . $team, PermissionCondition::group($team));
+            $rules[] = $this->rule('Urlaubsansicht', 'Eigenes Team', 'Gemeinsames Assistenzteam des eigenen Teams lesen', 'vacation.view-team', 'Teamurlaub lesen', 'team:own', $this->anyCondition($teams));
         }
         foreach ($definition->hierarchy() as $actorKey => $targets)
         {
@@ -72,35 +76,29 @@ final class VacationPermissionProvider implements PermissionProvider
         }
 
         $eb = (string)$definition->roleGroupId('eb');
-        foreach ($teams as $team)
+        if ($teams !== [])
         {
-            $rules[] = $this->rule('Urlaub', $team, 'Genehmigung durch zuständige Einsatzbegleitung für alle Teammitglieder; andere EB sowie BL/Stv. BL im Team bleiben ausgenommen', 'vacation.approve-team', 'Urlaub von Teammitgliedern genehmigen', 'team:' . $team, PermissionCondition::all([PermissionCondition::group($team), PermissionCondition::group($eb)]));
+            $rules[] = $this->rule('Urlaub', 'Eigenes Team', 'Genehmigung durch zuständige Einsatzbegleitung für alle Teammitglieder des eigenen Teams; andere EB sowie BL/Stv. BL im Team bleiben ausgenommen', 'vacation.approve-team', 'Urlaub von Teammitgliedern genehmigen', 'team:own', PermissionCondition::all([$this->anyCondition($teams), PermissionCondition::group($eb)]));
         }
 
         $asnPeer = $this->source->asnPeerGroup();
-        foreach ($this->source->enabledPeerEditGroups() as $group)
+        $editGroups = array_values(array_filter($this->source->enabledPeerEditGroups(), static fn($group) => $group !== $asnPeer));
+        if (in_array($asnPeer, $this->source->enabledPeerEditGroups(), true) && $teams !== [])
         {
-            if ($group === $asnPeer)
-            {
-                foreach ($teams as $team)
-                {
-                    $rules[] = $this->rule('Urlaub', $team, 'Freigeschaltete Bearbeitung geplanter Urlaube unter Assistenzkolleg*innen', 'vacation.edit-asn-peer', 'Teamurlaub als Peer bearbeiten', 'team:' . $team, PermissionCondition::group($team));
-                }
-                continue;
-            }
-            $rules[] = $this->rule('Urlaub', 'Peer-Gruppe ' . $group, 'Geplante Urlaube ausdrücklich freigeschalteter Kolleg*innen bearbeiten; Bereichsgrenzen bleiben wirksam', 'vacation.edit-peer', 'Peer-Urlaub bearbeiten', 'peer-group:' . $group, PermissionCondition::group((string)$group));
+            $rules[] = $this->rule('Urlaub', 'Eigenes Team', 'Freigeschaltete Bearbeitung geplanter Urlaube unter Assistenzkolleg*innen des eigenen Teams', 'vacation.edit-asn-peer', 'Teamurlaub als Peer bearbeiten', 'team:own', $this->anyCondition($teams));
         }
-        foreach ($this->source->enabledPeerApprovalGroups() as $group)
+        if ($editGroups !== [])
         {
-            if ($group === $asnPeer)
-            {
-                foreach ($teams as $team)
-                {
-                    $rules[] = $this->rule('Urlaub', $team, 'Freigeschaltete Genehmigung unter Assistenzkolleg*innen; eigene Genehmigung bleibt gesperrt', 'vacation.approve-asn-peer', 'Teamurlaub als Peer genehmigen', 'team:' . $team, PermissionCondition::group($team));
-                }
-                continue;
-            }
-            $rules[] = $this->rule('Urlaub', 'Peer-Gruppe ' . $group, 'Ausdrücklich freigeschaltete Peergenehmigung; Bereichsgrenzen und Selbstgenehmigungsverbot bleiben wirksam', 'vacation.approve-peer', 'Peer-Urlaub genehmigen', 'peer-group:' . $group, PermissionCondition::group((string)$group));
+            $rules[] = $this->rule('Urlaub', 'Peer-Gruppe', 'Geplante Urlaube ausdrücklich freigeschalteter Kolleg*innen bearbeiten; Bereichsgrenzen bleiben wirksam', 'vacation.edit-peer', 'Peer-Urlaub bearbeiten', 'peer:configured', $this->anyCondition($editGroups));
+        }
+        $approvalGroups = array_values(array_filter($this->source->enabledPeerApprovalGroups(), static fn($group) => $group !== $asnPeer));
+        if (in_array($asnPeer, $this->source->enabledPeerApprovalGroups(), true) && $teams !== [])
+        {
+            $rules[] = $this->rule('Urlaub', 'Eigenes Team', 'Freigeschaltete Genehmigung unter Assistenzkolleg*innen des eigenen Teams; eigene Genehmigung bleibt gesperrt', 'vacation.approve-asn-peer', 'Teamurlaub als Peer genehmigen', 'team:own', $this->anyCondition($teams));
+        }
+        if ($approvalGroups !== [])
+        {
+            $rules[] = $this->rule('Urlaub', 'Peer-Gruppe', 'Ausdrücklich freigeschaltete Peergenehmigung; Bereichsgrenzen und Selbstgenehmigungsverbot bleiben wirksam', 'vacation.approve-peer', 'Peer-Urlaub genehmigen', 'peer:configured', $this->anyCondition($approvalGroups));
         }
 
         $status = $this->source->authorizationStatus();
@@ -109,6 +107,12 @@ final class VacationPermissionProvider implements PermissionProvider
             $status === VacationSettingsService::VALID,
             $status === VacationSettingsService::VALID ? [] : ['Urlaubsautorisierung: ' . $status],
         );
+    }
+
+    /** @param list<string> $groups */
+    private function anyCondition(array $groups): PermissionCondition
+    {
+        return PermissionCondition::any(array_map(static fn(string $group): PermissionCondition => PermissionCondition::group($group), $groups));
     }
 
     private function rule(

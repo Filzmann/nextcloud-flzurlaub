@@ -27,7 +27,7 @@ namespace OCP {
 }
 
 namespace OCA\FlzUrlaub\Service {
-    final class TemporaryAdminAccessChecker {
+    final class TemporaryAdminAccessChecker implements \OCA\FlzUrlaub\Vendor\Filzmann\Shared\AdminAccess\TemporaryAdminAccessChecker {
         public bool $active = false;
         public function hasActiveGrant(string $uid): bool { return $this->active; }
     }

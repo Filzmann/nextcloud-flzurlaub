@@ -40,6 +40,62 @@ final class VacationService {
         ];
     }
 
+    /**
+     * Maschinenlesbarer Export aller Urlaube einer Person (Art. 20 DSGVO / EU Data Act).
+     * Liefert ausschließlich Daten des übergebenen Subjects; Format „json“ oder „csv“.
+     *
+     * @return array{content: string, filename: string, content_type: string}
+     */
+    public function export(string $employeeUid, string $format): array
+    {
+        if (!in_array($format, ['json', 'csv'], true))
+        {
+            throw new InvalidArgumentException('Ungültiges Exportformat.');
+        }
+        $rows = array_map(
+            static fn(Vacation $vacation): array => [
+                'id' => $vacation->id(),
+                'employee_uid' => $vacation->employeeUid(),
+                'start_date' => $vacation->startDate(),
+                'end_date' => $vacation->endDate(),
+                'status' => $vacation->status(),
+                'note' => $vacation->note(),
+            ],
+            $this->vacations->findAllByEmployeeUid($employeeUid),
+        );
+        $now = new DateTimeImmutable('now', new DateTimeZone('UTC'));
+        if ($format === 'csv')
+        {
+            $handle = fopen('php://temp', 'r+');
+            fputcsv($handle, ['id', 'employee_uid', 'start_date', 'end_date', 'status', 'note'], ',', '"', '\\');
+            foreach ($rows as $row)
+            {
+                fputcsv($handle, $row, ',', '"', '\\');
+            }
+            rewind($handle);
+            $content = (string)stream_get_contents($handle);
+            fclose($handle);
+            return [
+                'content' => $content,
+                'filename' => sprintf('flzurlaub-export-%s-%s.csv', $employeeUid, $now->format('Y-m-d')),
+                'content_type' => 'text/csv; charset=utf-8',
+            ];
+        }
+        $payload = [
+            'app' => 'flzurlaub',
+            'format' => 'json',
+            'exported_at' => $now->format('c'),
+            'employee_uid' => $employeeUid,
+            'count' => count($rows),
+            'vacations' => $rows,
+        ];
+        return [
+            'content' => (string)json_encode($payload, JSON_PRETTY_PRINT | JSON_UNESCAPED_SLASHES | JSON_UNESCAPED_UNICODE),
+            'filename' => sprintf('flzurlaub-export-%s-%s.json', $employeeUid, $now->format('Y-m-d')),
+            'content_type' => 'application/json; charset=utf-8',
+        ];
+    }
+
     public function year(VacationTeam $team, int $year, VacationAccessService $access): array {
         if ($year < 2000 || $year > 2100) throw new InvalidArgumentException('Ungültiges Jahr.');
 

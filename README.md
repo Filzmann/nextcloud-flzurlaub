@@ -29,6 +29,8 @@ sondern fail-closed Standalone-Verhalten. Ohne Filzmann Kalender bleibt die
 Urlaubsplanung vollständig nutzbar; die automatische Prüfung genehmigter
 Urlaube gegen Dienste und Termine entfällt und wird sichtbar erklärt.
 
+- **Menü**: Ohne aktive OrgSuite registriert die App ihren eigenen Hauptnavigationseintrag „Urlaub“ (id/app `flzurlaub`, Order 82, Route `flzurlaub.page.index`); bei aktiver OrgSuite entscheidet der öffentliche `SuiteMenuCapability`-Vertrag (verbindliche Fallback-Regel Simon 2026-12-01: eigener Eintrag auch bei `menu_enabled === false` oder wenn `flzurlaub` in `menu_apps.flz` fehlt). Die Consumer-Regel liegt zentral im Kategorie-A-Modul `SuiteNavigation` aus dem app-lokalen Vendor-Bundle `flz_shared` 0.5.0 (`SuiteMenuReader` auf der öffentlichen `OCP\Capabilities\ICapabilitiesManager`-API); private Nextcloud-APIs werden nicht verwendet. Navigation erteilt keine Rechte.
+
 Der Befehl `flzurlaub:demo:seed` erzeugt synthetische Testdaten und wird nicht automatisch ausgeführt.
 
 Organigramm-Mitglieder können zwischen Geschäftsführung/Stab, Pflege sowie

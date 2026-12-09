@@ -7,7 +7,7 @@ namespace OCA\FlzUrlaub\Privacy;
 use OCA\FlzUrlaub\AppInfo\AppId;
 use OCA\FlzUrlaub\Model\Vacation;
 use OCA\FlzUrlaub\Repository\VacationRepository;
-use OCA\FlzUrlaub\Repository\TemporaryAdminAccessRepository;
+use OCA\FlzUrlaub\Vendor\Filzmann\Shared\AdminAccess\TemporaryAdminAccessRepositoryInterface;
 use OCA\FlzUrlaub\Service\VacationRetentionPolicyService;
 use OCA\FlzDataProtection\PublicApi\V1\PersonalDataEntry;
 use OCA\FlzDataProtection\PublicApi\V1\PersonalDataPage;
@@ -17,7 +17,7 @@ use OCA\FlzDataProtection\PublicApi\V1\ProviderDescriptor;
 use InvalidArgumentException;
 
 final class VacationPersonalDataProvider implements PersonalDataProvider {
-    public function __construct(private VacationRepository $vacations,private VacationRetentionPolicyService $retention,private TemporaryAdminAccessRepository $adminAccess){}
+    public function __construct(private VacationRepository $vacations,private VacationRetentionPolicyService $retention,private TemporaryAdminAccessRepositoryInterface $adminAccess){}
     public function descriptor():ProviderDescriptor{
         return new ProviderDescriptor(AppId::VALUE,'Filzmann Urlaubsplanung','1.0',['nextcloud-user'],['personal-data'],500);
     }

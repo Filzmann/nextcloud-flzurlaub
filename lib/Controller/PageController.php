@@ -5,7 +5,7 @@ declare(strict_types=1);
 namespace OCA\FlzUrlaub\Controller;
 
 use OCA\FlzUrlaub\AppInfo\Application;
-use OCA\FlzUrlaub\Service\TemporaryAdminAccessService;
+use OCA\FlzUrlaub\Vendor\Filzmann\Shared\AdminAccess\TemporaryAdminAccessManager;
 use OCP\AppFramework\Controller;
 use OCP\AppFramework\Http\Attribute\NoAdminRequired;
 use OCP\AppFramework\Http\Attribute\NoCSRFRequired;
@@ -13,7 +13,7 @@ use OCP\AppFramework\Http\TemplateResponse;
 use OCP\IRequest;
 
 final class PageController extends Controller {
-    public function __construct(IRequest $request, private TemporaryAdminAccessService $adminAccess) { parent::__construct(Application::APP_ID, $request); }
+    public function __construct(IRequest $request, private TemporaryAdminAccessManager $adminAccess) { parent::__construct(Application::APP_ID, $request); }
     #[NoCSRFRequired]
     #[NoAdminRequired]
     public function index(): TemplateResponse {
