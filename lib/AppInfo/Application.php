@@ -53,6 +53,7 @@ final class Application extends App implements IBootstrap
 
     public function register(IRegistrationContext $context): void
     {
+        $context->registerCapability(\OCA\FlzUrlaub\Capability\ProductFamilyCapability::class);
         // flz_organization Event-Listener nur registrieren, wenn Event-Klassen verfügbar sind
         // Standalone-Zustand: Fehlende Provider-Apps sind gültig, kein Fatal
         if (class_exists('OCA\\FlzOrganization\\PublicApi\\V1\\AbsenceEmployeeDiscoveryEvent'))
