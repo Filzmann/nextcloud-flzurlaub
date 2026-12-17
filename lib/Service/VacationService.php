@@ -2,17 +2,16 @@
 
 declare(strict_types=1);
 
-namespace OCA\AdUrlaub\Service;
+namespace OCA\FlzUrlaub\Service;
 
 use DateTimeImmutable;
 use DateTimeZone;
 use InvalidArgumentException;
-use OCA\AdUrlaub\Exception\VacationConflictException;
-use OCA\AdUrlaub\Exception\VacationOverlapException;
-use OCA\AdUrlaub\Model\Vacation;
-use OCA\AdUrlaub\Model\VacationTeam;
-use OCA\AdUrlaub\Repository\VacationRepository;
-use OCA\LocalBase\Calendar\ScheduleConflictQueryEvent;
+use OCA\FlzUrlaub\Exception\VacationConflictException;
+use OCA\FlzUrlaub\Exception\VacationOverlapException;
+use OCA\FlzUrlaub\Model\Vacation;
+use OCA\FlzUrlaub\Model\VacationTeam;
+use OCA\FlzUrlaub\Repository\VacationRepository;
 use OCP\EventDispatcher\IEventDispatcher;
 
 /**
@@ -38,6 +37,62 @@ final class VacationService {
                     array_column($employees, 'uid'),
                 ),
             ),
+        ];
+    }
+
+    /**
+     * Maschinenlesbarer Export aller Urlaube einer Person (Art. 20 DSGVO / EU Data Act).
+     * Liefert ausschließlich Daten des übergebenen Subjects; Format „json“ oder „csv“.
+     *
+     * @return array{content: string, filename: string, content_type: string}
+     */
+    public function export(string $employeeUid, string $format): array
+    {
+        if (!in_array($format, ['json', 'csv'], true))
+        {
+            throw new InvalidArgumentException('Ungültiges Exportformat.');
+        }
+        $rows = array_map(
+            static fn(Vacation $vacation): array => [
+                'id' => $vacation->id(),
+                'employee_uid' => $vacation->employeeUid(),
+                'start_date' => $vacation->startDate(),
+                'end_date' => $vacation->endDate(),
+                'status' => $vacation->status(),
+                'note' => $vacation->note(),
+            ],
+            $this->vacations->findAllByEmployeeUid($employeeUid),
+        );
+        $now = new DateTimeImmutable('now', new DateTimeZone('UTC'));
+        if ($format === 'csv')
+        {
+            $handle = fopen('php://temp', 'r+');
+            fputcsv($handle, ['id', 'employee_uid', 'start_date', 'end_date', 'status', 'note'], ',', '"', '\\');
+            foreach ($rows as $row)
+            {
+                fputcsv($handle, $row, ',', '"', '\\');
+            }
+            rewind($handle);
+            $content = (string)stream_get_contents($handle);
+            fclose($handle);
+            return [
+                'content' => $content,
+                'filename' => sprintf('flzurlaub-export-%s-%s.csv', $employeeUid, $now->format('Y-m-d')),
+                'content_type' => 'text/csv; charset=utf-8',
+            ];
+        }
+        $payload = [
+            'app' => 'flzurlaub',
+            'format' => 'json',
+            'exported_at' => $now->format('c'),
+            'employee_uid' => $employeeUid,
+            'count' => count($rows),
+            'vacations' => $rows,
+        ];
+        return [
+            'content' => (string)json_encode($payload, JSON_PRETTY_PRINT | JSON_UNESCAPED_SLASHES | JSON_UNESCAPED_UNICODE),
+            'filename' => sprintf('flzurlaub-export-%s-%s.json', $employeeUid, $now->format('Y-m-d')),
+            'content_type' => 'application/json; charset=utf-8',
         ];
     }
 
@@ -159,12 +214,25 @@ final class VacationService {
         $utc = new DateTimeZone('UTC');
         $start = new DateTimeImmutable($vacation->startDate() . ' 00:00:00', $utc);
         $end = (new DateTimeImmutable($vacation->endDate() . ' 00:00:00', $utc))->modify('+1 day');
-        $event = new ScheduleConflictQueryEvent($vacation->employeeUid(), $start, $end);
+        // Skip schedule conflict check if flz_organization provider is not available
+        // Standalone-Zustand: Fehlender Provider ist gültig, kein Fatal
+        if (!class_exists('OCA\\FlzOrganization\\PublicApi\\V1\\ScheduleConflictQueryEvent'))
+        {
+            return;
+        }
+
+        $event = new \OCA\FlzOrganization\PublicApi\V1\ScheduleConflictQueryEvent(
+            $vacation->employeeUid(),
+            $start,
+            $end
+        );
         $this->events->dispatchTyped($event);
         $conflicts = array_map(
             static fn($item): array => $item->toArray(),
             $event->conflicts(),
         );
-        if ($conflicts !== []) throw new VacationConflictException($conflicts);
+        if ($conflicts !== []) {
+            throw new VacationConflictException($conflicts);
+        }
     }
 }

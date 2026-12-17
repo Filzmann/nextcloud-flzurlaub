@@ -1,5 +1,7 @@
 (function () {
     'use strict';
+    const translate = (typeof window !== 'undefined' && typeof window.t === 'function') ? window.t : (_app, text, params) => Object.entries(params || {}).reduce((s, [k, v]) => s.split('{' + k + '}').join(String(v)), text)
+
 
     /**
      * Zweck: Orchestriert Urlaubs-API, Seitenzustand und Benutzerinteraktionen.
@@ -10,10 +12,10 @@
             this.client = client;
             this.notice = notice;
             this.location = location;
-            const ids = ['team', 'year', 'calendar-head', 'calendar-body', 'own-form', 'own-requests', 'conflicts', 'calendar-view', 'plan-title'];
-            this.elements = Object.fromEntries(ids.map(id => [id, document.getElementById(`adu-${id}`)]));
-            this.state = { teams: [], teamId: '', year: new Date().getFullYear(), currentUser: null, plan: null };
-            this.plan = new window.AdUrlaub.components.VacationPlan({ elements: this.elements, state: this.state });
+            const ids = ['team', 'year', 'calendar-head', 'calendar-body', 'own-form', 'own-requests', 'conflicts', 'calendar-view', 'plan-title', 'integration-status', 'holiday-status'];
+            this.elements = Object.fromEntries(ids.map(id => [id, document.getElementById(`flz-vacation-${id}`)]));
+            this.state = { teams: [], teamId: '', year: new Date().getFullYear(), currentUser: null, plan: null, integrations: {} };
+            this.plan = new window.FlzUrlaub.components.VacationPlan({ elements: this.elements, state: this.state });
             this.bindEvents();
         }
 
@@ -26,6 +28,8 @@
                 const payload = await this.client.request('/api/teams');
                 this.state.teams = payload.teams || [];
                 this.state.currentUser = payload.currentUser || null;
+                this.state.integrations = payload.integrations || {};
+                this.renderIntegrationStatus();
                 const params = new URLSearchParams(this.location.search);
                 const requested = params.get('team');
                 this.state.teamId = this.state.teams.some(team => team.id === requested)
@@ -38,6 +42,15 @@
             } catch (error) {
                 this.notice.error(error);
             }
+        }
+
+        renderIntegrationStatus() {
+            const status = this.elements['integration-status'];
+            const automaticCheck = this.state.integrations.calendarConflictCheck?.available === true;
+            status.hidden = automaticCheck;
+            status.textContent = automaticCheck
+                ? ''
+                : translate('flzurlaub', 'Filzmann Kalender ist nicht aktiv. Dienstkonflikte werden nicht automatisch geprüft.');
         }
 
         async loadYear() {
@@ -84,7 +97,7 @@
                     body: JSON.stringify({ employeeUid: employee.uid, date: button.closest('td').dataset.day, status: button.dataset.status }),
                 });
                 await this.loadYear();
-                this.notice.success('Urlaubsstatus gespeichert.');
+                this.notice.success(translate('flzurlaub', 'Urlaubsstatus gespeichert.'));
             } catch (error) {
                 this.plan.showConflicts(error);
                 this.notice.error(error);
@@ -108,7 +121,7 @@
                 });
                 formElement.reset();
                 await this.loadYear();
-                this.notice.success('Urlaub eingetragen.');
+                this.notice.success(translate('flzurlaub', 'Urlaub eingetragen.'));
             } catch (error) {
                 this.notice.error(error);
             }
@@ -120,14 +133,14 @@
             try {
                 await this.client.request(`/api/vacations/${this.client.encode(button.dataset.id)}`, { method: 'DELETE', body: '{}' });
                 await this.loadYear();
-                this.notice.success('Urlaub gelöscht.');
+                this.notice.success(translate('flzurlaub', 'Urlaub gelöscht.'));
             } catch (error) {
                 this.notice.error(error);
             }
         }
     }
 
-    window.AdUrlaub = window.AdUrlaub || {};
-    window.AdUrlaub.modules = window.AdUrlaub.modules || {};
-    window.AdUrlaub.modules.VacationApp = VacationApp;
+    window.FlzUrlaub = window.FlzUrlaub || {};
+    window.FlzUrlaub.modules = window.FlzUrlaub.modules || {};
+    window.FlzUrlaub.modules.VacationApp = VacationApp;
 }());

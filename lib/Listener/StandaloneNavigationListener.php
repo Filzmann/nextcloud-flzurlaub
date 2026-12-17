@@ -1,0 +1,68 @@
+<?php
+
+declare(strict_types=1);
+
+namespace OCA\FlzUrlaub\Listener;
+
+use OCA\FlzUrlaub\AppInfo\AppId;
+use OCA\FlzUrlaub\Vendor\Filzmann\Shared\SuiteNavigation\StandaloneNavigationListener as SuiteStandaloneNavigationListener;
+use OCA\FlzUrlaub\Vendor\Filzmann\Shared\SuiteNavigation\SuiteMenuReader;
+use OCP\App\IAppManager;
+use OC\CapabilitiesManager;
+use OCP\EventDispatcher\IEventListener;
+use OCP\IL10N;
+use OCP\INavigationManager;
+use OCP\IURLGenerator;
+use OCP\IUserSession;
+use OCP\Navigation\Events\LoadAdditionalEntriesEvent;
+
+/**
+ * Dünne app-spezifische Hülle um das Kategorie-A-Modul SuiteNavigation aus
+ * dem gebündelten flz_shared 0.5.0 (Vendor-Autoloader). Die Consumer-Regel
+ * des öffentlichen orgsuite-SuiteMenuCapability-Vertrags (Fallback-Regel
+ * Simon 2026-12-01) liegt zentral im Vendor-Modul: eigener Hauptnavigationseintrag
+ * nur, wenn orgsuite nicht aktiviert ist, das Suite-Menü deaktiviert ist
+ * (menu_enabled === false) oder die eigene App-ID fehlt in menu_apps der
+ * eigenen Suite. Der Capability-Vertrag wird ausschließlich über die
+ * DI-registrierten nativen CapabilitiesManager (Vendor SuiteMenuReader auf
+ * OC\CapabilitiesManager; NC 35: keine öffentliche OCP-Reader-Schnittstelle) gelesen. App-lokal bleiben nur App-ID, Suite und
+ * der Eintrag selbst. Navigation erteilt keine Rechte.
+ *
+ * @template-implements IEventListener<LoadAdditionalEntriesEvent>
+ */
+final class StandaloneNavigationListener extends SuiteStandaloneNavigationListener {
+    private const ORDER = 82;
+
+    public function __construct(
+        IUserSession $userSession,
+        IAppManager $appManager,
+        INavigationManager $navigation,
+        ?CapabilitiesManager $capabilitiesManager,
+        private IURLGenerator $url,
+        private IL10N $l10n,
+    ) {
+        parent::__construct(
+            $userSession,
+            $appManager,
+            $navigation,
+            new SuiteMenuReader($capabilitiesManager),
+            AppId::VALUE,
+            \OCA\FlzUrlaub\ProductFamily\ProductFamily::FAMILY,
+            fn (): array => [
+                'id' => AppId::VALUE,
+                'type' => INavigationManager::TYPE_APPS,
+                'app' => AppId::VALUE,
+                'href' => $this->url->linkToRoute('flzurlaub.page.index'),
+                'icon' => $this->url->imagePath('flzurlaub', 'app.svg'),
+                'name' => $this->l10n->t('Urlaub'),
+                'order' => self::ORDER,
+            ],
+        );
+    }
+
+    /**
+     * Fallback ohne auflösbarem CapabilitiesManager: leere Capabilities, damit
+     * SuiteMenuReader null liefert (bisheriges defensives Verhalten bei
+     * fehlerhafter Capability: kein eigener Eintrag bei aktiver OrgSuite).
+     */
+}

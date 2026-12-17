@@ -1,14 +1,14 @@
 (function () {
     'use strict';
 
-    const client = new window.LocalBase.api.ApiClient({
-        appId: 'adurlaub',
+    const client = new window.OCA.FlzUrlaub.Shared.api.ApiClient({
+        appId: 'flzurlaub',
         errorMessage: (data, status) => data?.error || `HTTP ${status}`,
     });
-    const notice = new window.LocalBase.ui.Notice('adu-notice', {
-        baseClass: 'adu-notice',
-        typeClassPrefix: 'adu-notice--',
+    const notice = new window.OCA.FlzUrlaub.Shared.ui.Notice('flz-vacation-notice', {
+        baseClass: 'flz-vacation-notice',
+        typeClassPrefix: 'flz-vacation-notice--',
     });
 
-    new window.AdUrlaub.modules.VacationApp({ client, notice }).start();
+    new window.FlzUrlaub.modules.VacationApp({ client, notice }).start();
 }());

@@ -2,10 +2,8 @@
 
 declare(strict_types=1);
 
-require_once __DIR__ . '/../../localbase/lib/Model/ModelApiTrait.php';
-require_once __DIR__ . '/../lib/Model/Vacation.php';
 
-use OCA\AdUrlaub\Model\Vacation;
+use OCA\FlzUrlaub\Model\Vacation;
 
 $planned = Vacation::get(['employeeUid'=>'alice','startDate'=>'2026-07-13','endDate'=>'2026-07-15','status'=>'planned','note'=>'Test']);
 if ($planned->toArray()['marker'] !== 'U?' || $planned->toArray()['blocks']) throw new RuntimeException('Planned-Vertrag verletzt.');
