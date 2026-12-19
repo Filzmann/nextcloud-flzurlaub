@@ -67,10 +67,11 @@ final class VacationService {
         if ($format === 'csv')
         {
             $handle = fopen('php://temp', 'r+');
-            fputcsv($handle, ['id', 'employee_uid', 'start_date', 'end_date', 'status', 'note'], ',', '"', '\\');
+            // Leeres Escape-Zeichen: Backslashes bleiben wörtlich; Formelpräfixe werden per csvText neutralisiert (SEC-02).
+            fputcsv($handle, array_map([$this, 'csvText'], ['id', 'employee_uid', 'start_date', 'end_date', 'status', 'note']), ',', '"', '');
             foreach ($rows as $row)
             {
-                fputcsv($handle, $row, ',', '"', '\\');
+                fputcsv($handle, array_map([$this, 'csvText'], $row), ',', '"', '');
             }
             rewind($handle);
             $content = (string)stream_get_contents($handle);
@@ -208,6 +209,14 @@ final class VacationService {
         $payload['status'] = $status;
 
         return $this->save($payload, $existing?->id(), $actorUid);
+    }
+
+    /** CSV quoting alone does not prevent spreadsheet formula interpretation. */
+    private function csvText(string $value): string
+    {
+        return preg_match('/^[\x00-\x20]*[=+\-@]/', $value) === 1
+            ? "'" . $value
+            : $value;
     }
 
     private function assertNoScheduleConflicts(Vacation $vacation): void {
