@@ -8,7 +8,7 @@
                             <button type="submit" class="primary">Freigabe aktivieren</button>
                         </form>
                         <p id="flz-vacation-full-access-status" role="status" aria-live="polite"></p>
-                        <div class="flz-vacation-table-wrap flz-vacation-admin-access-history">
-                            <table><caption>Protokollierte Admin-Vollzugriffszeiträume</caption><thead><tr><th>Ziel-Admin</th><th>Freigegeben von</th><th>Von</th><th>Geplant bis</th><th>Tatsächlich bis / Status</th><th>Aktion</th></tr></thead><tbody id="flz-vacation-full-access-history"><tr><td colspan="6">Freigaben werden geladen.</td></tr></tbody></table>
+                        <div class="flz-vacation-table-wrap flz-vacation-admin-access-history flz-table-wrap">
+                            <table class="flz-table"><caption>Protokollierte Admin-Vollzugriffszeiträume</caption><thead><tr><th>Ziel-Admin</th><th>Freigegeben von</th><th>Von</th><th>Geplant bis</th><th>Tatsächlich bis / Status</th><th>Aktion</th></tr></thead><tbody id="flz-vacation-full-access-history"><tr><td colspan="6">Freigaben werden geladen.</td></tr></tbody></table>
                         </div>
                     </section>

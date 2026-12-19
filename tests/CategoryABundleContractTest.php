@@ -13,6 +13,7 @@ foreach ([
     $composerAutoload,
     $bundleRoot . '/php/src/Model/ModelApiTrait.php',
     $browserBundleRoot . '/api-client.js',
+    $browserBundleRoot . '/components.js',
     $browserBundleRoot . '/model.js',
     $browserBundleRoot . '/overlay.js',
     $browserBundleRoot . '/repository.js',
@@ -76,6 +77,7 @@ foreach ([
     "\\OCP\\Util::addScript('flzurlaub', 'shared/ui')",
     "\\OCP\\Util::addScript('flzurlaub', 'shared/overlay')",
     "\\OCP\\Util::addScript('flzurlaub', 'shared/app-shell')",
+    "\\OCP\\Util::addScript('flzurlaub', 'shared/components')",
 ] as $scriptRegistration) {
     if (!str_contains($templates, $scriptRegistration)) {
         throw new RuntimeException('App-lokale Kategorie-A-Skriptregistrierung fehlt: ' . $scriptRegistration);

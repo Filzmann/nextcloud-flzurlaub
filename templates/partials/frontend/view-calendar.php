@@ -8,8 +8,8 @@
 <?php require __DIR__ . '/own-form.php'; ?>
         <div id="flz-vacation-own-requests" class="flz-vacation-request-list" aria-label="Meine Urlaubsanträge"></div>
         <div id="flz-vacation-conflicts" class="flz-vacation-conflicts" role="alert" hidden></div>
-        <div class="flz-vacation-table-wrap flz-vacation-year-wrap">
-            <table class="flz-vacation-table flz-vacation-year-table">
+        <div class="flz-vacation-table-wrap flz-vacation-year-wrap flz-table-wrap">
+            <table class="flz-vacation-table flz-vacation-year-table flz-table">
                 <caption>Jahresurlaub nach Team und Mitarbeiter*in</caption>
                 <thead id="flz-vacation-calendar-head"></thead>
                 <tbody id="flz-vacation-calendar-body"><tr><td>Daten werden geladen.</td></tr></tbody>

@@ -74,7 +74,7 @@ const context = vm.createContext({
     String,
     window,
 });
-for (const file of ['api-client.js', 'model.js', 'overlay.js', 'repository.js', 'ui.js']) {
+for (const file of ['api-client.js', 'components.js', 'model.js', 'overlay.js', 'repository.js', 'ui.js']) {
     const sourcePath = fileURLToPath(new URL(file, bundleRoot));
     vm.runInContext(readFileSync(sourcePath, 'utf8'), context, { filename: sourcePath });
 }

@@ -3,6 +3,7 @@
 \OCP\Util::addScript('flzurlaub', 'shared/ui');
 \OCP\Util::addScript('flzurlaub', 'shared/overlay');
 \OCP\Util::addScript('flzurlaub', 'shared/app-shell');
+\OCP\Util::addScript('flzurlaub', 'shared/components');
 \OCP\Util::addScript('flzurlaub', 'admin-access');
 \OCP\Util::addScript('flzurlaub', 'models/holiday-calendar');
 \OCP\Util::addScript('flzurlaub', 'components/vacation-plan');

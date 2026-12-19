@@ -2,9 +2,10 @@
 
 declare(strict_types=1);
 
-$css = file_get_contents(__DIR__ . '/../css/style.css'); $appShell = file_get_contents(__DIR__ . '/../js/shared/app-shell.js'); $template = flzurlaub_template_source(dirname(__DIR__)); $info = file_get_contents(__DIR__ . '/../appinfo/info.xml'); $holidayService = file_get_contents(__DIR__ . '/../lib/Service/HolidayCalendarService.php');
+$css = file_get_contents(__DIR__ . '/../css/style.css'); $appShell = file_get_contents(__DIR__ . '/../js/shared/app-shell.js'); $components = file_get_contents(__DIR__ . '/../js/shared/components.js'); $template = flzurlaub_template_source(dirname(__DIR__)); $info = file_get_contents(__DIR__ . '/../appinfo/info.xml'); $holidayService = file_get_contents(__DIR__ . '/../lib/Service/HolidayCalendarService.php');
 if ($info === false || str_contains($info, '<app>') || str_contains($info, '<navigations>')) throw new RuntimeException('Standalone-Appvertrag fehlt.');
-foreach (['overflow-x:auto','width:max-content'] as $contract) if (!str_contains($css, $contract)) throw new RuntimeException("Scrollvertrag fehlt: {$contract}");
+foreach (['width:max-content'] as $contract) if (!str_contains($css, $contract)) throw new RuntimeException("Scrollvertrag fehlt: {$contract}");
+if (!str_contains($css, 'overflow-x:auto') && !str_contains($components, 'overflow-x:auto')) throw new RuntimeException('Scrollvertrag fehlt: overflow-x:auto (weder app-lokal noch in shared/components.js)');
 foreach (['.flz-app-shell{','width:100%','height:100%','min-height:0','overflow-y:auto','overflow-x:hidden','background:var(--color-main-background)','.flz-app-shell [hidden]','.flz-app-shell :focus-visible'] as $contract) if (!str_contains($appShell, $contract)) throw new RuntimeException("App-Shell-/Scrollvertrag fehlt in shared/app-shell.js: {$contract}");
 if (!str_contains($template, 'class="flz-vacation-app flz-app-shell"') || !str_contains($template, "addScript('flzurlaub', 'shared/app-shell')")) throw new RuntimeException('Der App-Root nutzt nicht die gemeinsame App-Shell-Basis (flz-app-shell/shared/app-shell).');
 foreach (['.flz-vacation-notice:empty{display:none}', '.flz-vacation-notice--error{color:var(--color-error-text)', 'background:var(--color-error)', 'border:2px solid var(--color-error)'] as $contract) if (!str_contains($css, $contract)) throw new RuntimeException("Kontrastreicher Fehlerhinweis fehlt: {$contract}");
