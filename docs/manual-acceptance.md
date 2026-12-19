@@ -169,3 +169,16 @@ projektspezifischen Statusbegriffe dieses Formulars haben Vorrang.
 ## Staging-Pass 2026-12-08 (DDEV nextcloud-dev, NC 35.0.3.2, nach `occ upgrade`)
 
 - http-smoke OK (admin); access-matrix-ddev-smoke OK (inkl. access-http OK je Smoke-User pdl/eb); migration-schema-ddev-smoke OK. Version 0.8.3 nach Upgrade in DDEV aktiv.
+
+## DDEV-Abnahmelauf 2026-12-19 (maschinell prüfbarer Anteil)
+
+Maschinell geprüft in diesem Lauf (DDEV `nextcloud-dev`, Nextcloud 35.0.3.2, `occ status`: maintenance false, needsDbUpgrade false):
+
+- App ist enabled (`occ config:app:get flzurlaub enabled` = yes).
+- PHP-Suite `php tests/run.php`: OK. JS-Suite `node tests/run-js.mjs`: OK.
+- Browser (headless Chrome, synthetischer Account `brwcheck`): `GET /index.php/apps/flzurlaub/` → HTTP 200, App-Root vorhanden; keine JS-Konsolenfehler außer den umgebungsbedingten Theming-Favicon-500ern (appdata-Theming in DDEV nicht schreibbar) und fachlich erwarteten 403s (fehlende Berechtigung des synthetischen Accounts).
+
+- `tests/http-smoke.sh` (flz-demo-eb-west und brwcheck): OK. `tests/access-http-smoke.sh` (flz-demo-eb-west): OK. `tests/migration-schema-ddev-smoke.sh`: OK (aus früherem Lauf; needsDbUpgrade false).
+
+
+Manuelle Browser-Feinschritte (Tastatur/Fokus im Detail, reale Smartphone-Ansicht) bleiben außerhalb dieses Laufs und sind — soweit nicht oben als bestanden belegt — als „nicht geprüft“ zu werten.
