@@ -24,6 +24,7 @@ for (const registration of [
     "\\OCP\\Util::addScript('flzurlaub', 'shared/api-client')",
     "\\OCP\\Util::addScript('flzurlaub', 'shared/ui')",
     "\\OCP\\Util::addScript('flzurlaub', 'shared/overlay')",
+    "\\OCP\\Util::addScript('flzurlaub', 'shared/app-shell')",
 ]) {
     if (!(indexTemplate + adminTemplate).includes(registration)) {
         throw new Error(`App-lokale Kategorie-A-Skriptregistrierung fehlt: ${registration}`);

@@ -75,6 +75,7 @@ foreach ([
     "\\OCP\\Util::addScript('flzurlaub', 'shared/api-client')",
     "\\OCP\\Util::addScript('flzurlaub', 'shared/ui')",
     "\\OCP\\Util::addScript('flzurlaub', 'shared/overlay')",
+    "\\OCP\\Util::addScript('flzurlaub', 'shared/app-shell')",
 ] as $scriptRegistration) {
     if (!str_contains($templates, $scriptRegistration)) {
         throw new RuntimeException('App-lokale Kategorie-A-Skriptregistrierung fehlt: ' . $scriptRegistration);

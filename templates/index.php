@@ -2,6 +2,7 @@
 \OCP\Util::addScript('flzurlaub', 'shared/api-client');
 \OCP\Util::addScript('flzurlaub', 'shared/ui');
 \OCP\Util::addScript('flzurlaub', 'shared/overlay');
+\OCP\Util::addScript('flzurlaub', 'shared/app-shell');
 \OCP\Util::addScript('flzurlaub', 'admin-access');
 \OCP\Util::addScript('flzurlaub', 'models/holiday-calendar');
 \OCP\Util::addScript('flzurlaub', 'components/vacation-plan');
@@ -9,7 +10,7 @@
 \OCP\Util::addScript('flzurlaub', 'main');
 \OCP\Util::addStyle('flzurlaub', 'style');
 ?>
-<main id="flzurlaub-app" class="flz-vacation-app">
+<main id="flzurlaub-app" class="flz-vacation-app flz-app-shell">
     <div class="orgsuite-host" data-orgsuite data-suite="flz" data-current-app="flzurlaub"></div>
 <?php require __DIR__ . '/partials/frontend/header.php'; ?>
     <div id="flz-vacation-notice" role="status" aria-live="polite"></div>
