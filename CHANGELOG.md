@@ -2,6 +2,7 @@
 
 ## Unreleased
 
+- Demo-Content gemäß DC-01 vervollständigt: `VacationDemoPackService` implementiert den flz_shared-Vertrag V1 (`DemoContentPackInterface`: packId/install/cleanup/isActive/setActive), `cleanup()` entfernt nur app-eigene Demo-Urlaube und ruft `DemoAccountProvisioningService::cleanup('flzurlaub-demo')` auf (idempotent, Fremddaten unberührt). Neu: Cleanup-Aktion in `DemoAdminController` (Admin-Check + CSRF + ausdrückliche Bestätigung `confirmed === true`, auch für Install), Route `POST /api/admin/demo-pack/cleanup`, occ-Command `flzurlaub:demo:cleanup`, Listener auf `DemoContentStateChangedEvent` (bildet nur `setActive()` ab) sowie Statusanzeige und Install/Cleanup-Buttons in der Admin-Oberfläche. Vendor-Bundle auf flz_shared inkl. DemoContent/Event-Vertrag neu gerollt.
 - Store-Release 0.8.3 live (2026-12-08): Bump nötig, weil der Store 0.8.2 (seit 04.12.) nicht überschreibt (POST war HTTP 200). Kandidat `nc35-rc20261208-03` aus `298f322` signiert (SHA-256 `caace136…374c`), GitHub-Release v0.8.3 + Store-POST HTTP 201; Store-Seite listet 0.8.3. URL-STORE-08 erledigt.
 - SuiteMenuCapability-Fallback: Filzmann Urlaubsplanung registriert seinen eigenen Nextcloud-Hauptnavigationseintrag, wenn OrgSuite aktiv ist, aber deren SuiteMenuCapability menu_enabled === false meldet. Dies ergänzt den bestehenden Vertrag (eigener Eintrag bei inaktiver OrgSuite) um den neuen consumer-seitigen Fall rückwärtskompatibel und defensiv (Capability fehlt → kein eigener Eintrag).
 - Unerwartete API-Fehler liefern HTTP 500 mit datensparsamer Diagnose statt

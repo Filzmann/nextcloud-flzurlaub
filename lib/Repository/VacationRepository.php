@@ -212,6 +212,18 @@ final class VacationRepository {
             ->executeStatement();
     }
 
+    /** Löscht alle Urlaube genau einer Person; andere Datensätze bleiben unberührt. */
+    public function deleteByEmployeeUid(string $employeeUid): int {
+        $qb = $this->db->getQueryBuilder();
+        return $qb
+            ->delete('flz_vacation_vacations')
+            ->where($qb->expr()->eq(
+                'employee_uid',
+                $qb->createNamedParameter($employeeUid, IQueryBuilder::PARAM_STR),
+            ))
+            ->executeStatement();
+    }
+
     public function existsForEmployee(string $employeeUid): bool {
         $qb = $this->db->getQueryBuilder();
         $qb

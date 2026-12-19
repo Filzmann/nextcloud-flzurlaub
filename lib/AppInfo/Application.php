@@ -10,6 +10,7 @@ use OCA\FlzDataProtection\PublicApi\V1\RegisterRetentionProvidersEvent;
 use OCA\FlzPermissionMatrix\PublicApi\V1\RegisterPermissionProvidersEvent;
 use OCA\FlzUrlaub\Listener\AbsenceEmployeeDiscoveryListener;
 use OCA\FlzUrlaub\Listener\AbsenceQueryListener;
+use OCA\FlzUrlaub\Listener\DemoContentStateChangedListener;
 use OCA\FlzUrlaub\Listener\IntegrationCapabilityQueryListener;
 use OCA\FlzUrlaub\Listener\StandaloneNavigationListener;
 use OCA\FlzUrlaub\Permission\NextcloudVacationPermissionSource;
@@ -18,6 +19,7 @@ use OCA\FlzUrlaub\Permission\VacationPermissionSourceInterface;
 use OCA\FlzUrlaub\Privacy\VacationProcessingMetadataProviderListener;
 use OCA\FlzUrlaub\Privacy\VacationPrivacyProviderListener;
 use OCA\FlzUrlaub\Vendor\Filzmann\Shared\AdminAccess\DbTemporaryAdminAccessRepository;
+use OCA\FlzUrlaub\Vendor\Filzmann\Shared\Event\DemoContentStateChangedEvent;
 use OCA\FlzUrlaub\Vendor\Filzmann\Shared\AdminAccess\GroupTemporaryAdminAccessManagerPolicy;
 use OCA\FlzUrlaub\Vendor\Filzmann\Shared\AdminAccess\TemporaryAdminAccessChecker;
 use OCA\FlzUrlaub\Vendor\Filzmann\Shared\AdminAccess\TemporaryAdminAccessManager;
@@ -113,6 +115,8 @@ final class Application extends App implements IBootstrap
             );
         });
         $context->registerEventListener(LoadAdditionalEntriesEvent::class, StandaloneNavigationListener::class);
+        // Gemeinsamer Demo-Content-Vertrag V1 (DC-01): zentraler Aktiv-/Deaktivierungs-Status wird app-eigen abgebildet.
+        $context->registerEventListener(DemoContentStateChangedEvent::class, DemoContentStateChangedListener::class);
     }
 
     public function boot(IBootContext $context): void

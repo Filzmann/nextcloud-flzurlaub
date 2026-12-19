@@ -45,7 +45,7 @@ All data stays on your own Nextcloud server (self-hosted / on-prem): no US cloud
         <php min-version="8.3"/>
         <nextcloud min-version="33" max-version="35"/>
     </dependencies>
-    <commands><command>OCA\FlzUrlaub\Command\SeedDemoCommand</command></commands>
+    <commands><command>OCA\FlzUrlaub\Command\SeedDemoCommand</command><command>OCA\FlzUrlaub\Command\CleanupDemoCommand</command></commands>
     <settings>
         <admin>OCA\FlzUrlaub\Settings\Admin</admin>
         <admin-section>OCA\FlzUrlaub\Settings\AdminSection</admin-section>

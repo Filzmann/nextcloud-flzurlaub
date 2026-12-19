@@ -11,6 +11,7 @@ return ['routes' => [
     ['name' => 'api#delete', 'url' => '/api/vacations/{id}', 'verb' => 'DELETE'],
     ['name' => 'api#export', 'url' => '/api/export/{format}', 'verb' => 'GET'],
     ['name' => 'demo_admin#install', 'url' => '/api/admin/demo-pack/install', 'verb' => 'POST'],
+    ['name' => 'demo_admin#cleanup', 'url' => '/api/admin/demo-pack/cleanup', 'verb' => 'POST'],
     ['name' => 'admin_settings#get', 'url' => '/api/admin/settings', 'verb' => 'GET'],
     ['name' => 'admin_settings#save', 'url' => '/api/admin/settings', 'verb' => 'POST'],
     ['name' => 'temporary_admin_access#status', 'url' => '/api/admin/full-access', 'verb' => 'GET'],
