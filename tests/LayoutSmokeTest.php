@@ -2,7 +2,7 @@
 
 declare(strict_types=1);
 
-$css = file_get_contents(__DIR__ . '/../css/style.css'); $template = file_get_contents(__DIR__ . '/../templates/index.php'); $info = file_get_contents(__DIR__ . '/../appinfo/info.xml'); $holidayService = file_get_contents(__DIR__ . '/../lib/Service/HolidayCalendarService.php');
+$css = file_get_contents(__DIR__ . '/../css/style.css'); $template = flzurlaub_template_source(dirname(__DIR__)); $info = file_get_contents(__DIR__ . '/../appinfo/info.xml'); $holidayService = file_get_contents(__DIR__ . '/../lib/Service/HolidayCalendarService.php');
 if ($info === false || str_contains($info, '<app>') || str_contains($info, '<navigations>')) throw new RuntimeException('Standalone-Appvertrag fehlt.');
 foreach (['height:100%','min-height:0','overflow-y:auto','background:var(--color-main-background)','overflow-x:auto','width:max-content'] as $contract) if (!str_contains($css, $contract)) throw new RuntimeException("Scrollvertrag fehlt: {$contract}");
 if (preg_match('/\.flz-vacation-app\{[^}]*width:100%/', $css) !== 1) throw new RuntimeException('Der App-Root nutzt nicht die vollständige verfügbare Breite.');

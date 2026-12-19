@@ -3,7 +3,16 @@ import { fileURLToPath } from 'node:url';
 import vm from 'node:vm';
 
 const bundleRoot = new URL('../../js/shared/', import.meta.url);
-const indexTemplate = readFileSync(new URL('../../templates/index.php', import.meta.url), 'utf8');
+const composedIndexTemplate = () => {
+    const read = (rel) => readFileSync(new URL('../../templates/' + rel.replace(/^\/+/, ''), import.meta.url), 'utf8');
+    const expand = (src, base) => src.replace(/require __DIR__ \. '([^']+\.php)';/g, (_, p) => {
+        const rel = (base + p).replace(/\/+/g, '/').replace(/^\/+/, '');
+        const dir = rel.split('/').slice(0, -1).join('/');
+        return expand(read(rel), dir ? dir + '/' : '');
+    });
+    return expand(read('index.php'), '');
+};
+const indexTemplate = composedIndexTemplate();
 const adminTemplate = readFileSync(new URL('../../templates/admin.php', import.meta.url), 'utf8');
 const appSources = [
     readFileSync(new URL('../../js/main.js', import.meta.url), 'utf8'),

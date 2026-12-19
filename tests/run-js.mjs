@@ -9,7 +9,16 @@ const main = readFileSync(mainUrl, 'utf8');
 const plan = readFileSync(planUrl, 'utf8');
 const holidayCalendar = readFileSync(holidayCalendarUrl, 'utf8');
 const app = readFileSync(appUrl, 'utf8');
-const template = readFileSync(new URL('../templates/index.php', import.meta.url), 'utf8');
+const composedTemplate = () => {
+    const read = (rel) => readFileSync(new URL('../templates/' + rel.replace(/^\/+/, ''), import.meta.url), 'utf8');
+    const expand = (src, base) => src.replace(/require __DIR__ \. '([^']+\.php)';/g, (_, p) => {
+        const rel = (base + p).replace(/\/+/g, '/').replace(/^\/+/, '');
+        const dir = rel.split('/').slice(0, -1).join('/');
+        return expand(read(rel), dir ? dir + '/' : '');
+    });
+    return expand(read('index.php'), '');
+};
+const template = composedTemplate();
 const source = [main, plan, holidayCalendar, app, template].join('\n');
 for (const contract of ['flz-vacation-year-table', 'approved', 'data-action', 'set-status', 'client.request', '/api/teams/', 'requestFor', "['organization', translate('flzurlaub', 'Büros und Fachgruppen')]", "document.createElement('optgroup')", 'flz-vacation-integration-status', 'Dienstkonflikte werden nicht automatisch geprüft']) if (!source.includes(contract)) throw new Error(`Frontendvertrag fehlt: ${contract}`);
 for (const contract of ['class VacationPlan', 'renderChrome()', 'renderPlan()', 'renderOwnRequests()', 'showConflicts(error)']) if (!plan.includes(contract)) throw new Error(`Plan-Komponentenvertrag fehlt: ${contract}`);

@@ -51,7 +51,7 @@ if (($browserLock['component'] ?? null) !== 'browser'
 
 $vacation = (string)file_get_contents($root . '/lib/Model/Vacation.php');
 $team = (string)file_get_contents($root . '/lib/Model/VacationTeam.php');
-$templates = (string)file_get_contents($root . '/templates/index.php')
+$templates = flzurlaub_template_source($root)
     . (string)file_get_contents($root . '/templates/admin.php');
 $scripts = (string)file_get_contents($root . '/js/main.js')
     . (string)file_get_contents($root . '/js/admin.js')
