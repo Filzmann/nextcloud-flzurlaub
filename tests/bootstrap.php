@@ -24,3 +24,4 @@ spl_autoload_register(static function (string $class) use ($flzUrlaubRoot): void
 });
 
 require_once __DIR__ . '/support/FixedOrganizationGateway.php';
+require_once __DIR__ . '/support/template_source.php';

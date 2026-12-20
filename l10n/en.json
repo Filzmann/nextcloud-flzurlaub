@@ -106,6 +106,18 @@
   "Alle Organigrammansichten": "All organization views",
   "Büroleitung sieht alle Teams des eigenen Büros": "Office leadership sees all teams of their own office",
   "Einstellungen speichern": "Save settings",
-  "Sichtbarkeit gespeichert.": "Visibility saved."
+  "Sichtbarkeit gespeichert.": "Visibility saved.",
+  "Die Installation muss ausdrücklich bestätigt werden.": "The installation must be explicitly confirmed.",
+  "Die Bereinigung muss ausdrücklich bestätigt werden.": "The cleanup must be explicitly confirmed.",
+  "Demo-Daten konnten nicht installiert werden.": "Demo data could not be installed.",
+  "Demo-Daten konnten nicht entfernt werden.": "Demo data could not be removed.",
+  "Demo-Pack ist aktiv.": "Demo pack is active.",
+  "Demo-Pack ist nicht aktiv.": "Demo pack is not active.",
+  " Ich bestätige die Entfernung der synthetischen Demodaten.": " I confirm the removal of the synthetic demo data.",
+  "Urlaubs-Demo-Pack entfernen": "Remove vacation demo pack",
+  "Demo-Pack wird entfernt …": "Demo pack is being removed …",
+  "Das Demo-Pack konnte nicht entfernt werden.": "The demo pack could not be removed.",
+  "Demo-Urlaube und": "demo vacations and",
+  "Demokonten entfernt.": "demo accounts removed."
  }
 }

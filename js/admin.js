@@ -7,24 +7,55 @@
     const button = document.getElementById('flz-vacation-demo-install');
     const notice = document.getElementById('flz-vacation-demo-notice');
     if (!confirmation || !button || !notice) return;
-    confirmation.addEventListener('change', () => { button.disabled = !confirmation.checked; });
-    button.addEventListener('click', async () => {
-        if (!confirmation.checked) return;
-        button.disabled = true;
-        notice.hidden = false;
-        notice.className = 'flz-vacation-admin-notice';
-        notice.textContent = translate('flzurlaub', 'Demo-Pack wird geprüft und installiert …');
-        try {
-            const response = await client.request('/api/admin/demo-pack/install', { method: 'POST', body: '{}' });
-            notice.classList.add('is-success');
-            notice.textContent = `${response.result.createdVacations} Urlaube angelegt; ${response.result.coveredGroups} Fachgruppen abgedeckt.`;
-            confirmation.checked = false;
-        } catch (error) {
-            notice.classList.add('is-error');
-            notice.textContent = error.message || translate('flzurlaub', 'Das Demo-Pack konnte nicht installiert werden.');
-            button.disabled = false;
-        }
-    });
+    const cleanupConfirmation = document.getElementById('flz-vacation-demo-cleanup-confirm');
+    const cleanupButton = document.getElementById('flz-vacation-demo-cleanup');
+    const status = document.getElementById('flz-vacation-demo-status');
+
+    function setStatus(text) {
+        if (status) status.textContent = text;
+    }
+
+    function wireAction(confirmBox, actionButton, path, pendingText, successText, failureText, onSuccess) {
+        if (!confirmBox || !actionButton) return;
+        confirmBox.addEventListener('change', () => { actionButton.disabled = !confirmBox.checked; });
+        actionButton.addEventListener('click', async () => {
+            if (!confirmBox.checked || actionButton.disabled) return;
+            actionButton.disabled = true;
+            notice.hidden = false;
+            notice.className = 'flz-vacation-admin-notice';
+            notice.textContent = pendingText;
+            try {
+                const response = await client.request(path, { method: 'POST', body: '{"confirmed":true}' });
+                notice.classList.add('is-success');
+                notice.textContent = successText(response);
+                confirmBox.checked = false;
+                if (onSuccess) onSuccess(response);
+            } catch (error) {
+                notice.classList.add('is-error');
+                notice.textContent = error.message || failureText;
+                actionButton.disabled = false;
+            }
+        });
+    }
+
+    wireAction(
+        confirmation,
+        button,
+        '/api/admin/demo-pack/install',
+        translate('flzurlaub', 'Demo-Pack wird geprüft und installiert …'),
+        (response) => `${response.result.createdVacations} Urlaube angelegt; ${response.result.coveredGroups} Fachgruppen abgedeckt.`,
+        translate('flzurlaub', 'Das Demo-Pack konnte nicht installiert werden.'),
+        () => setStatus(translate('flzurlaub', 'Demo-Pack ist aktiv.'))
+    );
+    wireAction(
+        cleanupConfirmation,
+        cleanupButton,
+        '/api/admin/demo-pack/cleanup',
+        translate('flzurlaub', 'Demo-Pack wird entfernt …'),
+        (response) => `${response.result.deletedVacations} ${translate('flzurlaub', 'Demo-Urlaube und')} ${response.result.deletedUsers} ${translate('flzurlaub', 'Demokonten entfernt.')}`,
+        translate('flzurlaub', 'Das Demo-Pack konnte nicht entfernt werden.'),
+        () => setStatus(translate('flzurlaub', 'Demo-Pack ist nicht aktiv.'))
+    );
 }());
 
 // Sichtbarkeits-Konfiguration: laden, anzeigen, speichern (nur Anzeige, keine Rechte).

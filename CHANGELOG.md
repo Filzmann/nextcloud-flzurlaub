@@ -2,7 +2,65 @@
 
 ## Unreleased
 
+- Demo-Content gemäß DC-01 vervollständigt: `VacationDemoPackService` implementiert den flz_shared-Vertrag V1 (`DemoContentPackInterface`: packId/install/cleanup/isActive/setActive), `cleanup()` entfernt nur app-eigene Demo-Urlaube und ruft `DemoAccountProvisioningService::cleanup('flzurlaub-demo')` auf (idempotent, Fremddaten unberührt). Neu: Cleanup-Aktion in `DemoAdminController` (Admin-Check + CSRF + ausdrückliche Bestätigung `confirmed === true`, auch für Install), Route `POST /api/admin/demo-pack/cleanup`, occ-Command `flzurlaub:demo:cleanup`, Listener auf `DemoContentStateChangedEvent` (bildet nur `setActive()` ab) sowie Statusanzeige und Install/Cleanup-Buttons in der Admin-Oberfläche. Vendor-Bundle auf flz_shared inkl. DemoContent/Event-Vertrag neu gerollt.
 - Store-Release 0.8.3 live (2026-12-08): Bump nötig, weil der Store 0.8.2 (seit 04.12.) nicht überschreibt (POST war HTTP 200). Kandidat `nc35-rc20261208-03` aus `298f322` signiert (SHA-256 `caace136…374c`), GitHub-Release v0.8.3 + Store-POST HTTP 201; Store-Seite listet 0.8.3. URL-STORE-08 erledigt.
+- SuiteMenuCapability-Fallback: Filzmann Urlaubsplanung registriert seinen eigenen Nextcloud-Hauptnavigationseintrag, wenn OrgSuite aktiv ist, aber deren SuiteMenuCapability menu_enabled === false meldet. Dies ergänzt den bestehenden Vertrag (eigener Eintrag bei inaktiver OrgSuite) um den neuen consumer-seitigen Fall rückwärtskompatibel und defensiv (Capability fehlt → kein eigener Eintrag).
+- Unerwartete API-Fehler liefern HTTP 500 mit datensparsamer Diagnose statt
+  eines irreführenden Eingabe- oder Nichtgefundenstatus; erwartete Fachfehler
+  behalten ihre bisherigen Statuscodes.
+- Installations- und Kalenderverträge auf den heutigen öffentlichen
+  `flz_organization`-V1-Provider ohne LocalBase-Laufzeitabhängigkeit berichtigt.
+
+- L10N-Migration (ZM-06): sichtbare Texte über Nextcloud-l10n (deutsche Quelltexte, Kataloge `l10n/en.*` + `l10n/en_GB.*`), inkl. `tests/Ui/L10nCatalogContractTest.php` und `docs/l10n-inventory.md`.
+
+- Organisations-Testfixtures stammen aus dem gepinnten `flz_organization`-
+  Provider statt aus wechselnden LocalBase-Standardwerten; dadurch prüfen
+  lokaler Lauf und CI denselben Organisationsvertrag.
+- Selbstgenehmigung bleibt auch bei aktivierten Kolleg*innenrechten gesperrt;
+  Fehler des Organisations- oder Peerproviders verweigern den Zugriff
+  geschlossen und verwerfen zwischengespeicherte Rechte.
+- Die Urlaubsberechtigung prüft trotz positiver V1-Autorisierung zusätzlich
+  direkte Führung und Bereich: direkte bereichsgleiche Führung ist erlaubt,
+  indirekte und bereichsfremde Führung wird verweigert. Ein Test mit dem echten
+  `flz_organization`-Provider war wegen indirekter Führung zunächst rot und ist
+  nach der Korrektur grün. Der ursprüngliche zeitliche Ablauf der früheren
+  Organisationsintegration ist nicht belegt und wird nicht als vollständiger
+  Red–Green-Nachweis behauptet.
+- Ausführbare JavaScript-Charakterisierungstests sichern Demo-Pack-Bestätigung,
+  Erfolgs- und Fehlerzustände sowie den App-Bootstrap einschließlich
+  Fehlernachrichten ab; beide Einstiege besitzen einen messbaren Laufzeitnachweis.
+- Der isolierte Category-A-Browser-Smoke verwendet absolute Quellpfade, damit
+  ausgeführte Bundle-Dateien der JavaScript-Coverage zugeordnet werden.
+- Zustandslose Kategorie-A-Bausteine (`ModelApiTrait`, `ApiClient` und
+  `Notice`) als app-lokal gebündelte, versionsgesperrte und namespace-isolierte
+  Abhängigkeit eingebunden; das eigenständige Browserartefakt besitzt einen
+  eigenen Lock und erzeugt ausschließlich `window.OCA.FlzUrlaub.Shared`. Die
+  verbleibenden LocalBase-Nutzungen gehören weiterhin zu den getrennt zu
+  migrierenden Kategorie-B-Verträgen.
+- Organigrammansichten für alle Organigramm-Mitglieder geöffnet, EB-Ansichten
+  je Büro und getrennte Peer-Bearbeitungs-/Genehmigungsrechte auf den
+  fail-closed öffentlichen V1-Vertrag von `flz_organization` ohne
+  LocalBase-Fallback umgestellt sowie das
+  ausschließlich synthetische Demo-Pack als technische Adminausnahme ohne
+  fachlichen Vollzugriff abgesichert.
+- Nextcloud 35.0.1 durch Fresh Install, Upgrade 34→35 sowie Provider-,
+  Berechtigungs-, Runtime-, UI-/API- und Asset-Smokes nachgewiesen und den
+  unterstützten Bereich auf die lückenlosen Hauptversionen 33 bis 35
+  erweitert. Nextcloud 36 bleibt ungeprüft.
+- Retention-Dry-Run vom LocalBase-Pilot auf den öffentlichen
+  V1-Providervertrag des Datenschutz-Centers migriert; globale Vorschauen sind
+  paginiert, datenminimiert und weiterhin strikt `REVIEW`-only.
+- Die zeitlich begrenzte fachliche Adminfreigabe auf Mitglieder der
+  Nextcloud-Gruppe `Datenschutzbeauftragte` begrenzt, die Steuerung aus dem
+  technischen Adminbereich in den rollenabhängigen Hauptbereich verschoben
+  und Allow-, Deny-, Manipulations-, UI-, Audit- und Providerprojektionen
+  automatisiert abgesichert.
+- Einen app-eigenen Processing-Metadata-Katalog für Urlaubsverwaltung und
+  temporäre Adminfreigaben über den V1-Vertrag des Datenschutz-Centers
+  veröffentlicht; die bestehende Retention-Vorschau bleibt `REVIEW`-only.
+- Nextcloud 33.0.7 bis 34.0.2 durch Fresh Install und Upgrade 33→34 mit
+  App-Suiten, DI-/Registrierungs-, API-, Rechte-, HTTPS-, Asset- und UI-Smokes unterstützt.
+- Dokumentations- und Steuerungsstruktur vereinheitlicht.
 
 ## 0.8.3 (2026-12-08)
 
@@ -77,66 +135,6 @@
 
 - Stabile Version für den offiziellen Nextcloud App Store (Nachfolger von 0.7.0-rc.2).
 - Store-Paket signiert (Zertifikat nextcloud/app-certificate-requests, appinfo/signature.json mit unpräfixierten Hash-Pfaden), reproduzierbarer Build.
-
-## Unreleased
-
-- SuiteMenuCapability-Fallback: Filzmann Urlaubsplanung registriert seinen eigenen Nextcloud-Hauptnavigationseintrag, wenn OrgSuite aktiv ist, aber deren SuiteMenuCapability menu_enabled === false meldet. Dies ergänzt den bestehenden Vertrag (eigener Eintrag bei inaktiver OrgSuite) um den neuen consumer-seitigen Fall rückwärtskompatibel und defensiv (Capability fehlt → kein eigener Eintrag).
-- Unerwartete API-Fehler liefern HTTP 500 mit datensparsamer Diagnose statt
-  eines irreführenden Eingabe- oder Nichtgefundenstatus; erwartete Fachfehler
-  behalten ihre bisherigen Statuscodes.
-- Installations- und Kalenderverträge auf den heutigen öffentlichen
-  `flz_organization`-V1-Provider ohne LocalBase-Laufzeitabhängigkeit berichtigt.
-
-- L10N-Migration (ZM-06): sichtbare Texte über Nextcloud-l10n (deutsche Quelltexte, Kataloge `l10n/en.*` + `l10n/en_GB.*`), inkl. `tests/Ui/L10nCatalogContractTest.php` und `docs/l10n-inventory.md`.
-
-- Organisations-Testfixtures stammen aus dem gepinnten `flz_organization`-
-  Provider statt aus wechselnden LocalBase-Standardwerten; dadurch prüfen
-  lokaler Lauf und CI denselben Organisationsvertrag.
-- Selbstgenehmigung bleibt auch bei aktivierten Kolleg*innenrechten gesperrt;
-  Fehler des Organisations- oder Peerproviders verweigern den Zugriff
-  geschlossen und verwerfen zwischengespeicherte Rechte.
-- Die Urlaubsberechtigung prüft trotz positiver V1-Autorisierung zusätzlich
-  direkte Führung und Bereich: direkte bereichsgleiche Führung ist erlaubt,
-  indirekte und bereichsfremde Führung wird verweigert. Ein Test mit dem echten
-  `flz_organization`-Provider war wegen indirekter Führung zunächst rot und ist
-  nach der Korrektur grün. Der ursprüngliche zeitliche Ablauf der früheren
-  Organisationsintegration ist nicht belegt und wird nicht als vollständiger
-  Red–Green-Nachweis behauptet.
-- Ausführbare JavaScript-Charakterisierungstests sichern Demo-Pack-Bestätigung,
-  Erfolgs- und Fehlerzustände sowie den App-Bootstrap einschließlich
-  Fehlernachrichten ab; beide Einstiege besitzen einen messbaren Laufzeitnachweis.
-- Der isolierte Category-A-Browser-Smoke verwendet absolute Quellpfade, damit
-  ausgeführte Bundle-Dateien der JavaScript-Coverage zugeordnet werden.
-- Zustandslose Kategorie-A-Bausteine (`ModelApiTrait`, `ApiClient` und
-  `Notice`) als app-lokal gebündelte, versionsgesperrte und namespace-isolierte
-  Abhängigkeit eingebunden; das eigenständige Browserartefakt besitzt einen
-  eigenen Lock und erzeugt ausschließlich `window.OCA.FlzUrlaub.Shared`. Die
-  verbleibenden LocalBase-Nutzungen gehören weiterhin zu den getrennt zu
-  migrierenden Kategorie-B-Verträgen.
-- Organigrammansichten für alle Organigramm-Mitglieder geöffnet, EB-Ansichten
-  je Büro und getrennte Peer-Bearbeitungs-/Genehmigungsrechte auf den
-  fail-closed öffentlichen V1-Vertrag von `flz_organization` ohne
-  LocalBase-Fallback umgestellt sowie das
-  ausschließlich synthetische Demo-Pack als technische Adminausnahme ohne
-  fachlichen Vollzugriff abgesichert.
-- Nextcloud 35.0.1 durch Fresh Install, Upgrade 34→35 sowie Provider-,
-  Berechtigungs-, Runtime-, UI-/API- und Asset-Smokes nachgewiesen und den
-  unterstützten Bereich auf die lückenlosen Hauptversionen 33 bis 35
-  erweitert. Nextcloud 36 bleibt ungeprüft.
-- Retention-Dry-Run vom LocalBase-Pilot auf den öffentlichen
-  V1-Providervertrag des Datenschutz-Centers migriert; globale Vorschauen sind
-  paginiert, datenminimiert und weiterhin strikt `REVIEW`-only.
-- Die zeitlich begrenzte fachliche Adminfreigabe auf Mitglieder der
-  Nextcloud-Gruppe `Datenschutzbeauftragte` begrenzt, die Steuerung aus dem
-  technischen Adminbereich in den rollenabhängigen Hauptbereich verschoben
-  und Allow-, Deny-, Manipulations-, UI-, Audit- und Providerprojektionen
-  automatisiert abgesichert.
-- Einen app-eigenen Processing-Metadata-Katalog für Urlaubsverwaltung und
-  temporäre Adminfreigaben über den V1-Vertrag des Datenschutz-Centers
-  veröffentlicht; die bestehende Retention-Vorschau bleibt `REVIEW`-only.
-- Nextcloud 33.0.7 bis 34.0.2 durch Fresh Install und Upgrade 33→34 mit
-  App-Suiten, DI-/Registrierungs-, API-, Rechte-, HTTPS-, Asset- und UI-Smokes unterstützt.
-- Dokumentations- und Steuerungsstruktur vereinheitlicht.
 
 ## 0.7.0-rc.1
 

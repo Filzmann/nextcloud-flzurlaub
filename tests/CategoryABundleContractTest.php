@@ -13,6 +13,7 @@ foreach ([
     $composerAutoload,
     $bundleRoot . '/php/src/Model/ModelApiTrait.php',
     $browserBundleRoot . '/api-client.js',
+    $browserBundleRoot . '/components.js',
     $browserBundleRoot . '/model.js',
     $browserBundleRoot . '/overlay.js',
     $browserBundleRoot . '/repository.js',
@@ -51,7 +52,7 @@ if (($browserLock['component'] ?? null) !== 'browser'
 
 $vacation = (string)file_get_contents($root . '/lib/Model/Vacation.php');
 $team = (string)file_get_contents($root . '/lib/Model/VacationTeam.php');
-$templates = (string)file_get_contents($root . '/templates/index.php')
+$templates = flzurlaub_template_source($root)
     . (string)file_get_contents($root . '/templates/admin.php');
 $scripts = (string)file_get_contents($root . '/js/main.js')
     . (string)file_get_contents($root . '/js/admin.js')
@@ -75,6 +76,8 @@ foreach ([
     "\\OCP\\Util::addScript('flzurlaub', 'shared/api-client')",
     "\\OCP\\Util::addScript('flzurlaub', 'shared/ui')",
     "\\OCP\\Util::addScript('flzurlaub', 'shared/overlay')",
+    "\\OCP\\Util::addScript('flzurlaub', 'shared/app-shell')",
+    "\\OCP\\Util::addScript('flzurlaub', 'shared/components')",
 ] as $scriptRegistration) {
     if (!str_contains($templates, $scriptRegistration)) {
         throw new RuntimeException('App-lokale Kategorie-A-Skriptregistrierung fehlt: ' . $scriptRegistration);

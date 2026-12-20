@@ -106,6 +106,18 @@
   "Alle Organigrammansichten": "Alle Organigrammansichten",
   "Büroleitung sieht alle Teams des eigenen Büros": "Büroleitung sieht alle Teams des eigenen Büros",
   "Einstellungen speichern": "Einstellungen speichern",
-  "Sichtbarkeit gespeichert.": "Sichtbarkeit gespeichert."
+  "Sichtbarkeit gespeichert.": "Sichtbarkeit gespeichert.",
+  "Die Installation muss ausdrücklich bestätigt werden.": "Die Installation muss ausdrücklich bestätigt werden.",
+  "Die Bereinigung muss ausdrücklich bestätigt werden.": "Die Bereinigung muss ausdrücklich bestätigt werden.",
+  "Demo-Daten konnten nicht installiert werden.": "Demo-Daten konnten nicht installiert werden.",
+  "Demo-Daten konnten nicht entfernt werden.": "Demo-Daten konnten nicht entfernt werden.",
+  "Demo-Pack ist aktiv.": "Demo-Pack ist aktiv.",
+  "Demo-Pack ist nicht aktiv.": "Demo-Pack ist nicht aktiv.",
+  " Ich bestätige die Entfernung der synthetischen Demodaten.": " Ich bestätige die Entfernung der synthetischen Demodaten.",
+  "Urlaubs-Demo-Pack entfernen": "Urlaubs-Demo-Pack entfernen",
+  "Demo-Pack wird entfernt …": "Demo-Pack wird entfernt …",
+  "Das Demo-Pack konnte nicht entfernt werden.": "Das Demo-Pack konnte nicht entfernt werden.",
+  "Demo-Urlaube und": "Demo-Urlaube und",
+  "Demokonten entfernt.": "Demokonten entfernt."
  }
 }

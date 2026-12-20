@@ -74,6 +74,8 @@ function buildContext({ elements, requests, failWith = null })
                                         {
                                             createdVacations: 7,
                                             coveredGroups: 3,
+                                            deletedVacations: 7,
+                                            deletedUsers: 3,
                                         },
                                     });
                                 }
@@ -178,7 +180,7 @@ async function flush(times = 10)
             options:
             {
                 method: 'POST',
-                body: '{}',
+                body: '{"confirmed":true}',
             },
         },
     ]))
@@ -210,6 +212,84 @@ async function flush(times = 10)
     if (notice.textContent !== 'Demo-Pack ist nicht verfügbar.') throw new Error('Fehlermeldung der API muss übernommen werden.');
     if (button.disabled !== false) throw new Error('Nach Fehler muss der Button wieder bedienbar sein.');
     if (confirmation.checked !== true) throw new Error('Nach Fehler darf das Häkchen nicht zurückgesetzt werden.');
+}
+
+// Positiv: Cleanup-Button folgt eigener Bestätigung, ruft den Cleanup-Endpunkt mit confirmed:true auf und aktualisiert den Status.
+{
+    const confirmation = element();
+    const button = element();
+    const notice = element();
+    const cleanupConfirmation = element();
+    const cleanupButton = element();
+    cleanupButton.disabled = true;
+    const status = element();
+    const requests = [];
+    const context = buildContext(
+    {
+        elements:
+        {
+            'flz-vacation-demo-confirm': confirmation,
+            'flz-vacation-demo-install': button,
+            'flz-vacation-demo-notice': notice,
+            'flz-vacation-demo-cleanup-confirm': cleanupConfirmation,
+            'flz-vacation-demo-cleanup': cleanupButton,
+            'flz-vacation-demo-status': status,
+        },
+        requests,
+    });
+    runInNewContext(source, context, { filename: fileURLToPath(adminUrl) });
+    cleanupConfirmation.checked = true;
+    cleanupConfirmation.listeners.change();
+    if (cleanupButton.disabled !== false) throw new Error('Bestätigtes Cleanup-Häkchen aktiviert den Cleanup-Button nicht.');
+    const click = cleanupButton.listeners.click();
+    if (cleanupButton.disabled !== true || notice.hidden !== false) throw new Error('Während des Cleanups müssen Button gesperrt und Hinweis sichtbar sein.');
+    await click;
+    await flush();
+    if (JSON.stringify(requests) !== JSON.stringify(
+    [
+        {
+            path: '/api/admin/demo-pack/cleanup',
+            options:
+            {
+                method: 'POST',
+                body: '{"confirmed":true}',
+            },
+        },
+    ]))
+    {
+        throw new Error('Demo-Pack-Cleanup verwendet nicht den erwarteten API-Vertrag.');
+    }
+    if (!notice.classes.has('is-success')) throw new Error('Erfolgreiches Cleanup muss is-success setzen.');
+    if (status.textContent !== 'Demo-Pack ist nicht aktiv.') throw new Error('Nach Cleanup muss der Status "nicht aktiv" melden.');
+    if (cleanupConfirmation.checked !== false) throw new Error('Nach Erfolg muss das Cleanup-Häkchen zurückgesetzt werden.');
+}
+
+// Negativ: Cleanup-Klick ohne bestätigtes Häkchen löst keine Anfrage aus.
+{
+    const confirmation = element();
+    const button = element();
+    const notice = element();
+    const cleanupConfirmation = element();
+    const cleanupButton = element();
+    const status = element();
+    const requests = [];
+    const context = buildContext(
+    {
+        elements:
+        {
+            'flz-vacation-demo-confirm': confirmation,
+            'flz-vacation-demo-install': button,
+            'flz-vacation-demo-notice': notice,
+            'flz-vacation-demo-cleanup-confirm': cleanupConfirmation,
+            'flz-vacation-demo-cleanup': cleanupButton,
+            'flz-vacation-demo-status': status,
+        },
+        requests,
+    });
+    runInNewContext(source, context, { filename: fileURLToPath(adminUrl) });
+    await cleanupButton.listeners.click();
+    if (requests.length !== 0) throw new Error('Cleanup-Klick ohne Bestätigung darf keine Anfrage auslösen.');
+    if (status.textContent !== '') throw new Error('Cleanup ohne Bestätigung darf den Status nicht verändern.');
 }
 
 // Negativ: ohne die erwarteten Elemente beendet sich das Skript ohne Fehler.
