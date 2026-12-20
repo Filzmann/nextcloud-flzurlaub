@@ -1,44 +1,58 @@
 # Filzmann Urlaubsplanung
 
-Urlaubsplanung für alle Filzmann-Fachgruppen.
+Die Urlaubsplanung verwaltet Urlaubsanträge für Assistenzteams und organisatorische
+FLZ-Fachgruppen: geplant (Hinweis) und genehmigt (blockierende Abwesenheit). Andere
+Apps empfangen diese Information über öffentliche V1-Verträge.
 
 ## Für Anwenderinnen und Anwender
 
-Sie öffnen die App über das App-Menü oben in Nextcloud. Urlaubsverwaltung für alle Filzmann-Fachgruppen: ganztägige Urlaubszeiträume planen, genehmigen und in der Jahresmatrix mit Ferien und Feiertagen übersichtlich darstellen; genehmigte Urlaube werden anderen lokalen Apps read-only bereitgestellt. Offene App von Filzmann Software – mehr unter https://simonbeyer.de/filzmann/
+### Urlaubsmatrix (Hauptansicht)
 
-**Souveräne On-Prem-Urlaubsverwaltung:** Filzmann Urlaubsplanung läuft
-DSGVO-konform auf Ihrem eigenen Nextcloud-Server. Urlaubsdaten verlassen die
-eigene Instanz nicht, ein AVV mit US-Cloud-Anbietern ist nicht nötig —
- die souveräne Alternative zu Cloud-Urlaubstools.
+Die Jahresmatrix zeigt alle Teammitglieder mit ihren Urlaubszeiträumen: geplante
+Urlaube als `U?` (Hinweis), genehmigte als `U` (blockierend). Schulferien und
+gesetzliche Feiertage der organisationsweiten Region erscheinen als getrennte
+read-only Ebenen darüber. Samstage/Sonntage sind grau unterlegt, Feiertage ganze
+Spalten.
 
-![Hauptansicht mit synthetischen Demo-Daten](screenshots/hauptansicht.png)
+![Hauptansicht (Urlaubsmatrix) mit synthetischen Demo-Daten](screenshots/hauptansicht.png)
 
-Die Hauptansicht zeigt die Jahresmatrix eines Teams: eine Zeile pro Person,
-eine Spalte pro Tag, dazu Bänder für Schulferien und gesetzliche Feiertage.
-Genehmigter Urlaub ist als grüne `U`-Zeile sichtbar, geplanter Urlaub als
-gelbe `U?`-Markierung.
+### Eigenen Urlaub eintragen (Bedienung)
 
-Die wichtigsten Bedienschritte im Überblick:
+Im eigenen Formular tragen Sie Zeitraum und Notiz ein und reichen den Antrag ein
+(geplant). Genehmigte und geplante Urlaube erscheinen in der Matrix und als eigene
+Chips. Notizen verlassen die Urlaubsplanung nicht — an andere Apps werden nur die
+betroffenen Konto-UIDs im Zeitraum gemeldet (V1-Discovery von flz_organization).
 
 ![Bedienung mit synthetischen Demo-Daten](screenshots/bedienung.png)
 
-Oben wählen Sie `Team` und `Jahr` aus. Darunter tragen Sie eigenen Urlaub mit
-`Von`, `Bis`, optionaler `Notiz` und dem Button `Eintragen` ein.
-
-**Datenexport (Art. 20 DSGVO / EU Data Act):** Über `GET /api/export/json`
-oder `GET /api/export/csv` laden Sie alle Ihre eigenen Urlaube als
-maschinenlesbare Datei herunter (JSON bzw. CSV mit den Spalten `id`,
-`employee_uid`, `start_date`, `end_date`, `status`, `note`). Der Export
-enthält ausschließlich Ihre eigenen Einträge; die Prüfung erfolgt serverseitig
-an der angemeldeten Sitzung.
-
 ## Für Administratorinnen und Administratoren
 
-Die App wird in der App-Verwaltung von Nextcloud aktiviert und im eigenen
-Admin-Bereich der App eingerichtet und konfiguriert. Dort stellen Sie unter
-anderem im Panel `Teamsichtbarkeit` ein, welche Teams die einzelnen Personen
-sehen dürfen; Schreib- und Genehmigungsrechte ändern sich dadurch nicht.
+### Genehmigung und Berechtigungen
+
+EB-Rollen genehmigen oder lehnen Anträge ab; die Statusübergänge sind serverseitig
+geprüft. Die App ist Provider der Absenz-Events für `flz_organization`.
 
 ![Admin-Bereich mit synthetischen Demo-Daten](screenshots/admin.png)
+
+### Demo-Content
+
+`occ flzurlaub:demo:seed` / `occ flzurlaub:demo:cleanup`; zentral (de-)aktivierbar
+über `flz_organization`.
+
+### Querverträge zu anderen Apps
+
+- **flzcalendar** und **flzplaner** konsumieren die Absenz-Informationen: genehmigter
+  Urlaub blockiert Kalender- und Diensteinsätze, geplanter nur als Hinweis. Deshalb
+  ist es ratsam, beim Kalender auch den Urlaubsplaner zu haben — und umgekehrt.
+- **flz_organization** liefert Feiertage/Ferien und die Zeitzone (V1) und empfängt
+  die Absenz-Meldungen; **flz_data_protection** bündelt Auskunft/Retention.
+
+## Anhang für Entwicklerinnen und Entwickler: offene Verträge (V1)
+
+- `ProductFamilyCapability` (Version 1.0), Produktfamilie `flz`.
+- Provider-Rolle der flz_organization-Absence-Events (`AbsenceQueryEvent` etc., V1);
+  begrenzte V1-Discovery: nur betroffene Konto-UIDs im Zeitraum, keine Notizen.
+- Demo-Content-Vertrag DC-01: `flzurlaub:demo:seed` / `:demo:cleanup`.
+- Handshake/fail-closed/additiv siehe `docs/contracts/public-v1-registry.md` (Parent).
 
 Alle Screenshots in diesem Handbuch zeigen ausschließlich synthetische Demo-Daten.
