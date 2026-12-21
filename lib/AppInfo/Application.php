@@ -12,6 +12,7 @@ use OCA\FlzUrlaub\Listener\AbsenceEmployeeDiscoveryListener;
 use OCA\FlzUrlaub\Listener\AbsenceQueryListener;
 use OCA\FlzUrlaub\Listener\DemoContentStateChangedListener;
 use OCA\FlzUrlaub\Listener\IntegrationCapabilityQueryListener;
+use OCA\FlzUrlaub\Listener\PlannedLoadQueryListener;
 use OCA\FlzUrlaub\Listener\StandaloneNavigationListener;
 use OCA\FlzUrlaub\Permission\NextcloudVacationPermissionSource;
 use OCA\FlzUrlaub\Permission\VacationPermissionProviderListener;
@@ -79,6 +80,14 @@ final class Application extends App implements IBootstrap
             $context->registerEventListener(
                 'OCA\\FlzOrganization\\PublicApi\\V1\\IntegrationCapabilityQueryEvent',
                 IntegrationCapabilityQueryListener::class
+            );
+        }
+
+        if (class_exists('OCA\\FlzKapazitaet\\PublicApi\\V1\\PlannedLoadQueryEvent'))
+        {
+            $context->registerEventListener(
+                'OCA\\FlzKapazitaet\\PublicApi\\V1\\PlannedLoadQueryEvent',
+                PlannedLoadQueryListener::class
             );
         }
 

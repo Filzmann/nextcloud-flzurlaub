@@ -13,6 +13,7 @@ spl_autoload_register(static function (string $class) use ($flzUrlaubRoot): void
         // Contract tests exercise the real optional provider through this test-only boundary.
         'OCA\\FlzOrganization\\' => dirname($flzUrlaubRoot) . '/flz_organization/lib/',
         'OCA\\FlzDataProtection\\' => $flzUrlaubRoot . '/tests/stubs/FlzDataProtection/',
+        'OCA\\FlzKapazitaet\\PublicApi\\V1\\' => $flzUrlaubRoot . '/tests/stubs/FlzKapazitaet/PublicApi/V1/',
     ];
     foreach ($mappings as $prefix => $directory) {
         if (!str_starts_with($class, $prefix)) continue;
