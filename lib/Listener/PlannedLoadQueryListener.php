@@ -12,14 +12,15 @@ use OCP\EventDispatcher\IEventListener;
 /**
  * Meldet Urlaub (geplant und genehmigt) als PlannedLoadInterval an
  * flz_kapazitaet (öffentlicher planned-load-V1-Vertrag), damit die
- * DPA-Absicherung um bereits geplante Urlaubsstunden gekürzt werden kann.
- * Konvention: ein Urlaubstag zählt 8 Stunden (800 Hundertstel).
+ * DPA-Absicherung um bereits geplanten Urlaub gekürzt werden kann.
+ * Urlaub wird als reine Tageszahl gemeldet (days); die Umrechnung in
+ * Stunden über den Urlaubstagswert (Default: Absicherung ÷ 30, optional
+ * pro DPA-AS überschreibbar in flz_dpa) erfolgt im Consumer flz_kapazitaet.
  * Read-only: es werden keine Urlaubsdaten verändert; ohne ladbare
  * Vertragsklassen (flz_kapazitaet nicht installiert) bleibt der Event unbeantwortet.
  */
 class PlannedLoadQueryListener implements IEventListener {
     private const SOURCE = 'flzurlaub';
-    private const HUNDREDTHS_PER_VACATION_DAY = 800; // 8 h pro Urlaubstag
 
     public function __construct(private VacationRepository $vacations) {}
 
@@ -47,7 +48,7 @@ class PlannedLoadQueryListener implements IEventListener {
                 if ($days <= 0) continue;
                 $start = new DateTimeImmutable($from . ' 00:00:00', $tz);
                 $end = $start->modify('+' . $days . ' days');
-                $event->add(new \OCA\FlzKapazitaet\PublicApi\V1\PlannedLoadInterval($uid, self::SOURCE, $start, $end, $days * self::HUNDREDTHS_PER_VACATION_DAY));
+                $event->add(new \OCA\FlzKapazitaet\PublicApi\V1\PlannedLoadInterval($uid, self::SOURCE, $start, $end, 0, $days));
             }
         }
     }
