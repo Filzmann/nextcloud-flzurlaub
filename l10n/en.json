@@ -1,5 +1,10 @@
 {
  "translations": {
+  "Team": "Team",
+  "Jahr": "Year",
+  "Eintragen": "Add",
+  "Freigabesteuerung": "Access grants",
+  "Freigabe aktivieren": "Activate grant",
   "Urlaubsplanung – DSGVO-konform, self-hosted auf Ihrem eigenen Nextcloud-Server.": "Vacation planning – GDPR-compliant, self-hosted on your own Nextcloud server.",
   " Ich bestätige die Installation synthetischer Demodaten.": " I confirm the installation of synthetic demo data.",
   "Alexis Dorn (AsdGF-Digi)": "Alexis Dorn (assistant GF digital)",

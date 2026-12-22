@@ -2,6 +2,14 @@
 
 declare(strict_types=1);
 
+namespace OCP
+{
+    interface IL10N
+    {
+        public function t(string $text, array $parameters = []): string;
+    }
+}
+
 namespace OCP {
     interface IAppConfig {
         public function getValueString(string $appId, string $key, string $default = ''): string;
@@ -112,6 +120,27 @@ namespace {
         'admin' => ['GF-AS'],
         'target' => ['Buero', 'Bereich-West'],
     ];
+    $previewL10n = new class implements \OCP\IL10N
+    {
+        public function t(string $text, array $parameters = []): string
+        {
+            return $text;
+        }
+    };
+    $grantPolicy = new class implements \OCA\FlzUrlaub\Vendor\Filzmann\Shared\AdminAccess\TemporaryAdminAccessManagerPolicy
+    {
+        public function canManageGrants(string $uid): bool
+        {
+            return $uid === 'admin';
+        }
+    };
+    $preview = new \OCA\FlzUrlaub\Service\SuiteViewProvider($access, $grantPolicy, $previewL10n);
+    $own = $preview($target, true);
+    $assert($own['visible'] && array_column($own['sections'], 'label') === ['Filzmann Urlaubsplanung'], 'Fremdes Konto erbt keine Freigabesteuerung.');
+    $assert(in_array('Eintragen', $own['sections'][0]['controls'], true), 'Eigene Planung fehlt.');
+    $assert($preview($actor, true)['sections'][1]['label'] === 'Freigabesteuerung', 'Freigabesteuerung fehlt.');
+    $assert($preview($target, false)['sections'] === [] && $session->getUser() === $actor, 'Menüprüfung wechselt die Sitzung oder liefert Details.');
+
     $assert($access->canManage('target') === false, 'Indirekte Führung erhält entgegen dem Direktheitsvertrag Bearbeitungsrecht.');
     $assert($access->canApprove('target') === false, 'Indirekte Führung erhält entgegen dem Direktheitsvertrag Genehmigungsrecht.');
 

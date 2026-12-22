@@ -42,8 +42,19 @@ final class VacationAccessService {
         return $actor !== null && $this->hasActiveAdminGrant($actor->getUID());
     }
 
-    public function canView(): bool {
-        return $this->currentUser() !== null;
+    public function canView(): bool
+    {
+        return $this->canViewFor($this->currentUser());
+    }
+
+    public function canViewFor(?IUser $user): bool
+    {
+        return $user !== null;
+    }
+
+    public function canPlanOwnVacationFor(IUser $user): bool
+    {
+        return $this->decideFor($user, $user, $user->getUID(), false);
     }
 
     public function canManage(string $employeeUid): bool {
@@ -151,7 +162,11 @@ final class VacationAccessService {
         $actor = $this->currentUser();
         $target = $this->users->get($employeeUid);
         if ($actor === null || $target === null) return false;
+        return $this->decideFor($actor, $target, $employeeUid, $approval);
+    }
 
+    private function decideFor(IUser $actor, IUser $target, string $employeeUid, bool $approval): bool
+    {
         $actorGroups = $this->groupIds($actor);
         $targetGroups = $this->groupIds($target);
         if ($this->hasActiveAdminGrant($actor->getUID())) return true;
