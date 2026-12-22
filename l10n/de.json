@@ -1,5 +1,10 @@
 {
  "translations": {
+  "Team": "Team",
+  "Jahr": "Jahr",
+  "Eintragen": "Eintragen",
+  "Freigabesteuerung": "Freigabesteuerung",
+  "Freigabe aktivieren": "Freigabe aktivieren",
   "Urlaubsplanung – DSGVO-konform, self-hosted auf Ihrem eigenen Nextcloud-Server.": "Urlaubsplanung – DSGVO-konform, self-hosted auf Ihrem eigenen Nextcloud-Server.",
   " Ich bestätige die Installation synthetischer Demodaten.": " Ich bestätige die Installation synthetischer Demodaten.",
   "Alexis Dorn (AsdGF-Digi)": "Alexis Dorn (AsdGF-Digi)",

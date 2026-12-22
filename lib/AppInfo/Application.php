@@ -4,6 +4,9 @@ declare(strict_types=1);
 
 namespace OCA\FlzUrlaub\AppInfo;
 
+use OCA\FlzUrlaub\Listener\SuiteViewProviderListener;
+use OCA\OrgSuite\PublicApi\V1\RegisterSuiteViewProvidersEvent;
+
 use OCA\FlzDataProtection\PublicApi\V1\RegisterPersonalDataProvidersEvent;
 use OCA\FlzDataProtection\PublicApi\V1\RegisterProcessingMetadataProvidersEvent;
 use OCA\FlzDataProtection\PublicApi\V1\RegisterRetentionProvidersEvent;
@@ -12,6 +15,7 @@ use OCA\FlzUrlaub\Listener\AbsenceEmployeeDiscoveryListener;
 use OCA\FlzUrlaub\Listener\AbsenceQueryListener;
 use OCA\FlzUrlaub\Listener\DemoContentStateChangedListener;
 use OCA\FlzUrlaub\Listener\IntegrationCapabilityQueryListener;
+use OCA\FlzUrlaub\Listener\PlannedLoadQueryListener;
 use OCA\FlzUrlaub\Listener\StandaloneNavigationListener;
 use OCA\FlzUrlaub\Permission\NextcloudVacationPermissionSource;
 use OCA\FlzUrlaub\Permission\VacationPermissionProviderListener;
@@ -55,6 +59,7 @@ final class Application extends App implements IBootstrap
 
     public function register(IRegistrationContext $context): void
     {
+        $context->registerEventListener(RegisterSuiteViewProvidersEvent::class, SuiteViewProviderListener::class);
         $context->registerCapability(\OCA\FlzUrlaub\Capability\ProductFamilyCapability::class);
         // flz_organization Event-Listener nur registrieren, wenn Event-Klassen verfügbar sind
         // Standalone-Zustand: Fehlende Provider-Apps sind gültig, kein Fatal
@@ -79,6 +84,14 @@ final class Application extends App implements IBootstrap
             $context->registerEventListener(
                 'OCA\\FlzOrganization\\PublicApi\\V1\\IntegrationCapabilityQueryEvent',
                 IntegrationCapabilityQueryListener::class
+            );
+        }
+
+        if (class_exists('OCA\\FlzKapazitaet\\PublicApi\\V1\\PlannedLoadQueryEvent'))
+        {
+            $context->registerEventListener(
+                'OCA\\FlzKapazitaet\\PublicApi\\V1\\PlannedLoadQueryEvent',
+                PlannedLoadQueryListener::class
             );
         }
 

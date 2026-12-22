@@ -1,6 +1,11 @@
 OC.L10N.register(
     "flzurlaub",
     {
+  "Team": "Team",
+  "Jahr": "Jahr",
+  "Eintragen": "Eintragen",
+  "Freigabesteuerung": "Freigabesteuerung",
+  "Freigabe aktivieren": "Freigabe aktivieren",
   "Urlaubsplanung – DSGVO-konform, self-hosted auf Ihrem eigenen Nextcloud-Server.":"Urlaubsplanung – DSGVO-konform, self-hosted auf Ihrem eigenen Nextcloud-Server.",
   "Robin Keller (PFK)":"Robin Keller (PFK)",
   "Petra Falk (PFK)":"Petra Falk (PFK)",
