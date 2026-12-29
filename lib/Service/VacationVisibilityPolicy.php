@@ -5,6 +5,7 @@ declare(strict_types=1);
 namespace OCA\FlzUrlaub\Service;
 
 use OCP\IGroupManager;
+use OCA\FlzUrlaub\Vendor\Filzmann\Shared\Organization\V1\TeamGroupCodec;
 
 /**
  * Zweck: Begrenzt lesbare Urlaubspersonen auf das Organigramm sowie gemeinsame Assistenzteams.
@@ -100,35 +101,20 @@ final class VacationVisibilityPolicy {
     /** @return list<string> */
     private function asnTeamCodes(array $groups): array {
         $definition = $this->definition();
-        $prefix = $definition->teamGroupPrefix();
-        $codes = [];
-        foreach ($groups as $group) {
-            $group = (string)$group;
-            if (!str_starts_with($group, $prefix) || $group === $prefix) continue;
-            try {
-                $codes[] = $definition->normalizeTeamCode(substr($group, strlen($prefix)));
-            } catch (\InvalidArgumentException) {
-            }
-        }
-        return array_values(array_unique($codes));
+        return TeamGroupCodec::teamCodesFromGroupIds($groups, $definition->teamGroupPrefix(), $definition->teamCodeMaxLength());
     }
 
     /** @param list<string> $groups @return list<string> */
     private function asnTeamGroupIds(array $groups): array {
         $definition = $this->definition();
         if ($definition === null) return [];
-        $prefix = $definition->teamGroupPrefix();
         $result = [];
         foreach ($groups as $group) {
-            $group = (string)$group;
-            if (!str_starts_with($group, $prefix) || $group === $prefix) continue;
-            try {
-                $definition->normalizeTeamCode(substr($group, strlen($prefix)));
-                $result[] = $group;
-            } catch (\InvalidArgumentException) {
+            if (TeamGroupCodec::teamCodeFromGroupId((string)$group, $definition->teamGroupPrefix(), $definition->teamCodeMaxLength()) !== null) {
+                $result[(string)$group] = true;
             }
         }
-        return array_values(array_unique($result));
+        return array_keys($result);
     }
 
     private function belongsToOrganizationTeam(array $groups, array $team): bool {

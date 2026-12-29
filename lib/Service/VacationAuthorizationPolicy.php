@@ -4,6 +4,8 @@ declare(strict_types=1);
 
 namespace OCA\FlzUrlaub\Service;
 
+use OCA\FlzUrlaub\Vendor\Filzmann\Shared\Organization\V1\TeamGroupCodec;
+
 /**
  * Trennt fachliche Urlaubsaktionen von der bloßen Organigrammzugehörigkeit.
  * Direkte Hierarchie, zuständige EB und ausdrücklich aktivierte Peerrechte
@@ -116,17 +118,7 @@ final class VacationAuthorizationPolicy
     private function asnTeamCodes(array $groups): array
     {
         $definition = $this->definition();
-        $prefix = $definition->teamGroupPrefix();
-        $codes = [];
-        foreach ($groups as $group) {
-            $group = (string)$group;
-            if (!str_starts_with($group, $prefix) || $group === $prefix) continue;
-            try {
-                $codes[] = $definition->normalizeTeamCode(substr($group, strlen($prefix)));
-            } catch (\InvalidArgumentException) {
-            }
-        }
-        return array_values(array_unique($codes));
+        return TeamGroupCodec::teamCodesFromGroupIds($groups, $definition->teamGroupPrefix(), $definition->teamCodeMaxLength());
     }
 
     private function definition(): ?VacationOrganizationDefinition
