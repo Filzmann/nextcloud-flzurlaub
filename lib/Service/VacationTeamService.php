@@ -6,6 +6,7 @@ namespace OCA\FlzUrlaub\Service;
 
 use OCA\FlzUrlaub\Model\VacationTeam;
 use OCP\IGroupManager;
+use OCA\FlzUrlaub\Vendor\Filzmann\Shared\Organization\V1\TeamGroupCodec;
 
 /**
  * Zweck: Führt Assistenzteam-Gruppen und organisatorische Fachgruppen in einem Urlaubsteam-Katalog zusammen.
@@ -97,12 +98,8 @@ final class VacationTeamService {
         $ownCodes = $this->asnTeamCodes($actorGroups);
         foreach ($this->groups->search($prefix) as $group) {
             $groupId = (string)$group->getGID();
-            if (!str_starts_with($groupId, $prefix) || $groupId === $prefix) continue;
-            try {
-                $code = $definition->normalizeTeamCode(substr($groupId, strlen($prefix)));
-            } catch (\InvalidArgumentException) {
-                continue;
-            }
+            $code = TeamGroupCodec::teamCodeFromGroupId($groupId, $prefix, $definition->teamCodeMaxLength());
+            if ($code === null) continue;
             if (!$showAllTeams
                 && !in_array($code, $ownCodes, true)
                 && !$this->visibility->asnTeamInActorAreas($actorGroups, $groupId)
@@ -159,17 +156,7 @@ final class VacationTeamService {
     private function asnTeamCodes(array $groups): array {
         $definition = $this->organization->definition();
         if ($definition === null) return [];
-        $prefix = $definition->teamGroupPrefix();
-        $codes = [];
-        foreach ($groups as $group) {
-            $group = (string)$group;
-            if (!str_starts_with($group, $prefix) || $group === $prefix) continue;
-            try {
-                $codes[] = $definition->normalizeTeamCode(substr($group, strlen($prefix)));
-            } catch (\InvalidArgumentException) {
-            }
-        }
-        return array_values(array_unique($codes));
+        return TeamGroupCodec::teamCodesFromGroupIds($groups, $definition->teamGroupPrefix(), $definition->teamCodeMaxLength());
     }
 
     private function matchesOrganizationTeam(array $employee, array $definition): bool {

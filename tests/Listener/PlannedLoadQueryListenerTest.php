@@ -33,7 +33,8 @@ namespace {
     /*
      * Invariante: Der Listener beantwortet PlannedLoadQueryEvent (flz_kapazitaet V1)
      * read-only mit einer PlannedLoadInterval je Urlaub im Zeitraum — Quelle
-     * „flzurlaub“, 8 h (800 Hundertstel) pro Urlaubstag, auf den Abfragezeitraum
+     * „flzurlaub“, Urlaub als reine Tageszahl (days, Stunden 0; die Umrechnung
+     * über den Urlaubstagswert erfolgt im Consumer), auf den Abfragezeitraum
      * gekürzt. Ohne ladbare Vertragsklassen bleibt der Event unbeantwortet.
      */
     $fail = static function (string $message): void { throw new RuntimeException($message); };
@@ -92,9 +93,10 @@ namespace {
     foreach ($loads as $load) {
         $byUid[$load->employeeUid()][] = $load;
     }
-    $assertSame([2400, 2400], array_map(static fn(PlannedLoadInterval $l): int => $l->hoursHundredths(), $byUid['alice']), 'Urlaub muss mit 800 Hundertstel pro Tag gemeldet und auf den Zeitraum gekürzt werden.');
+    $assertSame([3, 3], array_map(static fn(PlannedLoadInterval $l): ?int => $l->days(), $byUid['alice']), 'Urlaub muss als Tageszahl gemeldet und auf den Zeitraum gekürzt werden.');
+    $assertSame([0, 0], array_map(static fn(PlannedLoadInterval $l): int => $l->hoursHundredths(), $byUid['alice']), 'Urlaub wird nicht mehr als 8h-Konvention in Stunden gemeldet.');
     $assertSame('flzurlaub', $byUid['alice'][0]->source(), 'Die Quelle muss flzurlaub sein.');
-    $assertSame(800, $byUid['bob'][0]->hoursHundredths(), 'Bob meldet nur seinen eigenen Urlaub.');
+    $assertSame(1, $byUid['bob'][0]->days(), 'Bob meldet nur seinen eigenen Urlaub (1 Tag).');
 
     // Provider fehlt (Vertragsklassen nicht ladbar): Event bleibt unbeantwortet, kein Fehler.
     $noProvider = new class($repository) extends PlannedLoadQueryListener {

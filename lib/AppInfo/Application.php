@@ -4,6 +4,9 @@ declare(strict_types=1);
 
 namespace OCA\FlzUrlaub\AppInfo;
 
+use OCA\FlzUrlaub\Listener\SuiteViewProviderListener;
+use OCA\OrgSuite\PublicApi\V1\RegisterSuiteViewProvidersEvent;
+
 use OCA\FlzDataProtection\PublicApi\V1\RegisterPersonalDataProvidersEvent;
 use OCA\FlzDataProtection\PublicApi\V1\RegisterProcessingMetadataProvidersEvent;
 use OCA\FlzDataProtection\PublicApi\V1\RegisterRetentionProvidersEvent;
@@ -56,6 +59,7 @@ final class Application extends App implements IBootstrap
 
     public function register(IRegistrationContext $context): void
     {
+        $context->registerEventListener(RegisterSuiteViewProvidersEvent::class, SuiteViewProviderListener::class);
         $context->registerCapability(\OCA\FlzUrlaub\Capability\ProductFamilyCapability::class);
         // flz_organization Event-Listener nur registrieren, wenn Event-Klassen verfügbar sind
         // Standalone-Zustand: Fehlende Provider-Apps sind gültig, kein Fatal
