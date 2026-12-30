@@ -8,6 +8,7 @@ use DateTimeImmutable;
 use OCA\FlzUrlaub\AppInfo\Application;
 use OCA\FlzUrlaub\Exception\VacationConflictException;
 use OCA\FlzUrlaub\Exception\VacationOverlapException;
+use OCA\FlzUrlaub\Permission\VacationCapabilityService;
 use OCA\FlzUrlaub\Service\IntegrationStatusService;
 use OCA\FlzUrlaub\Service\HolidayCalendarService;
 use OCA\FlzUrlaub\Service\VacationAccessService;
@@ -30,6 +31,8 @@ use Psr\Log\LoggerInterface;
  */
 final class ApiController extends Controller
 {
+    private VacationCapabilityService $capabilities;
+
     public function __construct(
         IRequest $request,
         private VacationAccessService $access,
@@ -39,8 +42,10 @@ final class ApiController extends Controller
         private HolidayCalendarService $holidays,
         private LoggerInterface $logger,
         private ?IL10N $l10n = null,
+        ?VacationCapabilityService $capabilities = null,
     ) {
         parent::__construct(Application::APP_ID, $request);
+        $this->capabilities = $capabilities ?? new VacationCapabilityService($access);
     }
     /** Lokalisierung fachlicher Texte; im Test ohne IL10N identity. */
     private function t(string $text): string
@@ -52,7 +57,7 @@ final class ApiController extends Controller
     #[NoAdminRequired, NoCSRFRequired]
     public function week(string $start): JSONResponse
     {
-        if (!$this->access->canView())
+        if (!$this->capabilities->canView())
         {
             return $this->denied();
         }
@@ -62,7 +67,8 @@ final class ApiController extends Controller
             $data = $this->vacations->week(new DateTimeImmutable($start), $this->access->visibleEmployees());
             $data['vacations'] = array_map(
                 fn(array $vacation): array => $vacation + [
-                    'canManage' => $this->access->canManageStatus($vacation['employeeUid'], $vacation['status']),
+                    'canManage' => $this->capabilities->canWrite($vacation['employeeUid'], $vacation['status']),
+                    'canDelete' => $this->capabilities->canDelete($vacation['employeeUid'], $vacation['status']),
                 ],
                 $data['vacations'],
             );
@@ -80,7 +86,7 @@ final class ApiController extends Controller
 
     #[NoAdminRequired, NoCSRFRequired]
     public function teams(): JSONResponse {
-        if (!$this->access->canView()) return $this->denied();
+        if (!$this->capabilities->canView()) return $this->denied();
 
         return new JSONResponse([
             'teams' => array_map(static fn($team): array => $team->toArray(), $this->teams->all()),
@@ -94,7 +100,7 @@ final class ApiController extends Controller
     #[NoAdminRequired, NoCSRFRequired]
     public function year(string $teamId, int $year): JSONResponse
     {
-        if (!$this->access->canView())
+        if (!$this->capabilities->canView())
         {
             return $this->denied();
         }
@@ -128,7 +134,7 @@ final class ApiController extends Controller
     #[NoAdminRequired, NoCSRFRequired]
     public function export(string $format): DataDownloadResponse|JSONResponse
     {
-        if (!$this->access->canView())
+        if (!$this->capabilities->canView())
         {
             return $this->denied();
         }
@@ -174,10 +180,10 @@ final class ApiController extends Controller
             return $this->unexpected($error, 'update', 'Nicht gefunden.');
         }
         if (
-            !$this->access->isVisibleEmployee($existing->employeeUid())
-            || !$this->access->isVisibleEmployee($employeeUid)
-            || !$this->access->canManageStatus($existing->employeeUid(), $existing->status())
-            || !$this->access->canManageStatus($employeeUid, $status)
+            !$this->capabilities->canReadEmployee($existing->employeeUid())
+            || !$this->capabilities->canReadEmployee($employeeUid)
+            || !$this->capabilities->canWrite($existing->employeeUid(), $existing->status())
+            || !$this->capabilities->canWrite($employeeUid, $status)
         )
         {
             return $this->denied();
@@ -192,8 +198,8 @@ final class ApiController extends Controller
         {
             $vacation = $this->vacations->existing($id);
             if (
-                !$this->access->isVisibleEmployee($vacation->employeeUid())
-                || !$this->access->canManageStatus($vacation->employeeUid(), $vacation->status())
+                !$this->capabilities->canReadEmployee($vacation->employeeUid())
+                || !$this->capabilities->canDelete($vacation->employeeUid(), $vacation->status())
             )
             {
                 return $this->denied();
@@ -224,7 +230,7 @@ final class ApiController extends Controller
             return $this->denied();
         }
 
-        if (!$this->access->canManageStatus($employeeUid, $status))
+        if (!$this->capabilities->canWrite($employeeUid, $status))
         {
             return $this->denied();
         }
@@ -232,7 +238,7 @@ final class ApiController extends Controller
         try
         {
             $existing = $this->vacations->existingCovering($employeeUid, $date);
-            if ($existing !== null && !$this->access->canManageStatus($employeeUid, $existing->status()))
+            if ($existing !== null && !$this->capabilities->canWrite($employeeUid, $existing->status()))
             {
                 return $this->denied();
             }
@@ -266,8 +272,8 @@ final class ApiController extends Controller
     private function save(?int $id, array $payload): JSONResponse
     {
         if (
-            !$this->access->isVisibleEmployee($payload['employeeUid'])
-            || !$this->access->canManageStatus($payload['employeeUid'], $payload['status'])
+            !$this->capabilities->canReadEmployee($payload['employeeUid'])
+            || !$this->capabilities->canWrite($payload['employeeUid'], $payload['status'])
         )
         {
             return $this->denied();
