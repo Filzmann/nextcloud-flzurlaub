@@ -63,7 +63,11 @@ final class Application extends App implements IBootstrap
         $context->registerCapability(\OCA\FlzUrlaub\Capability\ProductFamilyCapability::class);
         // flz_organization Event-Listener nur registrieren, wenn Event-Klassen verfügbar sind
         // Standalone-Zustand: Fehlende Provider-Apps sind gültig, kein Fatal
-        if (class_exists('OCA\\FlzOrganization\\PublicApi\\V1\\AbsenceEmployeeDiscoveryEvent'))
+        // App-Praesenz statt class_exists auf die Fremdklasse: ein frueher class_exists-
+        // Aufruf (App-Boot-Reihenfolge) wuerde den Autoload-Fehlschlag im Composer-Loader
+        // cachen und die Event-Klasse des Providers fuer den ganzen Prozess unladbar machen.
+        $appManager = \OC::$server->get(\OCP\App\IAppManager::class);
+        if ($appManager->isEnabledForUser('flz_organization'))
         {
             $context->registerEventListener(
                 'OCA\\FlzOrganization\\PublicApi\\V1\\AbsenceEmployeeDiscoveryEvent',
@@ -71,7 +75,7 @@ final class Application extends App implements IBootstrap
             );
         }
 
-        if (class_exists('OCA\\FlzOrganization\\PublicApi\\V1\\AbsenceQueryEvent'))
+        if ($appManager->isEnabledForUser('flz_organization'))
         {
             $context->registerEventListener(
                 'OCA\\FlzOrganization\\PublicApi\\V1\\AbsenceQueryEvent',
@@ -79,7 +83,7 @@ final class Application extends App implements IBootstrap
             );
         }
 
-        if (class_exists('OCA\\FlzOrganization\\PublicApi\\V1\\IntegrationCapabilityQueryEvent'))
+        if ($appManager->isEnabledForUser('flz_organization'))
         {
             $context->registerEventListener(
                 'OCA\\FlzOrganization\\PublicApi\\V1\\IntegrationCapabilityQueryEvent',
@@ -87,7 +91,7 @@ final class Application extends App implements IBootstrap
             );
         }
 
-        if (class_exists('OCA\\FlzKapazitaet\\PublicApi\\V1\\PlannedLoadQueryEvent'))
+        if ($appManager->isEnabledForUser('flz_kapazitaet'))
         {
             $context->registerEventListener(
                 'OCA\\FlzKapazitaet\\PublicApi\\V1\\PlannedLoadQueryEvent',
