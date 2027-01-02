@@ -9,12 +9,11 @@ use OCA\FlzPermissionMatrix\PublicApi\V1\PermissionProvider;
 use OCA\FlzPermissionMatrix\PublicApi\V1\PermissionProviderDescriptor;
 use OCA\FlzPermissionMatrix\PublicApi\V1\PermissionProviderResult;
 use OCA\FlzPermissionMatrix\PublicApi\V1\PermissionRule;
-use OCA\FlzUrlaub\Service\VacationPermissionOverrideService;
 use OCA\FlzUrlaub\Service\VacationSettingsService;
 
 final class VacationPermissionProvider implements PermissionProvider
 {
-    public function __construct(private VacationPermissionSourceInterface $source, private ?VacationPermissionOverrideService $overrides = null)
+    public function __construct(private VacationPermissionSourceInterface $source)
     {
     }
 
@@ -128,11 +127,6 @@ final class VacationPermissionProvider implements PermissionProvider
         PermissionCondition $condition,
     ): PermissionRule
     {
-        // App-lokale Gruppen-Overrides aus der Berechtigungsmatrix erweitern die Bedingung alternativ.
-        $overrideGroups = $this->overrides?->overrides()[$key] ?? [];
-        if ($overrideGroups !== []) {
-            $condition = PermissionCondition::any([$condition, ...array_map(static fn(string $g): PermissionCondition => PermissionCondition::group($g), $overrideGroups)]);
-        }
         return new PermissionRule(
             $type,
             $name,

@@ -24,6 +24,7 @@ class OrganizationDefinitionGateway
     private const CONTRACT_CLASS = 'OCA\\FlzOrganization\\PublicApi\\V1\\Contract';
     private const SNAPSHOT_CLASS = 'OCA\\FlzOrganization\\PublicApi\\V1\\OrganizationSnapshotService';
     private const AUTHORIZATION_CLASS = 'OCA\\FlzOrganization\\PublicApi\\V1\\OrganizationAuthorizationService';
+    private const AUTHORIZATION_CHANGE_CLASS = 'OCA\\FlzOrganization\\PublicApi\\V1\\AuthorizationChangeService';
     private const AUTHORIZATION_PROBE_UID = '__flzurlaub_contract_probe__';
     private const VACATION_EDIT_SCOPE = 'vacation.edit';
 
@@ -31,6 +32,7 @@ class OrganizationDefinitionGateway
     private string $status = self::UNAVAILABLE;
     private ?VacationOrganizationDefinition $definition = null;
     private ?object $authorization = null;
+    private ?object $authorizationChange = null;
 
     public function __construct(
         private IAppManager $apps,
@@ -109,6 +111,45 @@ class OrganizationDefinitionGateway
         }
     }
 
+    /**
+     * Kanonische Schreib-Durchreichung in flz_organization; null wenn der V1-Vertrag nicht verfügbar ist.
+     * @return array{before: string, after: string}|null
+     */
+    public function grantPeerGroup(string $scope, string $groupId): ?array
+    {
+        return $this->changePeerGroup($scope, $groupId, true);
+    }
+
+    /**
+     * @return array{before: string, after: string}|null
+     */
+    public function revokePeerGroup(string $scope, string $groupId): ?array
+    {
+        return $this->changePeerGroup($scope, $groupId, false);
+    }
+
+    /** @return array{before: string, after: string}|null */
+    private function changePeerGroup(string $scope, string $groupId, bool $grant): ?array
+    {
+        $this->resolve();
+        if ($this->status !== self::VALID
+            || !$this->authorizationChange instanceof \OCA\FlzOrganization\PublicApi\V1\AuthorizationChangeService)
+        {
+            return null;
+        }
+        try
+        {
+            return $grant
+                ? $this->authorizationChange->grantPeerGroup($scope, $groupId)
+                : $this->authorizationChange->revokePeerGroup($scope, $groupId);
+        }
+        catch (\Throwable $error)
+        {
+            $this->providerFailure($error);
+            return null;
+        }
+    }
+
     private function resolve(): void
     {
         if ($this->resolved)
@@ -150,6 +191,14 @@ class OrganizationDefinitionGateway
         {
             $snapshotService = Server::get(self::SNAPSHOT_CLASS);
             $authorization = Server::get(self::AUTHORIZATION_CLASS);
+            $authorizationChange = null;
+            if (class_exists(self::AUTHORIZATION_CHANGE_CLASS)) {
+                try {
+                    $authorizationChange = Server::get(self::AUTHORIZATION_CHANGE_CLASS);
+                } catch (\Throwable) {
+                    $authorizationChange = null;
+                }
+            }
             if (!$snapshotService instanceof \OCA\FlzOrganization\PublicApi\V1\OrganizationSnapshotService
                 || !$authorization instanceof \OCA\FlzOrganization\PublicApi\V1\OrganizationAuthorizationService)
             {
@@ -178,6 +227,7 @@ class OrganizationDefinitionGateway
 
             $this->definition = $definition;
             $this->authorization = $authorization;
+            $this->authorizationChange = $authorizationChange;
             $this->status = self::VALID;
         }
         catch (InvalidArgumentException)
@@ -195,6 +245,7 @@ class OrganizationDefinitionGateway
         $this->status = self::UNAVAILABLE;
         $this->definition = null;
         $this->authorization = null;
+        $this->authorizationChange = null;
         $this->logger->warning('Organisations-Provider ist nicht verfügbar.', [
             'app' => 'flzurlaub',
             'provider' => self::FLZ_ORGANIZATION_APP_ID,
