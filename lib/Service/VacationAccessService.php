@@ -25,7 +25,6 @@ final class VacationAccessService {
         private VacationSettingsService $settings,
         private TemporaryAdminAccessChecker $temporaryAdminAccess,
         private OrganizationDefinitionGateway $organization,
-        private ?VacationPermissionOverrideService $permissionOverrides = null,
     ) {}
 
     public function currentUser(): ?IUser {
@@ -77,8 +76,6 @@ final class VacationAccessService {
         $target = $this->users->get($employeeUid);
         if ($actor === null || $target === null) return false;
 
-        // Override der Organigramm-Sichtbarkeit (vacation.view-scope) aus der Berechtigungsmatrix.
-        if ($this->permissionOverrides?->hasAnyCapability($this->groupIds($actor), [\OCA\FlzUrlaub\Permission\VacationCapability::VIEW_SCOPE]) === true) return true;
         return $this->visibility->canView(
             $actor->getUID(),
             $this->hasActiveAdminGrant($actor->getUID()),
@@ -173,14 +170,6 @@ final class VacationAccessService {
         $actorGroups = $this->groupIds($actor);
         $targetGroups = $this->groupIds($target);
         if ($this->hasActiveAdminGrant($actor->getUID())) return true;
-
-        // App-lokale Gruppen-Overrides aus der Berechtigungsmatrix (Selbstgenehmigung bleibt verboten).
-        if ($this->permissionOverrides !== null && !($approval && $actor->getUID() === $employeeUid)) {
-            $capabilities = $approval
-                ? VacationPermissionOverrideService::APPROVE_CAPABILITIES
-                : VacationPermissionOverrideService::EDIT_CAPABILITIES;
-            if ($this->permissionOverrides->hasAnyCapability($actorGroups, $capabilities)) return true;
-        }
 
         if ($approval) {
             return $this->authorization->canApprove(

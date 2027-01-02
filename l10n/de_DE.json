@@ -127,6 +127,7 @@
   "Unbekannte Urlaubs-Berechtigung.": "Unbekannte Urlaubs-Berechtigung.",
   "Die Gruppe existiert nicht in Nextcloud.": "Die Gruppe existiert nicht in Nextcloud.",
   "Ohne Permission-Key ist die Zeile nicht eindeutig; Detailed-Methode verwenden.": "Ohne Permission-Key ist die Zeile nicht eindeutig; Detailed-Methode verwenden.",
-  "Unbekannte Berechtigungszeile.": "Unbekannte Berechtigungszeile."
+  "Unbekannte Berechtigungszeile.": "Unbekannte Berechtigungszeile.",
+  "flz_organization V1 (AuthorizationChangeService) ist nicht verfügbar; die Zeile bleibt unverändert.": "flz_organization V1 (AuthorizationChangeService) ist nicht verfügbar; die Zeile bleibt unverändert."
  }
 }
