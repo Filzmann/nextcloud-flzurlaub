@@ -123,6 +123,10 @@
   "Demo-Pack wird entfernt …": "Demo pack is being removed …",
   "Das Demo-Pack konnte nicht entfernt werden.": "The demo pack could not be removed.",
   "Demo-Urlaube und": "demo vacations and",
-  "Demokonten entfernt.": "demo accounts removed."
+  "Demokonten entfernt.": "demo accounts removed.",
+  "Unbekannte Urlaubs-Berechtigung.": "Unknown vacation permission.",
+  "Die Gruppe existiert nicht in Nextcloud.": "The group does not exist in Nextcloud.",
+  "Ohne Permission-Key ist die Zeile nicht eindeutig; Detailed-Methode verwenden.": "Without a permission key the row is ambiguous; use the detailed method.",
+  "Unbekannte Berechtigungszeile.": "Unknown permission row."
  }
 }

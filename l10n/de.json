@@ -123,6 +123,10 @@
   "Demo-Pack wird entfernt …": "Demo-Pack wird entfernt …",
   "Das Demo-Pack konnte nicht entfernt werden.": "Das Demo-Pack konnte nicht entfernt werden.",
   "Demo-Urlaube und": "Demo-Urlaube und",
-  "Demokonten entfernt.": "Demokonten entfernt."
+  "Demokonten entfernt.": "Demokonten entfernt.",
+  "Unbekannte Urlaubs-Berechtigung.": "Unbekannte Urlaubs-Berechtigung.",
+  "Die Gruppe existiert nicht in Nextcloud.": "Die Gruppe existiert nicht in Nextcloud.",
+  "Ohne Permission-Key ist die Zeile nicht eindeutig; Detailed-Methode verwenden.": "Ohne Permission-Key ist die Zeile nicht eindeutig; Detailed-Methode verwenden.",
+  "Unbekannte Berechtigungszeile.": "Unbekannte Berechtigungszeile."
  }
 }
