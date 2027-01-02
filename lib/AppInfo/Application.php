@@ -10,6 +10,7 @@ use OCA\OrgSuite\PublicApi\V1\RegisterSuiteViewProvidersEvent;
 use OCA\FlzDataProtection\PublicApi\V1\RegisterPersonalDataProvidersEvent;
 use OCA\FlzDataProtection\PublicApi\V1\RegisterProcessingMetadataProvidersEvent;
 use OCA\FlzDataProtection\PublicApi\V1\RegisterRetentionProvidersEvent;
+use OCA\FlzPermissionMatrix\PublicApi\V1\RegisterPermissionChangeHandlersEvent;
 use OCA\FlzPermissionMatrix\PublicApi\V1\RegisterPermissionProvidersEvent;
 use OCA\FlzUrlaub\Listener\AbsenceEmployeeDiscoveryListener;
 use OCA\FlzUrlaub\Listener\AbsenceQueryListener;
@@ -18,6 +19,7 @@ use OCA\FlzUrlaub\Listener\IntegrationCapabilityQueryListener;
 use OCA\FlzUrlaub\Listener\PlannedLoadQueryListener;
 use OCA\FlzUrlaub\Listener\StandaloneNavigationListener;
 use OCA\FlzUrlaub\Permission\NextcloudVacationPermissionSource;
+use OCA\FlzUrlaub\Permission\VacationPermissionChangeHandlerListener;
 use OCA\FlzUrlaub\Permission\VacationPermissionProviderListener;
 use OCA\FlzUrlaub\Permission\VacationPermissionSourceInterface;
 use OCA\FlzUrlaub\Privacy\VacationProcessingMetadataProviderListener;
@@ -102,6 +104,7 @@ final class Application extends App implements IBootstrap
         $context->registerEventListener(RegisterPersonalDataProvidersEvent::class, VacationPrivacyProviderListener::class);
         $context->registerEventListener(RegisterProcessingMetadataProvidersEvent::class, VacationProcessingMetadataProviderListener::class);
         $context->registerEventListener(RegisterPermissionProvidersEvent::class, VacationPermissionProviderListener::class);
+        $context->registerEventListener(RegisterPermissionChangeHandlersEvent::class, VacationPermissionChangeHandlerListener::class);
         $context->registerServiceAlias(VacationPermissionSourceInterface::class, NextcloudVacationPermissionSource::class);
         // App-lokaler Admin-Vollzugriff (ADR 0004) kommt aus dem Kategorie-A-Bundle;
         // Tabelle und Manager-Gruppe bleiben app-lokal konfiguriert.

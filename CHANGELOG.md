@@ -2,6 +2,8 @@
 
 ## Unreleased
 
+- Berechtigungsmatrix right-change (2026-12-31): Neuer `VacationPermissionChangeHandler` (V1, `DetailedPermissionChangeHandler`) macht die gruppenbasierten Urlaubszeilen (Sichtbarkeit, Peer-Edit/-Approve, Genehmigungen) schreibbar. Native Ablage: `VacationPermissionOverrideService` (AppConfig `permission_group_overrides`); `VacationAccessService` wertet Overrides im Runtime-Pfad aus (Selbstgenehmigung bleibt verboten), `VacationPermissionProvider` projiziert sie alternativ in die Zeilenbedingungen. Eigene/Admin-/Demo-/DPO-Zeilen und die Team-Zeile bleiben read-only. 4 neue l10n-Schlüssel. Test: `tests/PermissionChangeHandlerTest.php` — PHP-/JS-Suite grün.
+
 - Berechtigungen greifen serverseitig (2026-12-29, Simon): neue Capability-Schicht `VacationCapability` (kanonische Schlüssel) + `VacationCapabilityService` — lesen (`canView`/`canReadEmployee`), schreiben (`canWrite`), löschen (`canDelete`, eigener Endpunkt-Check) und genehmigen (`canApprove`) sind getrennte Prüfungen; `ApiController` nutzt sie an allen Lese-/Schreibpfaden, Provider und Runtime teilen dieselben Konstanten. Die fachliche Autorisierung bleibt org-basiert (flz_organization V1, Scopes `vacation.edit`/`vacation.approve`); genehmigte Urlaube benötigen für write/delete weiterhin das Genehmigungsrecht. `week()` liefert zusätzlich `canDelete` je Urlaub. Tests: VacationCapabilityServiceTest, SecuritySmokeTest, PermissionProviderTest; PHP-/JS-Suiten grün.
 
 - - Graduelle Berechtigungen (2026-12-29, Simon): `vacation.manage-own` aufgeteilt in `.write` (planen/ändern) und `.delete` (löschen); `vacation.approve-subordinate` pro Hierarchiekante in `.execute` (genehmigen) und `.write` (bearbeiten). Test: PermissionProviderTest angepasst, PHP-Suite grün.
